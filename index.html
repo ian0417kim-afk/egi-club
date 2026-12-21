@@ -2067,7 +2067,7 @@ const Cove=(()=>{
  open('밀려온 유리병','<div class="story33"><small>이름 없는 편지</small><p id="line34" style="overflow-wrap:anywhere"></p></div><button id="back34">수첩에 돌아가기</button>');$('line34').textContent=text.slice(0,100);bind('back34',journal)
  }
  function bottle(){
- open('유리병 편지','<p>이름 없이 남길 짧은 안부 한 줄. 개인정보와 연락처는 적지 마세요. 바다에 띄우면 다른 이용자가 읽을 수 있어요. 서버에는 익명 계정 ID가 남아요.</p><textarea id="ink34" style="width:95%;padding:8px;background:#fff7dd;color:#264544;font:18px serif" rows="3" maxlength="100" placeholder="오늘 여기서 한참을 쉬었다 가요."></textarea><p id="answer34"></p><button id="float34">바다에 띄우기</button><button id="give34">편지 링크 만들기</button><button id="read34">밀려온 편지 줍기</button>');
+ open('유리병 편지','<p>이름 없이 남길 짧은 안부 한 줄. 개인정보와 연락처는 적지 마세요. 다른 이용자는 최근 편지 40개와 익명 계정 ID를 볼 수 있어요. 한 계정에 편지 한 통, 1분 후 교체할 수 있어요.</p><textarea id="ink34" style="width:95%;padding:8px;background:#fff7dd;color:#264544;font:18px serif" rows="3" maxlength="100" placeholder="오늘 여기서 한참을 쉬었다 가요."></textarea><p id="answer34"></p><button id="float34">바다에 띄우기</button><button id="give34">편지 링크 만들기</button><button id="read34">밀려온 편지 줍기</button>');
  const msg=$('answer34'),ink=$('ink34'),valid=()=>{const v=ink.value.trim();if(!v||/https?:|www\.|@|\d{5}/i.test(v)){msg.textContent='주소와 연락처 없이 안부만 남겨 주세요.';return ''}return v};
  bind('give34',()=>{const v=valid();if(v)shareLink(baseURL()+'&letter='+encodeURIComponent(v),'유리병 편지')});
  async function sea(write){
@@ -2079,7 +2079,7 @@ const Cove=(()=>{
  else{let snap=await api.get(api.query(api.ref(db,'beta5/bottles'),api.orderByChild('ts'),api.limitToLast(40))),notes=[];
  snap.forEach(s=>{if(s.key!==uid&&typeof s.val()?.text==='string')notes.push(s.val().text)});
  if(!notes.length)msg.textContent='지금은 잔잔해요. 아직 편지가 없어요.';else if($('answer34')===msg)letter(notes[Math.floor(Math.random()*notes.length)])}
- }catch{msg.textContent='편지함에 연결하지 못했어요. 편지 링크로 직접 건넬 수 있어요.'}}
+ }catch{msg.textContent=write?'등록되지 않았어요. 1분 간격과 연락처 포함 여부를 확인하세요.':'편지함 연결이 지연돼요. 잠시 뒤 다시 열어 주세요.'}}
  bind('float34',()=>sea(true));bind('read34',()=>sea(false))
  }
  function knot(){
@@ -2264,24 +2264,65 @@ const Cove=(()=>{
  const output=await file.createWritable();await output.write(snapshot());await output.close();lastFileTime=(await file.getFile()).lastModified;lastSaved=stamp().slice(11,19);warning='';}
  catch(e){warning='파일이 바뀌었거나 쓰기가 중단됐어요. 기존 파일을 확인하고 새 사본을 만드세요.';file=null}
  finally{busy=false;if($('sync33'))$('sync33').textContent=warning||'파일 저장 완료 · '+lastSaved;if(again){again=false;write()}}}
+  let writer35=null,working35=false,latest35='',account35;
+ const report35=s=>{latest35=s;if($('status35'))$('status35').textContent=s;if($('auto35'))$('auto35').textContent=writer35?'자동 저장 중지':'이번 접속 동안 자동 저장'};
+ const sign35=()=>JSON.stringify([life,diary,$('outfit').value]);
+ async function connection35(){
+ if(paired)throw Error('private');
+ if(account35?.auth.currentUser)return {api:account35.api,db:account35.db,uid:account35.auth.currentUser.uid};
+ const n=Multiplayer.transport();if(!n)throw Error('offline');return n
+ }
+ async function sync35(action){
+ if(working35)return;
+ if(action==='auto'&&writer35){writer35=null;report35('자동 저장을 멈췄어요.');return}
+ if(life.trip){report35('귀항 후 저장하거나 복원해 주세요.');return}
+ working35=true;
+ try{
+ const {api,db,uid}=await connection35(),ref=api.ref(db,'beta5/saves/'+uid);
+ if(action==='tick'&&writer35?.uid!==uid)throw Error('changed');
+ report35('개인 저장소 확인 중…');
+ const old=(await api.get(ref)).val(),rev=old?.rev||0;
+ const label=old?new Date(old.ts).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (한국 시간)':'';
+ if(action==='read'){
+ if(!old){report35('이 계정에 저장된 기록이 없어요.');return}
+ writer35=null;report35('저장 시각 '+label);
+ await import35(new Blob([old.body],{type:'application/json'}));return
+ }
+ if(action==='tick'){if(!writer35||writer35.rev!==rev)throw Error('changed')}
+ else if(old&&!confirm(label+' 저장본을 이 기기 기록으로 교체할까요? 이전 기록이 필요하면 취소 후 먼저 불러오세요.')){report35('기존 저장본을 유지했어요.');return}
+ if(life.trip||phase!=='idle'||(!account35?.auth.currentUser&&Multiplayer.transport()?.uid!==uid))throw Error('offline');
+ const sig=sign35(),body=snapshot();if(body.length>900000)throw Error('size');
+ await api.set(ref,{body,ts:api.serverTimestamp(),rev:rev+1});
+ if(action==='auto'||writer35)writer35={uid,rev:rev+1,sig};
+ report35('클라우드 저장 완료 · '+stamp().slice(11,19)+(writer35?' · 자동 저장 켜짐':''))
+ }catch(e){writer35=null;report35(e.message==='size'?'저장 한도를 초과했어요. 파일 사본을 저장하세요.':e.message==='changed'||/permission.denied/i.test(e.message+' '+e.code)?'다른 저장본이 있거나 권한이 바뀌어 저장을 중지했어요. 파일로 백업 후 확인하세요.':'온라인 연결을 확인해 주세요. 개인 모드·친구 방에서는 공용 항구로 돌아오세요.')}
+ finally{working35=false}
+ }
+ setInterval(()=>{if(writer35&&!working35&&phase==='idle'&&!life.trip&&!document.hidden&&writer35.sig!==sign35())sync35('tick')},15000);
+ function panel35(){return '<div class="today33"><h3>개인 클라우드</h3><p id="who35">현재 브라우저의 익명 계정 · 사이트 데이터를 지우면 복구할 수 없어요.</p><p>SEA, 도감, 조행일지, 장비와 이야기 진행도를 Firebase에 저장해요. 사진과 승선 상태는 제외돼요.</p><p id="status35" role="status"></p><button id="up35">지금 저장</button><button id="down35">클라우드 불러오기</button><button id="auto35"></button><div id="account35"></div></div><h3>파일로 옮기기</h3>'}
+ function controls35(){
+ bind('up35',()=>sync35('write'));bind('down35',()=>sync35('read'));bind('auto35',()=>sync35('auto'));report35(latest35||'저장을 선택하기 전에는 이 기기에만 기록해요.');
+ }
+
  function cloud(){
- open('기기 사이 기록 옮기기','<p>OneDrive나 iCloud Drive처럼 기기에서 동기화되는 폴더에 저장하세요. 새 기기에서는 같은 파일을 불러오면 돼요.</p><p>SEA · 장비 · 도감 · 일지 · 이야기 진행도 포함. 사진, 온라인 계정, 승선 상태는 제외돼요. 파일은 본인만 보관하세요.</p><p id="sync33">'+(warning||(file?'자동 저장 연결 중 · '+lastSaved:'현재 이 브라우저에 저장 중'))+'</p>'+(window.showSaveFilePicker?'<button id="folder33">이번 접속 동안 자동 저장</button>':'')+'<button id="export33">사본 저장</button><button id="read33">파일 불러오기</button><input type="file" id="in33" accept=".json,application/json" hidden><p>폴더 동기화는 기기의 클라우드 앱에서 처리해요. 익명 로그인만으로 다른 기기에 전송되지 않아요.</p>');
- bind('folder33',async()=>{try{const f=await showSaveFilePicker({suggestedName:'EGI-'+today()+'.json',types:[{description:'EGI',accept:{'application/json':['.json']}}]});if((await f.getFile()).size&&!confirm('선택한 파일을 현재 기록으로 갱신할까요?'))return;file=f;lastFileTime=0;await write()}catch(e){if(e.name!=='AbortError')$('sync33').textContent='사본 저장을 사용하세요.'}});
+ open('저장과 복원',panel35()+'<p>OneDrive나 iCloud Drive처럼 기기에서 동기화되는 폴더에 저장하세요. 새 기기에서는 같은 파일을 불러오면 돼요.</p><p>SEA · 장비 · 도감 · 일지 · 이야기 진행도 포함. 사진, 온라인 계정, 승선 상태는 제외돼요. 파일은 본인만 보관하세요.</p><p id="sync33">'+(warning||(file?'자동 저장 연결 중 · '+lastSaved:'현재 이 브라우저에 저장 중'))+'</p>'+(window.showSaveFilePicker?'<button id="folder33">이번 접속 동안 자동 저장</button>':'')+'<button id="export33">사본 저장</button><button id="read33">파일 불러오기</button><input type="file" id="in33" accept=".json,application/json" hidden><p>폴더 동기화는 기기의 클라우드 앱에서 처리해요. 익명 로그인만으로 다른 기기에 전송되지 않아요.</p>');
+ controls35();bind('folder33',async()=>{try{const f=await showSaveFilePicker({suggestedName:'EGI-'+today()+'.json',types:[{description:'EGI',accept:{'application/json':['.json']}}]});if((await f.getFile()).size&&!confirm('선택한 파일을 현재 기록으로 갱신할까요?'))return;file=f;lastFileTime=0;await write()}catch(e){if(e.name!=='AbortError')$('sync33').textContent='사본 저장을 사용하세요.'}});
  bind('export33',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));a.download='EGI-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
  bind('read33',()=>$('in33').click());
- $('in33').onchange=async e=>{
- try{const f=e.target.files[0];if(!f)return;if(f.size>4000000)throw Error();
+ $('in33').onchange=e=>import35(e.target.files[0]);
+ }
+ async function import35(f){
+ try{if(!f)return;if(f.size>4000000)throw Error();
  const raw=await f.text(),data=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k)||/[<>"'&]/.test(k)||typeof v==='string'&&/[<>"'&]/.test(v))throw Error();return v});
  const l=data.life;
  if(l?.cove?.book)for(const el of Object.values(l.cove.book))if(!Number.isFinite(el?.best)||!Number.isInteger(el?.count))throw Error();
  if(!l?.cove||typeof l.cove!=='object'||!l.egiStock||typeof l.egiStock!=='object'||!Array.isArray(l.stock)||l.stock.some(r=>!Number.isFinite(r?.weight)))throw Error();
  if(data.version!=='EGI-33'||!Array.isArray(data.diary)||!l?.eq||!Array.isArray(l.stock)||!Array.isArray(l.owned)||!Number.isFinite(l.cash)||l.cash<0||!regions[l.region]||!data.diary.every(r=>r&&Number.isFinite(r.weight)&&(!r.kind||species[r.kind]))||l.trip||life.trip)throw Error();
  if(!confirm('조행 '+data.diary.length+'건 · '+l.cash+' SEA 기록으로 교체할까요? 현재 기록은 이 기기에 한 번 보관해요.'))return;
- file=null;localStorage.setItem('egi-before33',snapshot());const keys=['egi-life-v4','egi-v3-diary','egi-location-16'],before=keys.map(k=>localStorage.getItem(k));
+ writer35=null;file=null;localStorage.setItem('egi-before33',snapshot());const keys=['egi-life-v4','egi-v3-diary','egi-location-16'],before=keys.map(k=>localStorage.getItem(k));
  try{localStorage.setItem(keys[0],JSON.stringify(l));localStorage.setItem(keys[1],JSON.stringify(data.diary));localStorage.removeItem(keys[2])}catch(err){keys.forEach((k,i)=>before[i]===null?localStorage.removeItem(k):localStorage.setItem(k,before[i]));throw err}
  life=l;if(/^#[0-9a-f]{6}$/i.test(data.outfit))book().outfit=data.outfit;diary=data.diary;total=diary.length;save();persist();location.reload()
- }catch(err){$('sync33').textContent='파일 형식이나 저장 공간을 확인하고, 승선 중이면 귀항 후 다시 시도하세요.'}}
- }
+ }catch(err){if($('sync33'))$('sync33').textContent='파일 형식이나 저장 공간을 확인하고, 승선 중이면 귀항 후 다시 시도하세요.'}}
  setInterval(()=>{if(!file)return;const sig=JSON.stringify([life,diary,$('outfit').value]);if(sig!==lastHash){lastHash=sig;write()}},3500);
  let engineSpeed=0,driving=false;
  function audio(s){
