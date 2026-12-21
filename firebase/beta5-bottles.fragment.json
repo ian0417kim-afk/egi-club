@@ -1,0 +1,21 @@
+{
+  "bottles": {
+    ".indexOn": [
+      "ts"
+    ],
+    ".read": "auth != null && query.orderByChild === 'ts' && query.limitToLast != null && query.limitToLast <= 40",
+    "$uid": {
+      ".write": "auth != null && auth.uid === $uid && (!data.exists() || !newData.exists() || data.child('ts').val() <= now - 60000)",
+      ".validate": "newData.hasChildren(['text','ts'])",
+      "text": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 100 && !newData.val().matches(/.*(https?:|www\\.|@|[0-9]{5}).*/i)"
+      },
+      "ts": {
+        ".validate": "newData.isNumber() && newData.val() === now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
