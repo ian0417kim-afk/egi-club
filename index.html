@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>오늘도 바다 | EGI CLUB 3D BETA 3.9.0 생활 베타 · JEJU</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>오늘도 바다 | EGI CLUB 3D BETA 3.9.1 생활 베타 · JEJU</title><style>
 
 *{box-sizing:border-box}body{margin:0;background:#142a30;color:#f4eddb;font:14px/1.45 system-ui,sans-serif}header,main,footer{max-width:1400px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;gap:12px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.sub{font-size:10px;letter-spacing:3px;color:#a8c9bd}.tag{font-size:11px;color:#b8d4c6}button,select{font:inherit;color:inherit;background:#30494a;border:1px solid #ffffff25;border-radius:9px;padding:10px;cursor:pointer}button:hover:not(:disabled){background:#48665d}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #efcc88}.primary{background:#f0cf91;color:#263d3a;font-weight:800;border:0}.primary:hover:not(:disabled){background:#ffe3a8}main{padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:14px}.stage{position:relative;border:1px solid #748e7c;border-radius:15px;overflow:hidden;background:#214850}canvas{display:block;width:100%;aspect-ratio:960/620;touch-action:none}.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:5px}.chip{padding:7px 10px;border-radius:8px;background:#142f35de;font-size:11px;border:1px solid #c3d6b533}.bottom{position:absolute;left:12px;bottom:12px;right:12px;pointer-events:none}.bubble{background:#152f35e8;border:1px solid #d5debd35;border-radius:10px;padding:10px 14px;max-width:fit-content}.bubble b{display:block;font-size:15px}.bubble span{font-size:12px;color:#d1d9c6}.walkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;flex-wrap:wrap}.walkbar button{padding:8px 12px}.dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,32px);gap:3px}.dpad button{padding:2px;touch-action:none}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.panel{padding:15px;border:1px solid #8b9c8040;border-radius:14px;background:#20393b;margin-bottom:10px}.panel h2{font-size:16px;margin:0 0 7px}.muted{color:#a7c1b5;font-size:11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}.grid button{min-height:42px}.metrics{display:flex;justify-content:space-between;align-items:center;margin:9px 0}.metrics strong{font-size:23px}.meter{height:5px;background:#122a30;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:#e8ca83;width:0%}.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.opts label{font-size:11px;color:#acc4b6}.opts select{display:block;width:100%;padding:7px;margin-top:3px;font-size:12px}.log{font-size:11px;line-height:1.6;max-height:100px;overflow:auto;color:#b9cbbd}.modal{display:none;position:fixed;inset:0;z-index:5;place-items:center;background:#061b23ba;padding:15px}.modal.open{display:grid}.dialog{width:min(450px,100%);max-height:90vh;overflow:auto;padding:22px;background:#294443;border:1px solid #819582;border-radius:18px;box-shadow:0 15px 60px #0005}.dialog h2{margin:0 0 8px}.dialog p{color:#c1d4c5}.dialog button{margin:3px}.squid{display:block;width:125px;height:145px;margin:auto}.squid .body{fill:#b6825d;transition:fill 1s}.squid.pale .body{fill:#f3e6d0}.squid.pale .mark{opacity:.1}.weight{text-align:center;font-size:30px;color:#ffe2a6;font-weight:800}.shopslot{border:1px dashed #a9c2a16b;border-radius:10px;padding:10px;margin:10px 0}.entry{padding:8px;border-bottom:1px solid #ffffff15}footer{padding:8px 20px 20px;font-size:11px;color:#a9c1b5}@media(max-width:850px){main{grid-template-columns:1fr;padding:0 10px}header{padding:12px}.brand{font-size:20px}.tag{display:none}.right{display:grid;grid-template-columns:1fr 1fr;gap:8px}.panel{margin:0}.top{top:6px;left:6px;right:6px}.chip{font-size:9px;padding:4px}.bottom{bottom:5px;left:5px}.bubble{padding:5px 8px}.bubble b{font-size:11px}.bubble span{font-size:9px}}@media(max-width:480px){.right{grid-template-columns:1fr}.walkbar{gap:5px}.walkbar button{font-size:11px;padding:6px}.dpad button{padding:2px}.opts select{font-size:13px}}
 .dialog{width:min(620px,100%)}.goods{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border-bottom:1px solid #ffffff19;padding:10px 0}.goods small{display:block;color:#b8ccbc}.goods button{min-width:85px}.tabs{display:flex;flex-wrap:wrap;gap:4px}.knothands{width:100%;height:155px;background:#183436;border-radius:12px}.knothands .left{animation:tieL 1.5s ease-in-out infinite alternate;transform-origin:85px 80px}.knothands .right{animation:tieR 1.5s ease-in-out infinite alternate;transform-origin:235px 80px}@keyframes tieL{to{transform:translateX(24px) rotate(6deg)}}@keyframes tieR{to{transform:translateX(-24px) rotate(-6deg)}}.cafeview{height:180px;background:linear-gradient(#8b98a0 0 24%,#557e82 24% 72%,#bd9266 72%);border:10px solid #846449;border-radius:12px;display:grid;place-items:center;font-size:45px;position:relative;overflow:hidden}.cafeview:after{content:' ';position:absolute;width:100%;height:2px;background:#efdbb550;top:45%;box-shadow:0 18px #e0ddd34d,0 35px #e0ddd34d}.cafeview span{z-index:1}.goods b{color:#f9e3ad}header{flex-wrap:wrap}.identity{display:flex;align-items:center;gap:7px}.nicknameInput{width:100%;padding:12px;background:#183436;border:1px solid #719387;color:#fff2cf;border-radius:8px;font:inherit}.greetingSelect{max-width:155px;padding:8px}.error{color:#ffb5a5;min-height:20px}.cafeview canvas{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.cafeview{display:block;height:220px}.cafeview:after{pointer-events:none}.knothands .left,.knothands .right{animation-play-state:paused}.knothands.tying .left,.knothands.tying .right{animation-play-state:running} .wallet{display:inline-block;background:#163c3b;border:1px solid #a9c38b66;color:#ffe0a0;padding:8px 12px;border-radius:9px;font-size:17px;font-variant-numeric:tabular-nums}.venuebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}.venuebar button{padding:8px 12px}.venuebar span{color:#b4c9b8;font-size:11px}.balancebar{position:sticky;top:-22px;background:#223e3c;z-index:2;border-bottom:1px solid #a4bf9c55;padding:12px 0;display:flex;justify-content:space-between;align-items:center}.balancebar b{color:#ffe0a0;font-size:19px}.receipt{position:sticky;bottom:-22px;padding:12px;background:#163731;border:1px solid #9cb79877;border-radius:9px;min-height:40px;margin:8px 0;color:#e4edc9}.receipt.bad{background:#523c36;color:#ffccba}.shortfall{color:#ffb8a0!important}.goods button.lack{border-color:#bf8b72;color:#ffcead}.goods button.owned{color:#c3dfb8}.venuebar [hidden]{display:none}.roomnote{font-size:12px;color:#b9d0b7}
@@ -507,7 +507,16 @@ body:has(.v39-panel) #dialog{background:#172f35;border:1px solid #9aafaa75;borde
 .v39-note{padding:9px 11px;margin:7px 0}
 .v39-note p{margin:3px 0}
 
-</style></head><body><header><div><div class="brand">오늘도 바다 <span style="color:#e5c68a">✦</span></div><div class="sub">EGI CLUB / JEJU EGING LIFE</div></div><div class="tag">JEJU INSPIRED · 무료 · 비영리 3D 베타 3.9.0 생활 베타 · 온라인 베타</div><div><b id="wallet" class="wallet">0 SEA</b> <button id="travel">🗺 제주 지도</button></div><div class="identity"><button id="online">연결 준비</button><button id="profile">닉네임 설정</button><button id="sound">♪ 모든 소리 켜기</button><button id="quitHeader06">게임 종료</button></div></header><main><section><div class="stage"><canvas id="map" width="960" height="620" aria-label="항구 마을 지도. 육지를 클릭해 이동"></canvas><div id="scenicPanel07" hidden><div class="scenic-title07"><small>오늘도 바다 · JEJU EGING LIFE</small><strong id="scenicPlace07">제주 바다</strong></div><div class="scenic-bottom07"><p>아무것도 잡지 않아도 괜찮은 시간.</p><div><button id="snap34">엽서 찍기</button><button id="scenicSky07">하늘 바꾸기</button><button id="scenicAuto08">실제 시간으로</button><button id="scenicSound07">♪ 바닷소리</button><button id="scenicClose07">돌아가기</button></div></div></div><div class="top"><div class="chip" id="place">항구 입구</div><button id="roomExitQuick06" hidden>↩ 항구로</button><button id="rideOff12" class="view-mode" hidden>하차</button><button id="viewMode" class="view-mode" title="2D 지도와 3D 시점 전환">3D 준비</button><div class="chip" id="env">가상 노을 · 들물</div></div><div class="bottom"><div class="bubble"><b id="status">오늘도 바다에 오신 것을 환영해요.</b><span id="hint">육지 클릭: 이동 · 캐스팅 버튼: 낚시 시작 · 드래그: 시점</span></div></div></div><div class="venuebar"><button data-venue="shop">🛍 히트피싱클럽</button><button data-venue="market">⚖ 수산시장</button><button data-venue="cafe">☕ 바다 카페</button><button id="exitRoom" hidden>↩ 밖으로 나가기</button><button id="shopRankQuick" hidden>🏆 대물 기록실</button><button id="shopGuideQuick" hidden>🎣 에깅마스터</button><span id="venueHelp">건물 클릭 → 걸어서 입장</span></div><div class="walkbar"><div class="dpad" aria-label="이동"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div><button id="wave">👋 손인사</button> <select id="greeting" class="greetingSelect" aria-label="정해진 인사말"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select> <button id="rest">☕ 바다멍</button> <button id="rig">🧵 채비</button> <button id="interact">가까운 곳 이용</button></div><div><button id="quitGame05">게임 나가기</button><button id="cameraReset">시야 초기화</button> <span class="muted">WASD / 방향키 · Shift 뛰기 · 드래그 시점 · E 이용</span></div></div></section><aside class="right"><div class="panel"><h2>🎣 에깅</h2><div id="spotinfo" class="muted">낚시 포인트로 이동하세요.</div><div class="metrics"><div><strong id="depth">0.0</strong><span id="depthUnit13"> m</span><div class="muted" id="depthLabel13">가상 수심</div></div><div style="text-align:right"><b id="line">준비</b><div class="muted">라인 상태</div></div></div><div class="meter"><i id="meter"></i></div><div class="grid"><button id="cast" class="primary">캐스팅</button><button id="jerk">샤크리</button><button id="hook">챔질</button><button id="reel">릴링</button><button id="doubleJerk">더블 샤크리</button><button id="recover">채비 회수</button></div><div class="muted">바다를 바라본 뒤 C 캐스팅 · J 샤크리 · K 더블 · H 챔질 · R 릴링</div></div><div class="panel"><h2>태클 박스</h2><div id="setup" class="muted"></div><button id="bag" style="width:100%;margin:6px 0">가방 · 장비 착용</button><label class="muted">드랙 <input id="drag" type="range" min="1" max="5" value="3" style="width:70%;vertical-align:middle"></label><div id="rigSupply" class="muted"></div><label>샤크리 강도 <select id="jerkPower"><option value="1">약</option><option value="2" selected>중</option><option value="3">강</option></select></label><button id="headLampToggle" disabled>🔦 헤드랜턴 미보유</button><button id="seaWeather">🌊 해양 환경</button><button id="tripBoat">🚤 팁런 선상</button><div class="opts"><label>에기<select id="egi"><option value="#fa9c9c">핑크</option><option value="#f5ac65">오렌지</option><option value="#9ba77c">내추럴</option><option value="#b7a1d3">퍼플</option></select></label><label>침강 타입<select id="type"><option value="normal">노멀</option><option value="shallow">쉘로우</option><option value="deep">딥</option><option value="super">슈퍼쉘로우</option><option value="tiprun">팁런</option></select></label><label>폴링<select id="fall"><option value="free">프리폴</option><option value="tension">텐션폴</option></select></label><label>하늘<select id="sky"><option value="night">밤</option><option value="sunset" selected>노을</option><option value="day">낮</option></select><button type="button" id="skyAuto08" class="sky-auto08">실제 시간으로</button></label><label>옷 색<select id="outfit"><option value="#e7bb64">머스타드</option><option value="#80b5a3">민트</option><option value="#d38d9b">로즈</option><option value="#35494e">차콜</option><option value="#e8e7dc">아이보리</option><option value="#a3be77">라임</option></select></label><label>가상 물때<select id="tide"><option value="in">들물</option><option value="out">날물</option><option value="slack">정조</option></select></label></div></div><div class="panel"><h2>나의 조행 <span id="count">0</span> 마리</h2><div class="log" id="log">아직 조행 기록이 없어요.</div><div class="grid"><button id="diary">조행 앨범</button><button id="rankOpen">🏆 대물 기록실</button><button id="cooler">쿨러</button></div><div class="muted">기록은 이 브라우저에 저장돼요.</div></div></aside></main><footer>무료 비영리 3D 베타 3.9.0 생활 베타 · 가상의 제주 항구 · 실제 이용자 및 NPC 동행 · 모델 기상·해양 정보 / 가상 조황 · 출조 판단용 아님 · 현금 거래 없음 <button id="policy" style="margin:4px">이용 안내 · 저장정보 관리</button></footer><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div><div id="castNotice29" role="status" aria-live="polite" hidden></div><div id="mobileHUD" hidden><div class="m-top"><button id="mTravel" aria-label="제주 여행 지도">🗺 제주</button><span class="m-title">오늘도 바다<small>EGI CLUB · 3.9.0 생활 베타</small></span><button id="mOnline">연결 준비</button><b id="mWallet">0 SEA</b></div><button id="quitQuick06" title="게임 종료 (Esc)" aria-label="게임 나가기">게임 종료</button><button id="mSoundQuick" aria-label="낚시 소리 켜기" class="m-sound-quick">♪ 소리</button><div class="m-zoom" aria-label="카메라 시야 조절"><button id="mZoomOut" aria-label="축소">−</button><button id="mZoom" aria-label="시야 변경">넓게</button><button id="mZoomIn" aria-label="확대">+</button><button id="mCameraReset" aria-label="시야 초기화">↺</button></div><div class="m-bottom"><div class="m-status" aria-live="polite"><b id="mStatus"></b><small id="mHint"></small><div class="m-fishmeter"><span id="mLine"></span><div class="m-meter"><i id="mProgress"></i></div></div></div><div class="m-control"><div class="m-dpad dpad" aria-label="캐릭터 이동"><button data-key="ArrowUp" aria-label="위">▲</button><button data-key="ArrowLeft" aria-label="왼쪽">◀</button><button data-key="ArrowDown" aria-label="아래">▼</button><button data-key="ArrowRight" aria-label="오른쪽">▶</button></div><div class="m-walk-actions"><button id="mWave">👋 인사</button><button id="mShopRank" hidden>🏆 기록실</button><button id="mShopGuide" hidden>🎣 마스터</button><button id="mUse" class="primary">이용하기</button></div><div class="m-fish-actions"><button id="mPower" aria-label="샤크리 강도 변경">강도 중</button><button id="mCast" class="primary">캐스팅</button><button id="mJerk">샤크리</button><button id="mDouble">더블 샤크리</button><button id="mHook">챔질</button><button id="mReel">릴링</button><button id="mRecover">회수</button></div></div><nav class="m-dock"><button id="mBag">🎒<small>가방</small></button><button id="mRig">🧵<small>채비</small></button><button id="mRest">☕<small>바다멍</small></button><button id="mCooler">🧊<small>쿨러</small></button><button id="mMenuToggle">☰<small>메뉴</small></button></nav></div></div><div id="mobileMenu" hidden><div class="m-sheet"><div class="m-sheet-head"><b>낚시 생활</b><button id="mCloseMenu">닫기 ✕</button></div><div id="mVenueList" class="m-sheet-grid"><button data-mobile-venue="shop">🛍 히트피싱클럽</button><button data-mobile-venue="market">⚖ 수산시장</button><button data-mobile-venue="cafe">☕ 바다 카페</button></div><button id="mQuitGame05">게임 나가기</button><button id="mExit" hidden>↩ 밖으로 나가기</button><label class="m-greet">인사말 <select id="mGreeting"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select></label><div class="m-sheet-grid"><button id="mSound">♪ 소리 켜기</button><button id="mTripBoat">🚤 팁런 선상</button><button id="mSeaWeather">🌊 해양 환경</button><button id="mDiary">📷 조행 앨범</button><button id="mRankOpen">🏆 대물 기록실</button><button id="mProfile">닉네임</button><button id="mPolicy">이용 안내</button></div><button id="mHeadLamp">🔦 헤드랜턴</button><div id="mGear"></div></div></div><div id="quitOverlay06" role="alertdialog" aria-modal="true" aria-labelledby="quitTitle06" hidden><div class="quit-card06"><h2 id="quitTitle06">게임에서 나가시겠습니까?</h2><p>보유 SEA, 장비와 조행 기록은 저장됩니다. 진행 중인 낚시는 종료됩니다.</p><div class="exit-actions"><button id="stayGame05">아니요 (N)</button><button id="leaveGame05" class="primary">예 (Y)</button></div></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>function jejuAngler(T,who=''){
+
+/* Driving notices stay legible on touch/landscape and never block controls. */
+#roadWarning42,#parkWarning42{position:absolute;z-index:12;left:50%;top:calc(env(safe-area-inset-top,0px) + clamp(80px,17vh,126px));transform:translateX(-50%);max-width:min(360px,82vw);padding:8px 13px;border-radius:9px;border:1px solid #e9bb7a96;background:#3d291de8;color:#ffe9c7;font-size:clamp(11px,2.7vw,14px);font-weight:800;line-height:1.45;text-align:center;box-shadow:0 3px 14px #0b202a66;pointer-events:none}
+#roadWarning42[data-level=penalty],#parkWarning42[data-level=penalty]{background:#542d28ed;border-color:#f0a28f;color:#fff0e7}
+#roadWarning42[hidden],#parkWarning42[hidden]{display:none!important}
+#parkWarning42{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 106px)}
+#roadSafety42{display:block!important;font-size:10px!important;color:#f1cf9b;line-height:1.2;white-space:normal}
+@media(max-height:500px) and (orientation:landscape){#roadWarning42,#parkWarning42{top:calc(env(safe-area-inset-top,0px) + 72px);font-size:11px;max-width:62vw;padding:5px 8px}}
+
+</style></head><body><header><div><div class="brand">오늘도 바다 <span style="color:#e5c68a">✦</span></div><div class="sub">EGI CLUB / JEJU EGING LIFE</div></div><div class="tag">JEJU INSPIRED · 무료 · 비영리 3D 베타 3.9.1 생활 베타 · 온라인 베타</div><div><b id="wallet" class="wallet">0 SEA</b> <button id="travel">🗺 제주 지도</button></div><div class="identity"><button id="online">연결 준비</button><button id="profile">닉네임 설정</button><button id="sound">♪ 모든 소리 켜기</button><button id="quitHeader06">게임 종료</button></div></header><main><section><div class="stage"><canvas id="map" width="960" height="620" aria-label="항구 마을 지도. 육지를 클릭해 이동"></canvas><div id="scenicPanel07" hidden><div class="scenic-title07"><small>오늘도 바다 · JEJU EGING LIFE</small><strong id="scenicPlace07">제주 바다</strong></div><div class="scenic-bottom07"><p>아무것도 잡지 않아도 괜찮은 시간.</p><div><button id="snap34">엽서 찍기</button><button id="scenicSky07">하늘 바꾸기</button><button id="scenicAuto08">실제 시간으로</button><button id="scenicSound07">♪ 바닷소리</button><button id="scenicClose07">돌아가기</button></div></div></div><div class="top"><div class="chip" id="place">항구 입구</div><button id="roomExitQuick06" hidden>↩ 항구로</button><button id="rideOff12" class="view-mode" hidden>하차</button><button id="viewMode" class="view-mode" title="2D 지도와 3D 시점 전환">3D 준비</button><div class="chip" id="env">가상 노을 · 들물</div></div><div class="bottom"><div class="bubble"><b id="status">오늘도 바다에 오신 것을 환영해요.</b><span id="hint">육지 클릭: 이동 · 캐스팅 버튼: 낚시 시작 · 드래그: 시점</span></div></div></div><div class="venuebar"><button data-venue="shop">🛍 히트피싱클럽</button><button data-venue="market">⚖ 수산시장</button><button data-venue="cafe">☕ 바다 카페</button><button id="exitRoom" hidden>↩ 밖으로 나가기</button><button id="shopRankQuick" hidden>🏆 대물 기록실</button><button id="shopGuideQuick" hidden>🎣 에깅마스터</button><span id="venueHelp">건물 클릭 → 걸어서 입장</span></div><div class="walkbar"><div class="dpad" aria-label="이동"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div><button id="wave">👋 손인사</button> <select id="greeting" class="greetingSelect" aria-label="정해진 인사말"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select> <button id="rest">☕ 바다멍</button> <button id="rig">🧵 채비</button> <button id="interact">가까운 곳 이용</button></div><div><button id="quitGame05">게임 나가기</button><button id="cameraReset">시야 초기화</button> <span class="muted">WASD / 방향키 · Shift 뛰기 · 드래그 시점 · E 이용</span></div></div></section><aside class="right"><div class="panel"><h2>🎣 에깅</h2><div id="spotinfo" class="muted">낚시 포인트로 이동하세요.</div><div class="metrics"><div><strong id="depth">0.0</strong><span id="depthUnit13"> m</span><div class="muted" id="depthLabel13">가상 수심</div></div><div style="text-align:right"><b id="line">준비</b><div class="muted">라인 상태</div></div></div><div class="meter"><i id="meter"></i></div><div class="grid"><button id="cast" class="primary">캐스팅</button><button id="jerk">샤크리</button><button id="hook">챔질</button><button id="reel">릴링</button><button id="doubleJerk">더블 샤크리</button><button id="recover">채비 회수</button></div><div class="muted">바다를 바라본 뒤 C 캐스팅 · J 샤크리 · K 더블 · H 챔질 · R 릴링</div></div><div class="panel"><h2>태클 박스</h2><div id="setup" class="muted"></div><button id="bag" style="width:100%;margin:6px 0">가방 · 장비 착용</button><label class="muted">드랙 <input id="drag" type="range" min="1" max="5" value="3" style="width:70%;vertical-align:middle"></label><div id="rigSupply" class="muted"></div><label>샤크리 강도 <select id="jerkPower"><option value="1">약</option><option value="2" selected>중</option><option value="3">강</option></select></label><button id="headLampToggle" disabled>🔦 헤드랜턴 미보유</button><button id="seaWeather">🌊 해양 환경</button><button id="tripBoat">🚤 팁런 선상</button><div class="opts"><label>에기<select id="egi"><option value="#fa9c9c">핑크</option><option value="#f5ac65">오렌지</option><option value="#9ba77c">내추럴</option><option value="#b7a1d3">퍼플</option></select></label><label>침강 타입<select id="type"><option value="normal">노멀</option><option value="shallow">쉘로우</option><option value="deep">딥</option><option value="super">슈퍼쉘로우</option><option value="tiprun">팁런</option></select></label><label>폴링<select id="fall"><option value="free">프리폴</option><option value="tension">텐션폴</option></select></label><label>하늘<select id="sky"><option value="night">밤</option><option value="sunset" selected>노을</option><option value="day">낮</option></select><button type="button" id="skyAuto08" class="sky-auto08">실제 시간으로</button></label><label>옷 색<select id="outfit"><option value="#e7bb64">머스타드</option><option value="#80b5a3">민트</option><option value="#d38d9b">로즈</option><option value="#35494e">차콜</option><option value="#e8e7dc">아이보리</option><option value="#a3be77">라임</option></select></label><label>가상 물때<select id="tide"><option value="in">들물</option><option value="out">날물</option><option value="slack">정조</option></select></label></div></div><div class="panel"><h2>나의 조행 <span id="count">0</span> 마리</h2><div class="log" id="log">아직 조행 기록이 없어요.</div><div class="grid"><button id="diary">조행 앨범</button><button id="rankOpen">🏆 대물 기록실</button><button id="cooler">쿨러</button></div><div class="muted">기록은 이 브라우저에 저장돼요.</div></div></aside></main><footer>무료 비영리 3D 베타 3.9.1 생활 베타 · 가상의 제주 항구 · 실제 이용자 및 NPC 동행 · 모델 기상·해양 정보 / 가상 조황 · 출조 판단용 아님 · 현금 거래 없음 <button id="policy" style="margin:4px">이용 안내 · 저장정보 관리</button></footer><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div><div id="castNotice29" role="status" aria-live="polite" hidden></div><div id="mobileHUD" hidden><div class="m-top"><button id="mTravel" aria-label="제주 여행 지도">🗺 제주</button><span class="m-title">오늘도 바다<small>EGI CLUB · 3.9.1 생활 베타</small></span><button id="mOnline">연결 준비</button><b id="mWallet">0 SEA</b></div><button id="quitQuick06" title="게임 종료 (Esc)" aria-label="게임 나가기">게임 종료</button><button id="mSoundQuick" aria-label="낚시 소리 켜기" class="m-sound-quick">♪ 소리</button><div class="m-zoom" aria-label="카메라 시야 조절"><button id="mZoomOut" aria-label="축소">−</button><button id="mZoom" aria-label="시야 변경">넓게</button><button id="mZoomIn" aria-label="확대">+</button><button id="mCameraReset" aria-label="시야 초기화">↺</button></div><div class="m-bottom"><div class="m-status" aria-live="polite"><b id="mStatus"></b><small id="mHint"></small><div class="m-fishmeter"><span id="mLine"></span><div class="m-meter"><i id="mProgress"></i></div></div></div><div class="m-control"><div class="m-dpad dpad" aria-label="캐릭터 이동"><button data-key="ArrowUp" aria-label="위">▲</button><button data-key="ArrowLeft" aria-label="왼쪽">◀</button><button data-key="ArrowDown" aria-label="아래">▼</button><button data-key="ArrowRight" aria-label="오른쪽">▶</button></div><div class="m-walk-actions"><button id="mWave">👋 인사</button><button id="mShopRank" hidden>🏆 기록실</button><button id="mShopGuide" hidden>🎣 마스터</button><button id="mUse" class="primary">이용하기</button></div><div class="m-fish-actions"><button id="mPower" aria-label="샤크리 강도 변경">강도 중</button><button id="mCast" class="primary">캐스팅</button><button id="mJerk">샤크리</button><button id="mDouble">더블 샤크리</button><button id="mHook">챔질</button><button id="mReel">릴링</button><button id="mRecover">회수</button></div></div><nav class="m-dock"><button id="mBag">🎒<small>가방</small></button><button id="mRig">🧵<small>채비</small></button><button id="mRest">☕<small>바다멍</small></button><button id="mCooler">🧊<small>쿨러</small></button><button id="mMenuToggle">☰<small>메뉴</small></button></nav></div></div><div id="mobileMenu" hidden><div class="m-sheet"><div class="m-sheet-head"><b>낚시 생활</b><button id="mCloseMenu">닫기 ✕</button></div><div id="mVenueList" class="m-sheet-grid"><button data-mobile-venue="shop">🛍 히트피싱클럽</button><button data-mobile-venue="market">⚖ 수산시장</button><button data-mobile-venue="cafe">☕ 바다 카페</button></div><button id="mQuitGame05">게임 나가기</button><button id="mExit" hidden>↩ 밖으로 나가기</button><label class="m-greet">인사말 <select id="mGreeting"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select></label><div class="m-sheet-grid"><button id="mSound">♪ 소리 켜기</button><button id="mTripBoat">🚤 팁런 선상</button><button id="mSeaWeather">🌊 해양 환경</button><button id="mDiary">📷 조행 앨범</button><button id="mRankOpen">🏆 대물 기록실</button><button id="mProfile">닉네임</button><button id="mPolicy">이용 안내</button></div><button id="mHeadLamp">🔦 헤드랜턴</button><div id="mGear"></div></div></div><div id="quitOverlay06" role="alertdialog" aria-modal="true" aria-labelledby="quitTitle06" hidden><div class="quit-card06"><h2 id="quitTitle06">게임에서 나가시겠습니까?</h2><p>보유 SEA, 장비와 조행 기록은 저장됩니다. 진행 중인 낚시는 종료됩니다.</p><div class="exit-actions"><button id="stayGame05">아니요 (N)</button><button id="leaveGame05" class="primary">예 (Y)</button></div></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>function jejuAngler(T,who=''){
  const captain=who==='선장',bro=who.includes('브로'),old=captain||/고 할아버지|무늬조아|에깅마스터/.test(who),girl=/문사장|카페지기|산책중|감귤차|밤바다/.test(who),staff=/문사장|지기/.test(who),market=who.includes('시장'),cafe=who.includes('카페'),teen=who.includes('소년');
  const root=new T.Group(), parts={},pi=Math.PI, {sin,cos}=Math;
  let obj,P,C,I,dyes; const fabric=[];
@@ -2916,7 +2925,7 @@ function buildPorts(st){
  const parkingMarks=new T.InstancedMesh(new T.BoxGeometry(3.8,.016,.12),M(0xd6d1b9),1000);let pm=0;
  for(let z=340;z>-2940;z-=9){if(Island39.gap(-z)<6)continue;for(const side of [-1,1]){const tangent=rx(z-.5)-rx(z+.5);dm.position.set(rx(z)+side*6.65,.065,z);dm.rotation.set(0,Math.atan2(tangent,-1),0);dm.scale.set(1,1,1);dm.updateMatrix();parkingMarks.setMatrixAt(pm++,dm.matrix)}}parkingMarks.count=pm;parkingMarks.receiveShadow=true;S.add(parkingMarks);
  const coastPeers25=new Map();
- function updateCoastPeers25(st,dt){const seen=new Set();for(const n of Multiplayer.people()){const drive=n.y<100;const kind=drive?(['bike','car','truck','open'][n.tx-1]||'car'):'foot';const k=n.name;seen.add(k);let a=coastPeers25.get(k);if(a&&a.kind!==kind){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);a=null;}if(!a){if(drive){const root=vehicle(kind,0x799eae),tag=harborSign(n.name);tag.scale.set(3.8,.95,1);tag.position.set(0,2.8,0);root.add(tag);a={kind,root,tag};}else{const actor=World3D.makeSharedActor(n.color||'#9cc8c0',n.name);S.add(actor.root);a={kind,root:actor.root,actor};}coastPeers25.set(k,a);a.fresh=true;}let zz=-(st.netZone*260+n.x/960*260);const center=st.viewZ40;while(zz-center>1300)zz-=2600;while(zz-center< -1300)zz+=2600;const xx=drive?rx(zz)+(n.ty>=100?n.y/.6-36:(n.y-50)/10*3.5*(n.ty===2?-1:1)):cx(zz)-3+(n.y===620&&n.ty===618?n.tx/4-65:(n.y-roadShore16)*roadScale16);const goal=new T.Vector3(xx,Math.max(-.82,H(xx,zz)),zz),d=goal.clone().sub(a.root.position);const moving=!a.fresh&&d.length()>.07;if(a.fresh){a.root.position.copy(goal);a.fresh=false;}else a.root.position.lerp(goal,1-Math.exp(-dt*7));if(drive){a.root.rotation.y=n.ty>=100?-(n.ty-100)*Math.PI/180:Math.atan2((rx(zz-.5)-rx(zz+.5))*(n.ty===2?-1:1),n.ty===2?1:-1);if(moving)for(const wheel of a.root.userData.wheels)wheel.rotation.x+=dt*4;}else{if(n.phase!=='idle'){const tz=-(st.netZone*260+n.tx/960*260),tx=cx(tz)-3+(n.ty-roadShore16)*roadScale16;a.root.rotation.y=Math.atan2(tx-xx,tz-zz);}else if(moving)a.root.rotation.y=Math.atan2(d.x,d.z);a.actor.root.userData.dye(n.color||n.c||'#9cc8c0');World3D.poseSharedActor(a.actor,{appearance:n.style03||'',mode:n.phase==='casting'?'cast':n.phase,walk:moving?Math.sin(t*8)*.45:0,casting:.7,lift:n.phase==='fight'?.6:n.phase==='bite'?.3:0,gesture:n.wave>t?n.gesture03:0},dt);}a.root.visible=true;}for(const [k,a] of coastPeers25){if(!seen.has(k)){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);}}}
+ function updateCoastPeers25(st,dt){const seen=new Set();for(const n of Multiplayer.people()){const drive=n.y<100;const kind=drive?(['bike','car','truck','open'][n.tx-1]||'car'):'foot';const k=n.name;seen.add(k);let a=coastPeers25.get(k);if(a&&a.kind!==kind){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);a=null;}if(!a){if(drive){const root=vehicle(kind,0x799eae),tag=harborSign(n.name);tag.scale.set(3.8,.95,1);tag.position.set(0,2.8,0);root.add(tag);a={kind,root,tag};}else{const actor=World3D.makeSharedActor(n.color||'#9cc8c0',n.name);S.add(actor.root);a={kind,root:actor.root,actor};}coastPeers25.set(k,a);a.fresh=true;}let zz=-(st.netZone*260+n.x/960*260);const center=st.viewZ40;while(zz-center>1300)zz-=2600;while(zz-center< -1300)zz+=2600;const xx=drive?rx(zz)+(n.ty>=100?n.y/.6-36:(n.y-50)/10*3.5*(n.ty===2?-1:1)):cx(zz)-3+(n.y===620&&n.ty===618?n.tx/4-65:(n.y-roadShore16)*roadScale16);const goal=new T.Vector3(xx,Math.max(-.82,H(xx,zz)),zz),d=goal.clone().sub(a.root.position);const moving=!a.fresh&&d.length()>.07;if(a.fresh){a.root.position.copy(goal);a.fresh=false;}else a.root.position.lerp(goal,1-Math.exp(-dt*7));if(drive){a.root.rotation.y=n.ty>=100?-(n.ty-100)*Math.PI/180:Math.atan2((rx(zz-.5)-rx(zz+.5))*(n.ty===2?-1:1),n.ty===2?1:-1);if(moving)for(const wheel of a.root.userData.wheels)wheel.rotation.x+=dt*4;}else{if(n.phase!=='idle'){const tz=-(st.netZone*260+n.tx/960*260),tx=cx(tz)-3+(n.ty-roadShore16)*roadScale16;a.root.rotation.y=Math.atan2(tx-xx,tz-zz);}else if(moving)a.root.rotation.y=Math.atan2(d.x,d.z);a.actor.root.userData.dye(n.color||n.c||'#9cc8c0');World3D.poseSharedActor(a.actor,{appearance:n.style03||'',mode:n.phase==='casting'?'cast':n.phase,walk:moving?Math.sin(t*8)*.45:0,casting:.7,lift:n.phase==='fight'?.6:n.phase==='bite'?.3:0,gesture:n.wave>t?n.gesture03:0},dt);}a.root.visible=true;a.collisionReady42=drive&&(!Number.isFinite(n.ts)||Math.abs(Date.now()-n.ts)<20000);}for(const [k,a] of coastPeers25){if(!seen.has(k)){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);}}}
  const seaGlow=seaU;let last=0,lastZ=NaN,prevKind='',w0=0,h0=0;const cameraGoal=new T.Vector3(),footLook26=new T.Vector3(),footAnchor32=new T.Vector3(),driveAnchor32=new T.Vector3();let driveYaw19=null,drivePrev19=null;
  function render(st){syncHome39();Cove.drive(st);const inCab=!!(st.view&&!st.foot&&st.car!=='bike');if(cockpit.parentElement.classList.contains('cab37')!==inCab)cockpit.parentElement.classList.toggle('cab37',inCab);cockpit.style.display=inCab?'block':'none';$('speed33').textContent=Math.round(Math.abs(st.speed)*3.6);const now=performance.now()/1000,dt=Math.min(.08,Math.max(.001,now-(last||now-.016)));last=now;const z=-st.pos/st.total*2600;const hz=st.heading,off=st.lane*3.5*hz;const x=rx(z)+off;const tangent=(rx(z-.5)-rx(z+.5));const direction=new T.Vector3(tangent,0,-1).normalize().multiplyScalar(hz);const psi=Math.atan2(direction.x,direction.z),y=Math.max(0,H(x,z));const p=cars[st.car];let targetYaw=psi;if(!st.foot&&drivePrev19&&Math.abs(z-drivePrev19.z)<50&&Math.abs(st.speed)>.2){const vx=x-drivePrev19.x,vz=z-drivePrev19.z;if(Math.hypot(vx,vz)>.001){const a=Math.atan2(vx,vz)+(st.speed<0?Math.PI:0);targetYaw=psi+Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(a-psi),Math.cos(a-psi))));}}if(st.roam)driveYaw19=Math.PI-st.roam.yaw;else if(st.turnAngle!=null&&!st.foot)driveYaw19=psi-st.turnAngle;else if(driveYaw19===null||!drivePrev19||Math.abs(z-drivePrev19.z)>50||drivePrev19.heading!==hz||drivePrev19.foot!==!!st.foot)driveYaw19=psi;else driveYaw19+=Math.atan2(Math.sin(targetYaw-driveYaw19),Math.cos(targetYaw-driveYaw19))*(1-Math.exp(-dt*5));drivePrev19={x,z,heading:hz,foot:!!st.foot};if(!st.foot)direction.set(Math.sin(driveYaw19),0,Math.cos(driveYaw19));
  buildPorts(st);Object.values(cars).forEach(o=>o.visible=o===p&&(st.foot||st.view===0));if(cars.bike.userData.rider){cars.bike.userData.rider.visible=!st.foot;const actor=cars.bike.userData.actor;if(!st.foot&&st.car==='bike'){World3D.poseSharedActor(actor,{mode:'bike',walk:Math.sin(now*Math.min(14,Math.abs(st.speed)*1.8))*.45},dt);actor.rodRoot.visible=false;}}p.position.set(x,y,z+Math.round((st.viewZ40-z)/2600)*2600);p.rotation.y=st.foot&&!st.roam?psi:driveYaw19;p.rotation.z=st.foot?0:-st.steer*(st.car==='bike'?.12:.035)*Math.min(1,Math.abs(st.speed)/3);for(const wheel of p.userData.wheels){wheel.rotation.x+=st.speed*dt/.39;wheel.rotation.y=wheel.position.z>.1?st.steer*.26:0;}
@@ -2947,10 +2956,108 @@ function buildPorts(st){
  head37.value.set(x,z,st.foot||st.car==='bike'?0:Math.sin(driveYaw19),st.foot||st.car==='bike'?0:Math.cos(driveYaw19));
  updateCoastPeers25(st,dt);R.render(S,C);return projectLabel(anchor);}
  function pick(e,st){const r=canvas.getBoundingClientRect(),ray=new T.Raycaster();C.updateMatrixWorld(true);ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),C);if(st.foot&&cars[st.car].visible&&ray.intersectObject(cars[st.car],true).some(h=>h.object.visible&&h.object.isMesh))return {vehicle:true};const z=-st.pos/st.total*2600,mapHit=hit=>({x:480+(hit.z-z-(st.origin40||0))/roadScale16,y:roadShore16+(hit.x-cx(hit.z)+3-(st.shift39||0))/roadScale16});const land=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3());if(land){if(st.foot&&Math.abs(ray.ray.direction.y)>.005){for(let j=0;j<5;j++){const k=(H(land.x,land.z)-ray.ray.origin.y)/ray.ray.direction.y;if(k<0||k>250)break;ray.ray.at(k,land)}}const q=mapHit(land);if(onLand(q.x,q.y)&&H(land.x,land.z)>=-.05)return {...q,water:false};}const water=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),.9),new T.Vector3());if(water){const q=mapHit(water);if(q.y<roadShore16+10&&H(water.x,water.z)<=-.87)return {...q,water:true};}return null;}
- return {render,pick};}
+ return {render,pick,peerBodies42(){const list=[];for(const a of coastPeers25.values())if(a.kind!=='foot'&&a.root.visible&&a.collisionReady42){const p=a.root.position;list.push(DriveSafety42.body(p.x,-p.z,Math.PI-a.root.rotation.y,a.kind,{source:'peer'}))}return list;}};}
 
 function analogStick18(el,axis,onChange,canUse){let id=null,origin=null;const knob=el.querySelector('.knob18');const reset=()=>{const old=id;id=null;origin=null;el.classList.remove('held18');knob.style.transform='translate(-50%,-50%)';onChange(0,0);if(old!==null)try{if(el.hasPointerCapture(old))el.releasePointerCapture(old)}catch{}};function set(e){const r=el.getBoundingClientRect(),radius=Math.max(22,r.width*.36);let x=(e.clientX-origin.x)/radius,y=axis==='x'?0:(e.clientY-origin.y)/radius,d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}knob.style.transform=`translate(calc(-50% + ${x*radius}px),calc(-50% + ${y*radius}px))`;const m=Math.hypot(x,y),v=m<.055?0:Math.min(1,(m-.055)/.945);onChange(m?x/m*v:0,m?y/m*v:0);}
  el.addEventListener('pointerdown',e=>{if(id!==null||e.button>0||!canUse())return;e.preventDefault();e.stopPropagation();id=e.pointerId;const r=el.getBoundingClientRect();origin={x:r.left+r.width/2,y:r.top+r.height/2};el.classList.add('held18');try{el.setPointerCapture(id)}catch{}set(e)});el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;e.preventDefault();e.stopPropagation();set(e)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{if(e.pointerId===id)reset()});for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,e=>{if(e.pointerId===id)reset()},true);el.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('blur',reset);window.addEventListener('orientationchange',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});return {reset};}
+// === 4.2 local driving collision and fair road etiquette ===
+// The road is periodic. Bodies use (x,s) in metres, not compressed route units.
+const DriveSafety42=(()=>{
+ const length=2600,delta=(a,b)=>((a-b+length/2)%length+length)%length-length/2;
+ const angle=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+ const dims=kind=>kind==='bike'?{w:.39,l:1.09}:{w:1.10,l:2.19};
+ const wrap=s=>((s%length)+length)%length;
+ const body=(x,s,yaw,kind='car',extra={})=>({x,s:wrap(s),yaw,...dims(kind),kind,...extra});
+ const lerp=(a,b,u)=>({...a,...b,x:a.x+(b.x-a.x)*u,s:wrap(a.s+delta(b.s,a.s)*u),yaw:a.yaw+angle(b.yaw,a.yaw)*u});
+ function penetration(a,b){
+  const dx=b.x-a.x,ds=delta(b.s,a.s);
+  if(Math.abs(dx)>6.5||Math.abs(ds)>6.5)return -1;
+  const fA=[Math.sin(a.yaw),Math.cos(a.yaw)],rA=[fA[1],-fA[0]],fB=[Math.sin(b.yaw),Math.cos(b.yaw)],rB=[fB[1],-fB[0]];
+  const dot=(u,v)=>u[0]*v[0]+u[1]*v[1];
+  let low=Infinity;
+  for(const u of [fA,rA,fB,rB]){
+   const radius=a.l*Math.abs(dot(fA,u))+a.w*Math.abs(dot(rA,u))+b.l*Math.abs(dot(fB,u))+b.w*Math.abs(dot(rB,u));
+   const d=radius-Math.abs(dx*u[0]+ds*u[1]);if(d<=0)return d;
+   low=Math.min(low,d);
+  }
+  return low;
+ }
+ function sweep(a,b,objects){
+  const distance=Math.hypot(b.x-a.x,delta(b.s,a.s)),rotation=Math.abs(angle(b.yaw,a.yaw));
+  if(!objects.length||(distance<1e-6&&rotation<1e-6))return {pose:b,fraction:1,hit:null};
+  const near=objects.filter(o=>Math.abs(delta(o.s,a.s))<distance+7&&Math.abs(o.x-a.x)<distance+7);
+  if(!near.length)return {pose:b,fraction:1,hit:null};
+  const steps=Math.max(1,Math.ceil(distance/.22),Math.ceil(rotation/.09));
+  const initial=near.map(o=>({o,depth:penetration(a,o),dist:Math.hypot(o.x-a.x,delta(o.s,a.s))}));
+  function blocker(q){
+   for(const k of initial){
+    const d=penetration(q,k.o);if(d<=0)continue;
+    // Recover from a network jump/load overlap only when moving away. Never
+    // trap a player inside an obstacle, nor let them travel deeper into it.
+    if(k.depth>0&&d<=k.depth+.001&&Math.hypot(k.o.x-q.x,delta(k.o.s,q.s))>k.dist+.0001)continue;
+    return k.o;
+   }
+   return null;
+  }
+  let last=0;
+  for(let i=1;i<=steps;i++){
+   const u=i/steps,q=lerp(a,b,u),hit=blocker(q);
+   if(hit){
+    let lo=last,hi=u;for(let j=0;j<7;j++){const mid=(lo+hi)/2;if(blocker(lerp(a,b,mid)))hi=mid;else lo=mid}
+    return {pose:lerp(a,b,lo),fraction:lo,hit};
+   }
+   last=u;
+  }
+  return {pose:b,fraction:1,hit:null};
+ }
+ function monitor(notice,deduct){
+  let lastRisk=-Infinity,contactAt=-Infinity,contactKind='',contacting=false,armed=false,pushing=0,chargedContact=false;
+  let mode='',stopped=0,blocked=0,warnedStop=false,chargedStop=false;
+  function charge(reason,message){const r=deduct(reason);
+   notice(message+(r?.applied?' · 주민 평판 −1':' · 기존 감점 유지'),r?.applied?'penalty':'warn');
+  }
+  function resetStop(){mode='';stopped=blocked=0;warnedStop=chargedStop=false}
+  function updateContact(dt,c,propel,now){
+   if(!c){if(now-contactAt>550){contacting=armed=chargedContact=false;pushing=0;contactKind=''}return}
+   const newContact=!contacting||c.source!==contactKind||now-contactAt>800;
+   contactAt=now;contacting=true;contactKind=c.source;
+   const risky=c.source!=='peer'&&propel&&c.impact>=5;
+   if(newContact){
+    armed=chargedContact=false;pushing=0;
+    // Remote peers' positions are estimated; do not assess reputation from them.
+    if(risky){
+     armed=true;
+     if(now-lastRisk<120000){charge('collision','반복된 위험 충돌 · 안전 운전을 지켜 주세요');chargedContact=true}
+     else notice('충돌! 급가속을 멈추고 안전거리를 확보하세요','warn');
+     lastRisk=now;
+    }else notice(c.source==='peer'?'다른 이용자 차량과 거리를 유지하세요':c.source==='wall'?'장애물 접촉 · 후진해 공간을 확보하세요':'차량 접촉 · 안전거리 확보','warn');
+   }
+   if(armed&&!chargedContact&&propel){
+    pushing+=dt;
+    if(pushing>=3){charge('collision','경고 후 계속 밀어붙임 · 안전 운전 위반');chargedContact=true;lastRisk=now}
+   }else if(!propel)pushing=0;
+  }
+  function updateStop(dt,o,now){
+   if(!o||!o.unsafe||o.queue&&!o.parked){resetStop();return}
+   const next=o.parked?'parked':'stopped';
+   if(mode!==next){resetStop();mode=next}
+   stopped+=dt;
+   if(o.blocking)blocked+=dt;else blocked=0;
+   if(!warnedStop&&(o.parked||stopped>=12)){
+    warnedStop=true;
+    notice(o.parked?'차도에 주차했어요 · 갓길로 옮겨 주세요':'차도에 오래 정차 중입니다 · 갓길로 이동하세요','warn');
+   }
+   // Brief stops, traffic queues and ordinary congestion do not incur a penalty.
+   // Leaving the vehicle in an active travel lane or sustained actual obstruction does.
+   if(!chargedStop&&warnedStop&&stopped>=30&&(o.parked||blocked>=8)&&now-contactAt>8000){
+    chargedStop=true;charge('obstruction','주행 차로를 계속 막고 있어요 · 갓길 주차 이용');
+   }
+  }
+  return {contact:updateContact,stop:updateStop,resetStop,get stopWarning(){return warnedStop?(mode==='parked'?'차도 주차 · 차량을 갓길로 옮기세요':'장시간 차도 정차 · 갓길로 이동하세요'):''}};
+ }
+ return {body,delta,penetration,sweep,monitor};
+})();
+
 const Coast13=(()=>{
  const nodes=[['도두항',0,33.506,126.466],['이호테우',null,33.497,126.452],['구엄 돌염전',null,33.482,126.375],['애월항 · 한담',2,33.469,126.31],['협재 · 금릉',null,33.389,126.235],['신창 풍차해안',null,33.345,126.174],['자구내포구',3,33.308,126.163],['수월봉',null,33.292,126.164],['모슬포항',4,33.214,126.249],['송악산',null,33.203,126.289],['사계해안',5,33.225,126.31],['중문 해안',null,33.238,126.41],['서귀포항',6,33.239,126.565],['위미항',7,33.274,126.66],['표선 해안',null,33.326,126.836],['섭지코지',null,33.424,126.929],['성산포항',8,33.47,126.934],['세화 해안',null,33.526,126.861],['월정리',null,33.557,126.795],['김녕항',9,33.558,126.737],['함덕 해안',null,33.543,126.668],['삼양 해안',null,33.525,126.586],['용담 해안',1,33.521,126.494]];
  let sum=0;const seg=nodes.map((n,i)=>{const q=nodes[(i+1)%nodes.length];let len=Math.max(150,Math.hypot((q[2]-n[2])*111,(q[3]-n[3])*93)*75);let a={name:n[0],region:n[1],lat:n[2],lon:n[3],start:sum,len};sum+=len;return a});
@@ -2961,7 +3068,7 @@ const Coast13=(()=>{
  function footGate20(){return gate20(wrap(pos-(p.x-480)*roadScale16*sum/2600));}
  let parkedTrip20=null;
  let driveLookYaw32=0,driveLookPitch32=0,brakeHeld32=false,reverseAllowed32=false;let footOrbit=-Math.PI/2,footPitch25=.24,footZoom=8.7,footFace=-Math.PI/2,footBasis19=null,footManual19=-99,footSnap=true,driveSnap19=true,restoring19=false,storageWarn19=false,lastSave16=0,active=false,rock=null,car='bike',pos=0,speed=0,lane=0,heading=1,steer=0,view=0,travelTime=0,lastNotice=0,pressed=new Set(),raf=0,frameAt=0,priorFocus=null,traffic=[],collisionCool=0;
- const ui=document.createElement('section');ui.id='coastDrive13';ui.hidden=true;ui.innerHTML=`<canvas id="roadCanvas13" aria-label="제주 해안도로 주행 화면"></canvas><div id="roadNick13"></div><div class="driveTop13"><div><small>오늘도 바다 · 제주 해안도로</small><strong id="roadName13">제주 해안도로</strong><span id="roadNext13"></span><button id="roadPort13" type="button" class="primary">항구 입장</button></div><canvas id="roadMini13" width="210" height="125" aria-label="축소 제주 해안 지도"></canvas></div><div class="driveMid13"><button id="roam39" type="button">자유 주행</button><button id="roadView13">시점 변경</button><button type="button" id="extras39" aria-expanded="false">더보기</button><button id="fm33">라디오</button><button id="roadLookReset32">↺ 정면</button><button id="roadSky13">하늘</button><button id="roadReturn13">가까운 항구</button><button id="roadQuit13">종료</button></div><div class="driveBottom13"><div class="driveSpeed13"><b id="roadSpeed13">0</b><small>km/h · 가상</small><span id="roadRide13"></span></div><div class="driveActions13"><span id="roadHint13">차를 세우고 내려 걸어서 갯바위로 접근하세요.</span><div><button id="roadFish13" class="primary">하차<span class="pcKey17"> (F)</span></button><button type="button" id="boostPc39" aria-keyshortcuts="Shift">부스트 OFF</button><button id="roadTurn13" type="button" title="반대 방향으로 유턴 (U)" aria-keyshortcuts="U">유턴</button></div></div><div class="driveControls13" aria-label="모바일 운전 조작"><div class="driveThumb17 steer17"><button class="utility17" id="boostTouch39" type="button" aria-label="부스트 켜기">부스트 OFF</button><div id="driveStick18" class="stick18" role="group" aria-label="드래그로 차량 조향"><div class="cardinal18"><span class="left">◀</span><span class="right">▶</span></div><span class="knob18">↔</span></div></div><div class="driveThumb17 pedals17"><button class="utility17" data-drive13=" " aria-label="급제동">■ 급정지</button><button data-drive13="s" aria-label="브레이크, 정지 후 다시 누르면 후진">▼<small>제동 / 후진</small></button><button data-drive13="w" aria-label="가속">▲<small>가속</small></button></div></div><small class="driveKeys13">W 가속 · S 브레이크/후진 · A/D 조향 · U 유턴 · Shift 부스트 전환 · Space 정지</small></div>`;document.body.append(ui);
+ const ui=document.createElement('section');ui.id='coastDrive13';ui.hidden=true;ui.innerHTML=`<canvas id="roadCanvas13" aria-label="제주 해안도로 주행 화면"></canvas><div id="roadNick13"></div><div id="roadWarning42" role="status" aria-live="polite" hidden></div><div class="driveTop13"><div><small>오늘도 바다 · 제주 해안도로</small><strong id="roadName13">제주 해안도로</strong><span id="roadNext13"></span><button id="roadPort13" type="button" class="primary">항구 입장</button></div><canvas id="roadMini13" width="210" height="125" aria-label="축소 제주 해안 지도"></canvas></div><div class="driveMid13"><button id="roam39" type="button">자유 주행</button><button id="roadView13">시점 변경</button><button type="button" id="extras39" aria-expanded="false">더보기</button><button id="fm33">라디오</button><button id="roadLookReset32">↺ 정면</button><button id="roadSky13">하늘</button><button id="roadReturn13">가까운 항구</button><button id="roadQuit13">종료</button></div><div class="driveBottom13"><div class="driveSpeed13"><b id="roadSpeed13">0</b><small>km/h · 가상</small><span id="roadRide13"></span><small id="roadSafety42">운전 감점 0점</small></div><div class="driveActions13"><span id="roadHint13">차를 세우고 내려 걸어서 갯바위로 접근하세요.</span><div><button id="roadFish13" class="primary">하차<span class="pcKey17"> (F)</span></button><button type="button" id="boostPc39" aria-keyshortcuts="Shift">부스트 OFF</button><button id="roadTurn13" type="button" title="반대 방향으로 유턴 (U)" aria-keyshortcuts="U">유턴</button></div></div><div class="driveControls13" aria-label="모바일 운전 조작"><div class="driveThumb17 steer17"><button class="utility17" id="boostTouch39" type="button" aria-label="부스트 켜기">부스트 OFF</button><div id="driveStick18" class="stick18" role="group" aria-label="드래그로 차량 조향"><div class="cardinal18"><span class="left">◀</span><span class="right">▶</span></div><span class="knob18">↔</span></div></div><div class="driveThumb17 pedals17"><button class="utility17" data-drive13=" " aria-label="급제동">■ 급정지</button><button data-drive13="s" aria-label="브레이크, 정지 후 다시 누르면 후진">▼<small>제동 / 후진</small></button><button data-drive13="w" aria-label="가속">▲<small>가속</small></button></div></div><small class="driveKeys13">W 가속 · S 브레이크/후진 · A/D 조향 · U 유턴 · Shift 부스트 전환 · Space 정지</small></div>`;document.body.append(ui);
  const canvas=$('roadCanvas13'),ctx=canvas.getContext('2d'),driveGL=document.createElement('canvas');driveGL.id='roadGL14';driveGL.hidden=true;canvas.after(driveGL);let road3D=null,roadTried=false;driveGL.addEventListener('webglcontextlost',e=>{e.preventDefault();road3D=null;roadTried=true;});driveGL.addEventListener('webglcontextrestored',()=>{roadTried=false;road3D=null;driveSnap19=footSnap=true;});const map=$('roadMini13'),mc=map.getContext('2d'); const J=Island39;
  let roam39=null,footLift39=0,islandView39=false;
  const current39=()=>pos/sum*2600;
@@ -2976,6 +3083,80 @@ const Coast13=(()=>{
  function point40(s,d){
   return {x:480+(current39()-s)/roadScale16,y:roadShore16+(roadX16(-s)+d-roadCoast16(-s)+3)/roadScale16}
  }
+ 
+ // Collision is separate from rendering cadence. Both player and traffic use
+ // the same world positions and vehicle dimensions; peers are local estimates.
+ const parkWarning42=document.createElement('div');parkWarning42.id='parkWarning42';parkWarning42.hidden=true;parkWarning42.setAttribute('role','status');document.body.append(parkWarning42);
+ let notice42={text:'',level:'warn',until:0},wallHit42=null,scoreAt42=-Infinity;
+ const safety42=DriveSafety42.monitor((text,level)=>{notice42={text,level,until:performance.now()+6500};collisionCool=3;},kind=>globalThis.__village39?.drivingPenalty(kind));
+ function playerBody42(){
+  const s=current39(),x=roadX16(-s)+offset39(),yaw=roam39?.yaw??(along39(s,heading)+(arc38?.phase==='arc'?arc38.side*arc38.angle:0));
+  return DriveSafety42.body(x,s,yaw,car,{source:'player'});
+ }
+ function npcBody42(n,i){
+  const s=n.pos*2600/sum,h=n.heading,x=roadX16(-s)+h*n.side,yaw=Math.atan2((roadX16(-s-.5)-roadX16(-s+.5))*h+Math.tan(n.yaw||0),h);
+  return DriveSafety42.body(x,s,yaw,i%4===1?'truck':'car',{source:'npc',index:i});
+ }
+ function blockers42(){
+  // Rendered peers are estimated locally; their movement is never modified,
+  // and no reputation consequence is assessed from network position estimates.
+  return traffic.map(npcBody42).concat(road3D?.peerBodies42?.()||[]);
+ }
+ function stopAssessment42(parked=false){
+  const b=playerBody42(),off=offset39(),extent=Math.abs(Math.cos(b.yaw))*b.w+Math.abs(Math.sin(b.yaw))*b.l;
+  const port=nearestPort(pos),safePort=Math.hypot(ringDist(pos,port.start)*2600/sum,Math.max(0,off))<=portRange20;
+  const unsafe=Math.abs(off)-extent<4.4&&Math.abs(off)<8.5&&!safePort&&!arc38&&!roam39?.fork&&!roam39?.turn&&(parked||Math.abs(speed)<.65);
+  if(!unsafe)return {unsafe:false};
+  let queue=false,blocking=false;
+  for(const n of traffic){
+   const ns=n.pos*2600/sum;
+   if(Math.abs(n.heading*n.side-off)>extent+1.25)continue;
+   const ahead=J.delta(ns,b.s)*n.heading;
+   if(n.heading===heading&&ahead>0&&ahead<15&&n.pace<4.5)queue=true;
+   if(ahead<0&&ahead>-35&&n.pace<7.5)blocking=true;
+  }
+  return {unsafe,queue,blocking,parked};
+ }
+ function showSafety42(){
+  const temporary=notice42.until>performance.now()?notice42:null, persistent=safety42.stopWarning;
+  const text=temporary?.text||persistent,level=temporary?.level||'warn';
+  const el=$('roadWarning42'),target=active?el:rock?parkWarning42:null;
+  if(el)el.hidden=target!==el||!text;
+  parkWarning42.hidden=target!==parkWarning42||!text;
+  if(target&&text){
+   if(target.textContent!==text)target.textContent=text;
+   target.dataset.level=level;
+  }
+  if(active&&performance.now()-scoreAt42>=350){
+   scoreAt42=performance.now();const score=globalThis.__village39?.stats?.().driving||0,tag=$('roadSafety42');
+   if(tag&&tag.textContent!=='운전 감점 '+score+'점')tag.textContent='운전 감점 '+score+'점';
+  }
+ }
+ function resetSafety42(){
+  safety42.resetStop();safety42.contact(0,null,false,performance.now()+1000);notice42.until=0;wallHit42=null;scoreAt42=-Infinity;parkWarning42.hidden=true;
+  const el=$('roadWarning42');if(el)el.hidden=true
+ }
+ function playerCollision42(from,turnBefore,roamBefore){
+  const to=playerBody42(),hit=DriveSafety42.sweep(from,to,blockers42());
+  if(!hit.hit)return null;
+  const impact=Math.abs(speed);
+  if(turnBefore||arc38){
+   // The U-turn state tracks arc length; pause at the last valid state.
+   // A newly started turn is cancelled to permit reverse and avoid a trap.
+   if(turnBefore){arc38={...turnBefore,paused:true,blocked42:true};heading=from.heading;pos=from.pos;lane=from.lane}
+   else{arc38=null;heading=from.heading;pos=from.pos;lane=from.lane;hold38=heldSide38=0}
+   roam39=roamBefore;
+  }else{
+   const q=hit.pose;
+   if(roam39){roam39.yaw=q.yaw;roam39.turn=0;roam39.fork=null;heading=Math.cos(q.yaw)>=0?1:-1;}
+   else heading=from.heading;
+   pos=wrap(q.s*sum/2600);
+   lane=(q.x-roadX16(-q.s))*heading/3.5;
+  }
+  speed=0;steer=0;collisionCool=3;
+  return {source:hit.hit.source,impact};
+ }
+
  function parkX40(x){
   return 480+Math.round((x-480)/lap40)*lap40
  }
@@ -3159,7 +3340,7 @@ const Coast13=(()=>{
   const diff=Math.atan2(Math.sin(target-r.yaw),Math.cos(target-r.yaw));
   r.yaw+=clamp(diff,-dt*2.15,dt*2.15);r.yaw=Math.atan2(Math.sin(r.yaw),Math.cos(r.yaw));
   steer=clamp(diff,-.7,.7);
-  if(J.hits(roadX16(-s)+d,J.wrap(s),car==='bike'?.62:1.41)){r.msg=1.6;r.fork=null;speed=0;return true}
+  if(J.hits(roadX16(-s)+d,J.wrap(s),car==='bike'?.62:1.41)){wallHit42={source:'wall',impact:Math.abs(speed)};r.msg=1.6;r.fork=null;speed=0;return true}
   heading=Math.cos(r.yaw)>=0?1:-1;pos=J.wrap(s)*sum/2600;lane=d*heading/3.5;
   if(d>15.996){
    r.fork=null;r.yaw=Math.PI/2;steer=0;center38=f.held;
@@ -3213,7 +3394,7 @@ const Coast13=(()=>{
     if(!contact(x,ns,r.yaw+angle))px=x;
     else if(!contact(nx,s,r.yaw+angle))ps=s;
     else {px=x;ps=s;angle=0;r.turn=0}
-    if(Math.hypot(px-x,J.delta(ps,s))<Math.abs(delta)*.25){if(Math.abs(speed)>8)globalThis.__village39?.penalty();speed=0;}
+    if(Math.hypot(px-x,J.delta(ps,s))<Math.abs(delta)*.25){wallHit42={source:'wall',impact:Math.abs(speed)};speed=0;}
     else speed*=Math.exp(-dt*5);
     r.msg=1.6;
    }
@@ -3299,8 +3480,8 @@ const roadNick=$('roadNick13');
  function releaseDrive17(id){if(drivePointers17.delete(id))syncDrive17()}
 
  function open(k,resume=false){if(!vehicles[k]||phase!=='idle'||room||TipRun.onBoat()||World3D.preparing||World3D.scenic)return false;const a=vehicles[k];if(!resume){const fee=life.owned.includes(a.id)?0:a.rent;if(life.cash<fee){say('대여료가 부족해요.','무료 자전거를 선택해 주세요.');return false}life.cash-=fee;roam39=null;footLift39=0;parkedTrip20=null;pos=seg.find(n=>n.region===life.region)?.start||0;heading=1;lane=.52;persist();}
-  more39(false);showBoost39(false);resetTurn38();car=k;resetSprint20();globalThis.__walk18?.reset();active=true;rock=null;driveSnap19=true;driveLookYaw32=driveLookPitch32=0;document.body.classList.remove('rocking13','road3d16');ui.append(roadNick);canvas.after(driveGL);speed=0;steer=0;clearKeys();path=[];pendingAction=null;resting=false;close();Mobile.hideDrawer();priorFocus=document.activeElement;ui.hidden=false;document.body.classList.add('driving13');ensureTraffic40();frameAt=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);saveLocation();return true;}
- function hide(){if(roam39)roam39.fork=null;active=false;gate40.hidden=true;showBoost39(false);resetTurn38();clearRoadPointers32();clearKeys();speed=0;cancelAnimationFrame(raf);ui.hidden=true;document.body.classList.remove('driving13');}
+  more39(false);showBoost39(false);resetTurn38();resetSafety42();car=k;resetSprint20();globalThis.__walk18?.reset();active=true;rock=null;driveSnap19=true;driveLookYaw32=driveLookPitch32=0;document.body.classList.remove('rocking13','road3d16');ui.append(roadNick);canvas.after(driveGL);speed=0;steer=0;clearKeys();path=[];pendingAction=null;resting=false;close();Mobile.hideDrawer();priorFocus=document.activeElement;ui.hidden=false;document.body.classList.add('driving13');ensureTraffic40();frameAt=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);saveLocation();return true;}
+ function hide(){resetSafety42();if(roam39)roam39.fork=null;active=false;gate40.hidden=true;showBoost39(false);resetTurn38();clearRoadPointers32();clearKeys();speed=0;cancelAnimationFrame(raf);ui.hidden=true;document.body.classList.remove('driving13');}
  function tripSnapshot20(){return {roam:data39(),pos,lane,heading,car,view,foot:rock?{map40:true,x:p.x,y:p.y,orbit:footOrbit,face:footFace,zoom:footZoom}:null};}
  function goPort(a){if(arc38||!a||!regions[a.region]||phase!=='idle')return false;const parked=tripSnapshot20();hide();resetSprint20();regionChange(a.region);parkedTrip20={...parked,region:a.region};Mobile.resetCamera();saveLocation();say(a.name+'에 도착했어요.','항구를 이용한 뒤 주차 차량으로 돌아갈 수 있어요.');return true;}
  function askPort(nearOnly=true){if(arc38||roam39?.turn||quitDialogOpen06||phase!=='idle'||World3D.preparing||World3D.scenic||$('modal').classList.contains('open')||(!active&&!rock))return false;if(active&&Math.abs(speed)>.7){$('roadHint13').textContent='먼저 차량을 정지하세요.';return false;}const gate=rock?footGate20():gate20(),a=gate.a;if(nearOnly&&!gate.near){if(active)$('roadHint13').textContent=a.name+' 입구까지 '+Math.ceil(gate.meters)+'m';else say('항구 입구로 이동하세요.',a.name+'까지 '+Math.ceil(gate.meters)+'m');return false;}const was=ui.hidden;ui.hidden=true;clearKeys();globalThis.__walk18?.reset();resetSprint20();modal(`<h2>${a.name}에 들어가시겠습니까?</h2><p>주차한 차량의 위치와 대여 상태는 유지됩니다.</p><div class="exit-actions"><button id="roadNo13">아니요 (N)</button><button class="primary" id="roadYes13">예 (Y)</button></div>`);$('roadNo13').onclick=()=>{close();ui.hidden=was;};$('roadYes13').onclick=()=>{close();goPort(a)};return true;}
@@ -3322,7 +3503,7 @@ const roadNick=$('roadNick13');
  }
  path=[];pendingAction=null;keys.clear();Shore.rebuild();roomControls();document.querySelectorAll('[data-venue]').forEach(b=>b.hidden=true);btn.hidden=false;Mobile.resetCamera();footSnap=true;footBasis19=null;footFollow27=false;footGoal28=null;directionIntent28=null;lastMapFace28=null;footManual19=-99;lastFootMove21=-99;footOrbit=Number.isFinite(saved?.orbit)?saved.orbit:fork?Math.PI/2:-Math.PI/2;footFace=Number.isFinite(saved?.face)?saved.face:footOrbit;footZoom=Number.isFinite(saved?.zoom)?clamp(saved.zoom,4,14):8.7;footPitch25=.24;const stage=document.querySelector('.stage');stage.append(driveGL,roadNick);if(road3D){driveGL.hidden=false;document.body.classList.add('road3d16')}else{driveGL.hidden=true;roadNick.hidden=true;}say(fork?'돌담마을 입구':rock.name,fork?'길을 따라 걸어가거나 마을까지 걷기를 누르세요.':'차에서 내렸어요. 해안으로 걸어가 바다를 향한 뒤 캐스팅 버튼을 누르고, 차량 옆에서 F로 탑승하세요.');}
  function dismount(saved=null){ensureTraffic40();resetSprint20();const a=at(pos),near=nearestPort(pos);hide();life.region=near.region;room=null;rock={name:offset39()>10?J.nearby(current39(),offset39()):a.name+(offset39() < -12?' 인근 갯바위':' 해안도로'),id:Math.floor(pos/45),pos};document.body.classList.add('rocking13');rockGeometry(saved);persist();saveLocation();}
- function fish(){if(!active||arc38||roam39?.turn||Math.abs(speed)>.7||quitDialogOpen06)return;dismount();}
+ function fish(){if(!active||arc38||roam39?.turn||Math.abs(speed)>.7||quitDialogOpen06)return;dismount();safety42.stop(.01,stopAssessment42(true),performance.now());showSafety42();}
  function nearCar(){return !!rock&&Math.hypot(p.x-parkX40(p.x),p.y-rock.park.y)<=30;}
  function tapCar19(){if(!rock||phase!=='idle')return false;if(nearCar())return back();const candidates=parkPoints40(p.x).sort((a,b)=>dist(a,p)-dist(b,p));for(const target of candidates){originalGo(target.x,target.y);if(path.length){say(car==='bike'?'자전거로 돌아가는 중':'차량으로 돌아가는 중','가까이에서 탑승을 누르세요.');return true}}return false;}
  function back(){if(!rock)return;if(phase!=='idle'||World3D.preparing||World3D.scenic){say('먼저 채비를 회수해 주세요.','조과를 정리한 뒤 차량에 탑승할 수 있어요.');return}if(!nearCar()){say('차량까지 걸어가세요.','차량에 가까이 가면 F 또는 탑승 버튼으로 탈 수 있어요.');return;}if(quitDialogOpen06||$('modal').classList.contains('open'))return false;const k=car;globalThis.__walk18?.reset();if(!open(k,true))return false;btn.hidden=true;configureCoast(life.region);roomControls();saveLocation();return true;}
@@ -3391,6 +3572,14 @@ const roadNick=$('roadNick13');
    if(!arc38)return false;
   }
   const u=arc38;
+  // Braking after a blocked arc releases the manoeuvre instead of trapping the
+  // driver in a paused U-turn. In 3D, retain the actual orientation.
+  if(u.blocked42&&(brake||stop)){
+   const b=playerBody42();arc38=null;hold38=heldSide38=0;speed=steer=0;
+   if(road3D&&u.phase==='arc'){roam39={yaw:b.yaw,turn:0,msg:0};heading=Math.cos(b.yaw)>=0?1:-1;lane=(b.x-roadX16(-b.s))*heading/3.5}
+   brakeHeld32=brake;reverseAllowed32=false;return true
+  }
+  if(u.blocked42&&accelerate)u.blocked42=false;
   brakeHeld32=brake;reverseAllowed32=false;
   driveLookYaw32*=Math.exp(-dt*6);driveLookPitch32*=Math.exp(-dt*6);
   if(stop||brake){
@@ -3443,12 +3632,13 @@ const roadNick=$('roadNick13');
   }))
  }
  function traffic40(dt){
-  if(!active&&!rock)return;
+  if(!active&&!rock){parkWarning42.hidden=true;return;}
   ensureTraffic40();
-  const parked=current39(),off=offset39(),person=rock?local40(p.x,p.y):null;
+  const parked=current39(),off=offset39(),person=rock?local40(p.x,p.y):null,player=playerBody42();
   const half=car==='bike'?.62:1.2;
   const across=Math.abs(Math.sin(roam39?.yaw??0))*(car==='bike'?.65:1.44);
-  for(const n of traffic){
+  for(let index=0;index<traffic.length;index++){
+   const n=traffic[index],oldBody=npcBody42(n,index);
    const s=n.pos*2600/sum,h=n.heading,along=J.delta(parked,s)*h,sideDist=off*h;
    let desired=n.vel;
    // Give a parked vehicle room on the paved shoulder, then rejoin the lane.
@@ -3465,6 +3655,12 @@ const roadNick=$('roadNick13');
    };
    if(person&&Math.abs(person.d-h*n.side)<2.2)stopFor(J.delta(person.s,s)*h,5);
    if(arc38?.phase==='arc')stopFor(along,7);
+   // Anticipate a moving player ahead, a stopped vehicle, or an oncoming
+   // player encroaching on the lane. The solid-body sweep is the final guard.
+   if(Math.abs(sideDist-n.side)<half+across+1.25&&along>=-1&&along<38){
+    const follow=heading===h&&!roam39&&active?Math.max(0,speed):0;
+    desired=Math.min(desired,Math.sqrt(Math.max(0,follow*follow+8*Math.max(0,along-5.1))));
+   }
    for(const other of traffic)if(other!==n&&other.heading===h){
     const gap=J.delta(other.pos*2600/sum,s)*h;
     if(gap>0&&gap<40)desired=Math.min(desired,Math.sqrt(Math.max(0,other.pace**2+8*(gap-10))))
@@ -3475,11 +3671,21 @@ const roadNick=$('roadNick13');
     if(gap>0&&gap<4.1+n.pace*dt)n.pace=0
    }
    const dist=n.pace*dt;
-   n.yaw+=(Math.atan2((n.side-prev)*h,Math.max(.08,dist))-n.yaw)*(1-Math.exp(-dt*9));
-   n.pos=wrap(n.pos+dist*h*sum/2600);n.roll=(n.roll+dist/.37)%(Math.PI*2)
+   const candidateYaw=n.yaw+(Math.atan2((n.side-prev)*h,Math.max(.08,dist))-n.yaw)*(1-Math.exp(-dt*9));
+   const candidate={...n,pos:wrap(n.pos+dist*h*sum/2600),yaw:candidateYaw};
+   const blocked=DriveSafety42.sweep(oldBody,npcBody42(candidate,index),[player,...traffic.filter(q=>q!==n).map(q=>npcBody42(q,traffic.indexOf(q)))]);
+   if(blocked.hit){
+    // Keep the previous orientation and position together. A rotated corner
+    // can contact the player's car before the centre reaches its destination.
+    n.side=prev;n.pace=0
+   }else{
+    n.pos=candidate.pos;n.yaw=candidateYaw;n.roll=(n.roll+dist/.37)%(Math.PI*2)
+   }
+
   }
+  if(rock&&!document.hidden&&!Cove.intro&&!World3D.preparing&&!quitDialogOpen06&&!$('modal').classList.contains('open')){safety42.stop(dt,stopAssessment42(true),performance.now());showSafety42()}
  }
- function physics(dt){if(ui.hidden||quitDialogOpen06||$('modal').classList.contains('open')||document.hidden){clearKeys();speed=0;return}const a=vehicles[car],boost=boost39?1.12:1,max=a.max*boost,acc=pressed.has('w'),brake=pressed.has('s'),stop=pressed.has(' ');
+ function physics(dt){if(ui.hidden||Cove.intro||World3D.preparing||quitDialogOpen06||$('modal').classList.contains('open')||document.hidden){clearKeys();speed=0;safety42.resetStop();return}const from={...playerBody42(),heading,pos,lane},turnBefore=arc38?{...arc38}:null,roamBefore=roam39?{...roam39,fork:roam39.fork?{...roam39.fork}:null}:null;wallHit42=null;const a=vehicles[car],boost=boost39?1.12:1,max=a.max*boost,acc=pressed.has('w'),brake=pressed.has('s'),stop=pressed.has(' ');
  const axis38=input38();
  if(!roam39&&!arc38&&acc&&!brake&&!stop&&speed>.25&&axis38*heading>.56&&offset39()>=4.75&&J.gap(current39())<5.25)startFork40();
  const turning38=roam39?(freeStep39(dt,axis38,acc,brake,stop,a,boost),true):turnDrive38(dt,axis38,acc,brake,stop);
@@ -3505,8 +3711,13 @@ const roadNick=$('roadNick13');
  lane=clamp(lane+shift,-edgeLimit37,edgeLimit37);
  pos=wrap(pos+speed*heading*dt*sum/2600);
  }
- travelTime+=dt;collisionCool=Math.max(0,collisionCool-dt);for(const n of traffic){
-  if(!turning38&&ringDist(pos,n.pos)*2600/sum<6&&Math.abs(offset39()-n.heading*n.side)<1.12&&Math.abs(speed)>3&&!collisionCool){speed*=.34;collisionCool=1.5;$('roadHint13').textContent='차량과 가까워 감속했어요.';}}}
+ travelTime+=dt;collisionCool=Math.max(0,collisionCool-dt);
+  const propel=acc&&!brake&&!stop||brake&&!stop&&speed<-.75;
+  const contact=playerCollision42(from,turnBefore,roamBefore)||wallHit42;
+  safety42.contact(dt,contact,propel,performance.now());
+  safety42.stop(dt,stopAssessment42(false),performance.now());
+  showSafety42()
+ }
  const P=(c,pts,color)=>{c.fillStyle=color;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill()};const grad=(c,x,y,x2,y2,colors)=>{const a=c.createLinearGradient(x,y,x2,y2);colors.forEach((v,i)=>a.addColorStop(i/(colors.length-1),v));return a};
  function carArt(c,x,y,s,col,kind,front=false){c.save();c.translate(x,y);c.scale(s,s);if(kind==='bike'){c.fillStyle='#202b32';c.beginPath();c.ellipse(0,5,4.7,15,0,0,7);c.fill();c.strokeStyle='#aebfb4';c.lineWidth=1.4;c.beginPath();c.ellipse(0,5,2.8,11,0,0,7);c.stroke();c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.moveTo(0,4);c.lineTo(-1,-19);c.lineTo(1,-28);c.stroke();c.strokeStyle='#363e45';c.lineWidth=5;c.beginPath();c.moveTo(-6,-22);c.lineTo(-9,-10);c.lineTo(-3,-2);c.moveTo(6,-22);c.lineTo(9,-10);c.lineTo(3,-2);c.stroke();P(c,[[-10,-34],[-7,-43],[8,-43],[11,-34],[7,-20],[-7,-20]],'#68867d');c.fillStyle='#c5ab7b';c.fillRect(-7,-39,14,13);c.strokeStyle='#d0b88d';c.lineWidth=3;c.beginPath();c.moveTo(-10,-35);c.lineTo(-17,-26);c.lineTo(-10,-24);c.moveTo(11,-35);c.lineTo(17,-26);c.lineTo(10,-24);c.stroke();c.fillStyle='#e5bb9a';c.beginPath();c.arc(0,-47,7,0,7);c.fill();c.fillStyle='#394f58';c.beginPath();c.ellipse(0,-51,8,5,0,0,7);c.fill();c.fillStyle='#cc705d';c.fillRect(-3,-1,6,3);} else{const truck=kind==='truck',open=kind==='open';c.fillStyle='#15262a';for(let a of [-40,28])c.fillRect(a,-7,12,23);P(c,[[-45,-5],[-35,-32],[-25,-46],[25,-46],[35,-32],[45,-5],[41,12],[-41,12]],col);P(c,[[-25,-43],[25,-43],[34,-25],[-34,-25]],open?'#544a41':'#385867');P(c,[[-37,-23],[37,-23],[41,4],[-41,4]],truck?'#575f60':col);c.fillStyle='#eee2c9';c.fillRect(-32,3,14,4);c.fillRect(18,3,14,4);c.fillStyle=front?'#fff2bb':'#e47567';c.fillRect(-39,-6,12,7);c.fillRect(27,-6,12,7);c.fillStyle='#273b42';c.fillRect(-12,5,24,7);if(truck){c.strokeStyle='#c7d4ce';c.strokeRect(-29,-22,58,24)}if(open){c.fillStyle='#c5a990';c.fillRect(-16,-37,12,10);c.fillRect(5,-37,12,10)}}c.restore()}
  function render(){const a=at(pos);if(!roadTried){roadTried=true;try{road3D=makeDrive14(driveGL)}catch(e){console.warn('drive 3D',e)}}let use3D=!!road3D,tag16=null;if(use3D){driveGL.hidden=false;canvas.hidden=true;try{tag16=road3D.render(roadState());driveSnap19=false}catch(e){console.warn('drive rendering',e);road3D=null;use3D=false}}$('roam39').hidden=!use3D;
@@ -3524,7 +3735,7 @@ const roadNick=$('roadNick13');
  const cars=traffic.map(n=>({n,z:wrap((n.pos-pos)*heading)})).filter(o=>o.z>8&&o.z<420).sort((a,b)=>b.z-a.z);for(const {n,z} of cars){let q=proj(z);carArt(c,q.x+(n.heading===heading?.46:-.46)*q.r,q.y,q.f*Math.min(w,h)/530,n.c,'car',n.heading!==heading)}
  if(view===0){const yy=h*(w<h?.70:.78),q=proj(28*((h-hz)/(yy-hz)-1));c.save();c.globalAlpha=.23;c.fillStyle='#192c37';c.beginPath();c.ellipse(w*.5,yy+5,Math.min(w,h)*.058,Math.min(w,h)*.016,0,0,7);c.fill();c.restore();carArt(c,w*.5,yy,Math.min(w,h)/(w<h?325:430),vehicles[car].color,car);const nm=riderName(),tw=Math.min(180,16+nm.length*10),ny=yy-Math.min(w,h)*.13;c.fillStyle='#14333adf';c.strokeStyle='#d7be84';c.lineWidth=1.5;c.beginPath();c.roundRect(w*.5-tw/2,ny-14,tw,24,999);c.fill();c.stroke();c.fillStyle='#ffe6b0';c.font='700 13px system-ui';c.textAlign='center';c.fillText(nm,w*.5,ny+2);}else{P(c,[[w*.24,h],[w*.32,h*.88],[w*.68,h*.88],[w*.76,h]],vehicles[car].color);c.fillStyle='#263b42';c.fillRect(w*.35,h*.96,w*.3,h*.04)}
  }
- const next=heading===1?seg[(seg.indexOf(a)+1)%seg.length]:a; const stopped=!arc38&&!roam39?.turn&&Math.abs(speed)<=.7,gate=gate20(),port=gate.a,near=gate.near; $('roadName13').textContent=a.name+' · 해안도로'+(use3D?'':' · 2D 대체');$('roadNext13').textContent=(near?('가까운 항구 · '+port.name+' · 정차 후 입장 가능'):('다음 '+next.name+' · '+(heading===1?'서쪽 순환':'역방향 순환')));$('roadSpeed13').textContent=Math.round(Math.abs(speed)*3.6);const shoulder=Math.abs(lane)>4.4/3.5,side=lane*heading<0?'바다 쪽':'육지 쪽';$('roadRide13').textContent=vehicles[car].name+(speed<-.1?' · 후진':'')+(shoulder?' · '+side+' 갓길':'');$('roadFish13').disabled=!stopped;$('roadPort13').disabled=!stopped||!near;$('roadPort13').textContent=near?(stopped?port.name+' 입장 (E)':'정차 후 '+port.name+' 입장'):port.name+' 입구 '+Math.ceil(gate.meters)+'m';$('roadPort13').classList.toggle('primary',near&&stopped);const turnButton=$('roadTurn13');
+ const next=heading===1?seg[(seg.indexOf(a)+1)%seg.length]:a; const stopped=!arc38&&!roam39?.turn&&Math.abs(speed)<=.7,gate=gate20(),port=gate.a,near=gate.near; $('roadName13').textContent=a.name+' · 해안도로'+(use3D?'':' · 2D 대체');$('roadNext13').textContent=(near?('가까운 항구 · '+port.name+' · 정차 후 입장 가능'):('다음 '+next.name+' · '+(heading===1?'서쪽 순환':'역방향 순환')));$('roadSpeed13').textContent=Math.round(Math.abs(speed)*3.6);const shape=playerBody42(),extent=Math.abs(Math.cos(shape.yaw))*shape.w+Math.abs(Math.sin(shape.yaw))*shape.l,shoulder=Math.abs(offset39())-extent>=4.4,side=lane*heading<0?'바다 쪽':'육지 쪽';$('roadRide13').textContent=vehicles[car].name+(speed<-.1?' · 후진':'')+(shoulder?' · '+side+' 갓길':'');$('roadFish13').disabled=!stopped;$('roadPort13').disabled=!stopped||!near;$('roadPort13').textContent=near?(stopped?port.name+' 입장 (E)':'정차 후 '+port.name+' 입장'):port.name+' 입구 '+Math.ceil(gate.meters)+'m';$('roadPort13').classList.toggle('primary',near&&stopped);const turnButton=$('roadTurn13');
  const buttonText=arc38?(arc38.paused?'계속 돌기':arc38.phase==='slow'?'감속 중':'유턴 중'):hold38>0?'유턴 준비':'유턴';
  if(turnButton.textContent!==buttonText)turnButton.textContent=buttonText;
  turnButton.setAttribute('aria-busy',String(!!arc38&&!arc38.paused));
@@ -4057,7 +4268,7 @@ const Cove=(()=>{
  document.body.classList.add('arrival33');
  if(book().outfit&&/^#[0-9a-f]{6}$/i.test(book().outfit)&&[...$('outfit').options].some(o=>o.value===book().outfit))$('outfit').value=book().outfit;
  $('outfit').addEventListener('change',()=>{book().outfit=$('outfit').value;persist()});
- document.body.insertAdjacentHTML('beforeend','<div id="title33"><section><small>JEJU ISLAND　/　EGI CLUB 3.9.0 생활 베타</small><h1>오늘도<br>바다<span>。</span></h1><div style="font:17px serif;margin:9px 0">아무것도 잡지 않아도 괜찮은 시간</div><p>'+regions[life.region].name+'　·　'+sets[season()]+'의 계절</p><button id="enter33">항구 들어가기　→</button><button id="still36">바다만 바라보기</button><button id="learnStart33">브로와 첫 낚시　·　약 10분</button><label><input id="enable33" type="checkbox" checked> 파도와 음악</label></section></div><button id="tip33" hidden></button><div id="notebook33"><button id="time33" aria-label="손목시계"></button><button id="note33" aria-label="바다 수첩">수첩</button></div>');
+ document.body.insertAdjacentHTML('beforeend','<div id="title33"><section><small>JEJU ISLAND　/　EGI CLUB 3.9.1 생활 베타</small><h1>오늘도<br>바다<span>。</span></h1><div style="font:17px serif;margin:9px 0">아무것도 잡지 않아도 괜찮은 시간</div><p>'+regions[life.region].name+'　·　'+sets[season()]+'의 계절</p><button id="enter33">항구 들어가기　→</button><button id="still36">바다만 바라보기</button><button id="learnStart33">브로와 첫 낚시　·　약 10분</button><label><input id="enable33" type="checkbox" checked> 파도와 음악</label></section></div><button id="tip33" hidden></button><div id="notebook33"><button id="time33" aria-label="손목시계"></button><button id="note33" aria-label="바다 수첩">수첩</button></div>');
  $('still36').hidden=paired||!!life.trip||Coast13.active||!!Coast13.rock;
  bind('still36',()=>{start(false);enterAt=-9999;path=[];if(!World3D.startScenic())resting=true});
  $('learnStart33').hidden=!!book().learned||!!life.trip||Coast13.active||!!Coast13.rock;
@@ -4115,8 +4326,8 @@ const Village39=(()=>{
     return e;
   }
   function stats(id=regionId()){
-    const e=entry(id),minutes=Math.floor(safe(e.seconds)/60),greets=safe(e.greets),penalty=safe(e.penalty,10);
-    return {minutes,greets,penalty,rep:Math.max(0,Math.min(30,minutes)+Math.min(20,greets)*2-penalty)};
+    const e=entry(id),minutes=Math.floor(safe(e.seconds)/60),greets=safe(e.greets),penalty=safe(e.penalty,10),driving=safe(e.drivingPenalty,10);
+    return {minutes,greets,penalty,driving,driveCollisions:safe(e.driveCollisions,10),driveStops:safe(e.driveStops,10),rep:Math.max(0,Math.min(30,minutes)+Math.min(20,greets)*2-penalty)};
   }
   let lastSave=performance.now(),lastStep=performance.now(),lastActivity=-Infinity,lastGreeting=0,lastPenalty=0,tab='home',selected=regionId();
   let secCarry=0,lastRegion=selected,dirty=false;
@@ -4145,6 +4356,14 @@ const Village39=(()=>{
   function penalty(){
     const now=Date.now();if(now-lastPenalty<120000)return;lastPenalty=now;
     const e=entry();e.penalty=Math.min(10,safe(e.penalty,10)+1);persist();
+  }
+  function drivingPenalty(kind){
+    if(!['collision','obstruction'].includes(kind))return {applied:false};
+    const e=entry(),now=Date.now(),current=safe(e.penalty,10);
+    if(current>=10||now-safe(e.lastDrivingPenalty,2e13)<45000)return {applied:false,penalty:current};
+    e.penalty=current+1;e.lastDrivingPenalty=now;e.drivingPenalty=Math.min(10,safe(e.drivingPenalty,10)+1);
+    const key=kind==='collision'?'driveCollisions':'driveStops';e[key]=Math.min(10,safe(e[key],10)+1);persist();
+    return {applied:true,penalty:e.penalty};
   }
   function requirement(id){
     const s=stats(id);
@@ -4239,7 +4458,7 @@ const Village39=(()=>{
     let body='';
     if(tab==='home'){
       const requirements=requirement(selected), all=eligible(selected),own=h?.region===selected,canVisit=Coast13.rock&&Math.abs(Island39.delta(Coast13.localVillage39().s,q.s))<=90;
-      body='<div class="v39-hero">'+houseIcon+'<div><small>돌담 안쪽에 나만의 쉼터</small><h3>'+n+' 마을회관</h3><p>“바다와 길은 모두의 것. 이웃들과 친해진 뒤 집을 지어 보게.”</p></div></div><div class="v39-stat"><strong>'+s.rep+'<small> 평판</small></strong><span>활동 '+s.minutes+'분 · 인사 '+s.greets+'회<br>안전 감점 '+s.penalty+'점</span></div><div class="v39-check">'+requirements.map(a=>'<div><span>'+a.title+'</span><b class="'+(a.value>=a.need?'met':'')+'">'+fmt(a.value)+' / '+fmt(a.need)+a.unit+'</b></div>').join('')+'</div>';
+      body='<div class="v39-hero">'+houseIcon+'<div><small>돌담 안쪽에 나만의 쉼터</small><h3>'+n+' 마을회관</h3><p>“바다와 길은 모두의 것. 이웃들과 친해진 뒤 집을 지어 보게.”</p></div></div><div class="v39-stat"><strong>'+s.rep+'<small> 평판</small></strong><span>활동 '+s.minutes+'분 · 인사 '+s.greets+'회<br>안전 감점 '+s.penalty+'점 · 운전 '+s.driving+'점<br>충돌 감점 '+s.driveCollisions+'점 · 차도 방해 '+s.driveStops+'점</span></div><div class="v39-check">'+requirements.map(a=>'<div><span>'+a.title+'</span><b class="'+(a.value>=a.need?'met':'')+'">'+fmt(a.value)+' / '+fmt(a.need)+a.unit+'</b></div>').join('')+'</div>';
       body+='<div class="v39-note"><b>집터 '+String(q.i+1).padStart(2,'0')+'</b><p>'+plotDirection(selected)+'</p><small>저장 기록당 한 채 · 해안과 도로는 공용 · 개인 건축 체험</small></div>';
       if(!h)body+='<button id="v39Approve" class="primary" '+(all&&selected===cur?'':'disabled')+'>이장에게 건축 허가 신청</button><p class="v39-sub">허가 무료 · 건축 '+fmt(PRICE)+' SEA · 현금 거래 없음</p>';
       else if(!own)body+='<p class="v39-note">이미 '+regions[plots[h.region].region].name+'에 '+(h.stage==='built'?'집':'건축 허가')+'가 있습니다.</p>';
@@ -4273,7 +4492,7 @@ const Village39=(()=>{
     setInterval(step,1000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPracticePanel()});
   }
-  return {install,show,greet,penalty,record,stats,plots,built,blocked,activity};
+  return {install,show,greet,penalty,drivingPenalty,record,stats,plots,built,blocked,activity};
 })();
 globalThis.__village39=Village39;
 Village39.install();
