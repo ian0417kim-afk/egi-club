@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>오늘도 바다 | EGI CLUB 3D BETA 3.8.1 · JEJU</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>오늘도 바다 | EGI CLUB 3D BETA 3.9.0 생활 베타 · JEJU</title><style>
 
 *{box-sizing:border-box}body{margin:0;background:#142a30;color:#f4eddb;font:14px/1.45 system-ui,sans-serif}header,main,footer{max-width:1400px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;gap:12px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.sub{font-size:10px;letter-spacing:3px;color:#a8c9bd}.tag{font-size:11px;color:#b8d4c6}button,select{font:inherit;color:inherit;background:#30494a;border:1px solid #ffffff25;border-radius:9px;padding:10px;cursor:pointer}button:hover:not(:disabled){background:#48665d}button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #efcc88}.primary{background:#f0cf91;color:#263d3a;font-weight:800;border:0}.primary:hover:not(:disabled){background:#ffe3a8}main{padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:14px}.stage{position:relative;border:1px solid #748e7c;border-radius:15px;overflow:hidden;background:#214850}canvas{display:block;width:100%;aspect-ratio:960/620;touch-action:none}.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:5px}.chip{padding:7px 10px;border-radius:8px;background:#142f35de;font-size:11px;border:1px solid #c3d6b533}.bottom{position:absolute;left:12px;bottom:12px;right:12px;pointer-events:none}.bubble{background:#152f35e8;border:1px solid #d5debd35;border-radius:10px;padding:10px 14px;max-width:fit-content}.bubble b{display:block;font-size:15px}.bubble span{font-size:12px;color:#d1d9c6}.walkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;flex-wrap:wrap}.walkbar button{padding:8px 12px}.dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,32px);gap:3px}.dpad button{padding:2px;touch-action:none}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.panel{padding:15px;border:1px solid #8b9c8040;border-radius:14px;background:#20393b;margin-bottom:10px}.panel h2{font-size:16px;margin:0 0 7px}.muted{color:#a7c1b5;font-size:11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}.grid button{min-height:42px}.metrics{display:flex;justify-content:space-between;align-items:center;margin:9px 0}.metrics strong{font-size:23px}.meter{height:5px;background:#122a30;border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:#e8ca83;width:0%}.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.opts label{font-size:11px;color:#acc4b6}.opts select{display:block;width:100%;padding:7px;margin-top:3px;font-size:12px}.log{font-size:11px;line-height:1.6;max-height:100px;overflow:auto;color:#b9cbbd}.modal{display:none;position:fixed;inset:0;z-index:5;place-items:center;background:#061b23ba;padding:15px}.modal.open{display:grid}.dialog{width:min(450px,100%);max-height:90vh;overflow:auto;padding:22px;background:#294443;border:1px solid #819582;border-radius:18px;box-shadow:0 15px 60px #0005}.dialog h2{margin:0 0 8px}.dialog p{color:#c1d4c5}.dialog button{margin:3px}.squid{display:block;width:125px;height:145px;margin:auto}.squid .body{fill:#b6825d;transition:fill 1s}.squid.pale .body{fill:#f3e6d0}.squid.pale .mark{opacity:.1}.weight{text-align:center;font-size:30px;color:#ffe2a6;font-weight:800}.shopslot{border:1px dashed #a9c2a16b;border-radius:10px;padding:10px;margin:10px 0}.entry{padding:8px;border-bottom:1px solid #ffffff15}footer{padding:8px 20px 20px;font-size:11px;color:#a9c1b5}@media(max-width:850px){main{grid-template-columns:1fr;padding:0 10px}header{padding:12px}.brand{font-size:20px}.tag{display:none}.right{display:grid;grid-template-columns:1fr 1fr;gap:8px}.panel{margin:0}.top{top:6px;left:6px;right:6px}.chip{font-size:9px;padding:4px}.bottom{bottom:5px;left:5px}.bubble{padding:5px 8px}.bubble b{font-size:11px}.bubble span{font-size:9px}}@media(max-width:480px){.right{grid-template-columns:1fr}.walkbar{gap:5px}.walkbar button{font-size:11px;padding:6px}.dpad button{padding:2px}.opts select{font-size:13px}}
 .dialog{width:min(620px,100%)}.goods{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border-bottom:1px solid #ffffff19;padding:10px 0}.goods small{display:block;color:#b8ccbc}.goods button{min-width:85px}.tabs{display:flex;flex-wrap:wrap;gap:4px}.knothands{width:100%;height:155px;background:#183436;border-radius:12px}.knothands .left{animation:tieL 1.5s ease-in-out infinite alternate;transform-origin:85px 80px}.knothands .right{animation:tieR 1.5s ease-in-out infinite alternate;transform-origin:235px 80px}@keyframes tieL{to{transform:translateX(24px) rotate(6deg)}}@keyframes tieR{to{transform:translateX(-24px) rotate(-6deg)}}.cafeview{height:180px;background:linear-gradient(#8b98a0 0 24%,#557e82 24% 72%,#bd9266 72%);border:10px solid #846449;border-radius:12px;display:grid;place-items:center;font-size:45px;position:relative;overflow:hidden}.cafeview:after{content:' ';position:absolute;width:100%;height:2px;background:#efdbb550;top:45%;box-shadow:0 18px #e0ddd34d,0 35px #e0ddd34d}.cafeview span{z-index:1}.goods b{color:#f9e3ad}header{flex-wrap:wrap}.identity{display:flex;align-items:center;gap:7px}.nicknameInput{width:100%;padding:12px;background:#183436;border:1px solid #719387;color:#fff2cf;border-radius:8px;font:inherit}.greetingSelect{max-width:155px;padding:8px}.error{color:#ffb5a5;min-height:20px}.cafeview canvas{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.cafeview{display:block;height:220px}.cafeview:after{pointer-events:none}.knothands .left,.knothands .right{animation-play-state:paused}.knothands.tying .left,.knothands.tying .right{animation-play-state:running} .wallet{display:inline-block;background:#163c3b;border:1px solid #a9c38b66;color:#ffe0a0;padding:8px 12px;border-radius:9px;font-size:17px;font-variant-numeric:tabular-nums}.venuebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}.venuebar button{padding:8px 12px}.venuebar span{color:#b4c9b8;font-size:11px}.balancebar{position:sticky;top:-22px;background:#223e3c;z-index:2;border-bottom:1px solid #a4bf9c55;padding:12px 0;display:flex;justify-content:space-between;align-items:center}.balancebar b{color:#ffe0a0;font-size:19px}.receipt{position:sticky;bottom:-22px;padding:12px;background:#163731;border:1px solid #9cb79877;border-radius:9px;min-height:40px;margin:8px 0;color:#e4edc9}.receipt.bad{background:#523c36;color:#ffccba}.shortfall{color:#ffb8a0!important}.goods button.lack{border-color:#bf8b72;color:#ffcead}.goods button.owned{color:#c3dfb8}.venuebar [hidden]{display:none}.roomnote{font-size:12px;color:#b9d0b7}
@@ -451,7 +451,63 @@ body.game-mobile #mobileHUD .m-top #mTravel{margin-right:auto!important}
 body.rocking13 #gate40{top:auto;bottom:calc(135px + env(safe-area-inset-bottom))}
 @media (orientation:portrait){body.rocking13 #gate40{bottom:calc(162px + env(safe-area-inset-bottom))}}
 @media (orientation:landscape) and (max-height:500px){body.rocking13 #gate40{bottom:calc(79px + env(safe-area-inset-bottom))}}
-</style></head><body><header><div><div class="brand">오늘도 바다 <span style="color:#e5c68a">✦</span></div><div class="sub">EGI CLUB / JEJU EGING LIFE</div></div><div class="tag">JEJU INSPIRED · 무료 · 비영리 3D 베타 3.8.1 · 온라인 베타</div><div><b id="wallet" class="wallet">0 SEA</b> <button id="travel">🗺 제주 지도</button></div><div class="identity"><button id="online">연결 준비</button><button id="profile">닉네임 설정</button><button id="sound">♪ 모든 소리 켜기</button><button id="quitHeader06">게임 종료</button></div></header><main><section><div class="stage"><canvas id="map" width="960" height="620" aria-label="항구 마을 지도. 육지를 클릭해 이동"></canvas><div id="scenicPanel07" hidden><div class="scenic-title07"><small>오늘도 바다 · JEJU EGING LIFE</small><strong id="scenicPlace07">제주 바다</strong></div><div class="scenic-bottom07"><p>아무것도 잡지 않아도 괜찮은 시간.</p><div><button id="snap34">엽서 찍기</button><button id="scenicSky07">하늘 바꾸기</button><button id="scenicAuto08">실제 시간으로</button><button id="scenicSound07">♪ 바닷소리</button><button id="scenicClose07">돌아가기</button></div></div></div><div class="top"><div class="chip" id="place">항구 입구</div><button id="roomExitQuick06" hidden>↩ 항구로</button><button id="rideOff12" class="view-mode" hidden>하차</button><button id="viewMode" class="view-mode" title="2D 지도와 3D 시점 전환">3D 준비</button><div class="chip" id="env">가상 노을 · 들물</div></div><div class="bottom"><div class="bubble"><b id="status">오늘도 바다에 오신 것을 환영해요.</b><span id="hint">육지 클릭: 이동 · 캐스팅 버튼: 낚시 시작 · 드래그: 시점</span></div></div></div><div class="venuebar"><button data-venue="shop">🛍 히트피싱클럽</button><button data-venue="market">⚖ 수산시장</button><button data-venue="cafe">☕ 바다 카페</button><button id="exitRoom" hidden>↩ 밖으로 나가기</button><button id="shopRankQuick" hidden>🏆 대물 기록실</button><button id="shopGuideQuick" hidden>🎣 에깅마스터</button><span id="venueHelp">건물 클릭 → 걸어서 입장</span></div><div class="walkbar"><div class="dpad" aria-label="이동"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div><button id="wave">👋 손인사</button> <select id="greeting" class="greetingSelect" aria-label="정해진 인사말"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select> <button id="rest">☕ 바다멍</button> <button id="rig">🧵 채비</button> <button id="interact">가까운 곳 이용</button></div><div><button id="quitGame05">게임 나가기</button><button id="cameraReset">시야 초기화</button> <span class="muted">WASD / 방향키 · Shift 뛰기 · 드래그 시점 · E 이용</span></div></div></section><aside class="right"><div class="panel"><h2>🎣 에깅</h2><div id="spotinfo" class="muted">낚시 포인트로 이동하세요.</div><div class="metrics"><div><strong id="depth">0.0</strong><span id="depthUnit13"> m</span><div class="muted" id="depthLabel13">가상 수심</div></div><div style="text-align:right"><b id="line">준비</b><div class="muted">라인 상태</div></div></div><div class="meter"><i id="meter"></i></div><div class="grid"><button id="cast" class="primary">캐스팅</button><button id="jerk">샤크리</button><button id="hook">챔질</button><button id="reel">릴링</button><button id="doubleJerk">더블 샤크리</button><button id="recover">채비 회수</button></div><div class="muted">바다를 바라본 뒤 C 캐스팅 · J 샤크리 · K 더블 · H 챔질 · R 릴링</div></div><div class="panel"><h2>태클 박스</h2><div id="setup" class="muted"></div><button id="bag" style="width:100%;margin:6px 0">가방 · 장비 착용</button><label class="muted">드랙 <input id="drag" type="range" min="1" max="5" value="3" style="width:70%;vertical-align:middle"></label><div id="rigSupply" class="muted"></div><label>샤크리 강도 <select id="jerkPower"><option value="1">약</option><option value="2" selected>중</option><option value="3">강</option></select></label><button id="headLampToggle" disabled>🔦 헤드랜턴 미보유</button><button id="seaWeather">🌊 해양 환경</button><button id="tripBoat">🚤 팁런 선상</button><div class="opts"><label>에기<select id="egi"><option value="#fa9c9c">핑크</option><option value="#f5ac65">오렌지</option><option value="#9ba77c">내추럴</option><option value="#b7a1d3">퍼플</option></select></label><label>침강 타입<select id="type"><option value="normal">노멀</option><option value="shallow">쉘로우</option><option value="deep">딥</option><option value="super">슈퍼쉘로우</option><option value="tiprun">팁런</option></select></label><label>폴링<select id="fall"><option value="free">프리폴</option><option value="tension">텐션폴</option></select></label><label>하늘<select id="sky"><option value="night">밤</option><option value="sunset" selected>노을</option><option value="day">낮</option></select><button type="button" id="skyAuto08" class="sky-auto08">실제 시간으로</button></label><label>옷 색<select id="outfit"><option value="#e7bb64">머스타드</option><option value="#80b5a3">민트</option><option value="#d38d9b">로즈</option><option value="#35494e">차콜</option><option value="#e8e7dc">아이보리</option><option value="#a3be77">라임</option></select></label><label>가상 물때<select id="tide"><option value="in">들물</option><option value="out">날물</option><option value="slack">정조</option></select></label></div></div><div class="panel"><h2>나의 조행 <span id="count">0</span> 마리</h2><div class="log" id="log">아직 조행 기록이 없어요.</div><div class="grid"><button id="diary">조행 앨범</button><button id="rankOpen">🏆 대물 기록실</button><button id="cooler">쿨러</button></div><div class="muted">기록은 이 브라우저에 저장돼요.</div></div></aside></main><footer>무료 비영리 3D 베타 3.8.1 · 가상의 제주 항구 · 실제 이용자 및 NPC 동행 · 모델 기상·해양 정보 / 가상 조황 · 출조 판단용 아님 · 현금 거래 없음 <button id="policy" style="margin:4px">이용 안내 · 저장정보 관리</button></footer><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div><div id="castNotice29" role="status" aria-live="polite" hidden></div><div id="mobileHUD" hidden><div class="m-top"><button id="mTravel" aria-label="제주 여행 지도">🗺 제주</button><span class="m-title">오늘도 바다<small>EGI CLUB · 3.8.1</small></span><button id="mOnline">연결 준비</button><b id="mWallet">0 SEA</b></div><button id="quitQuick06" title="게임 종료 (Esc)" aria-label="게임 나가기">게임 종료</button><button id="mSoundQuick" aria-label="낚시 소리 켜기" class="m-sound-quick">♪ 소리</button><div class="m-zoom" aria-label="카메라 시야 조절"><button id="mZoomOut" aria-label="축소">−</button><button id="mZoom" aria-label="시야 변경">넓게</button><button id="mZoomIn" aria-label="확대">+</button><button id="mCameraReset" aria-label="시야 초기화">↺</button></div><div class="m-bottom"><div class="m-status" aria-live="polite"><b id="mStatus"></b><small id="mHint"></small><div class="m-fishmeter"><span id="mLine"></span><div class="m-meter"><i id="mProgress"></i></div></div></div><div class="m-control"><div class="m-dpad dpad" aria-label="캐릭터 이동"><button data-key="ArrowUp" aria-label="위">▲</button><button data-key="ArrowLeft" aria-label="왼쪽">◀</button><button data-key="ArrowDown" aria-label="아래">▼</button><button data-key="ArrowRight" aria-label="오른쪽">▶</button></div><div class="m-walk-actions"><button id="mWave">👋 인사</button><button id="mShopRank" hidden>🏆 기록실</button><button id="mShopGuide" hidden>🎣 마스터</button><button id="mUse" class="primary">이용하기</button></div><div class="m-fish-actions"><button id="mPower" aria-label="샤크리 강도 변경">강도 중</button><button id="mCast" class="primary">캐스팅</button><button id="mJerk">샤크리</button><button id="mDouble">더블 샤크리</button><button id="mHook">챔질</button><button id="mReel">릴링</button><button id="mRecover">회수</button></div></div><nav class="m-dock"><button id="mBag">🎒<small>가방</small></button><button id="mRig">🧵<small>채비</small></button><button id="mRest">☕<small>바다멍</small></button><button id="mCooler">🧊<small>쿨러</small></button><button id="mMenuToggle">☰<small>메뉴</small></button></nav></div></div><div id="mobileMenu" hidden><div class="m-sheet"><div class="m-sheet-head"><b>낚시 생활</b><button id="mCloseMenu">닫기 ✕</button></div><div id="mVenueList" class="m-sheet-grid"><button data-mobile-venue="shop">🛍 히트피싱클럽</button><button data-mobile-venue="market">⚖ 수산시장</button><button data-mobile-venue="cafe">☕ 바다 카페</button></div><button id="mQuitGame05">게임 나가기</button><button id="mExit" hidden>↩ 밖으로 나가기</button><label class="m-greet">인사말 <select id="mGreeting"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select></label><div class="m-sheet-grid"><button id="mSound">♪ 소리 켜기</button><button id="mTripBoat">🚤 팁런 선상</button><button id="mSeaWeather">🌊 해양 환경</button><button id="mDiary">📷 조행 앨범</button><button id="mRankOpen">🏆 대물 기록실</button><button id="mProfile">닉네임</button><button id="mPolicy">이용 안내</button></div><button id="mHeadLamp">🔦 헤드랜턴</button><div id="mGear"></div></div></div><div id="quitOverlay06" role="alertdialog" aria-modal="true" aria-labelledby="quitTitle06" hidden><div class="quit-card06"><h2 id="quitTitle06">게임에서 나가시겠습니까?</h2><p>보유 SEA, 장비와 조행 기록은 저장됩니다. 진행 중인 낚시는 종료됩니다.</p><div class="exit-actions"><button id="stayGame05">아니요 (N)</button><button id="leaveGame05" class="primary">예 (Y)</button></div></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>function jejuAngler(T,who=''){
+/* 3.9: calm maritime HUD, one community entry point and a focused dialog */
+.v39-entry{background:#173b40!important;color:#f6e9cb!important;border:1px solid #b4c1ab66!important;border-radius:5px 12px 5px 12px!important;font-weight:750;letter-spacing:-.25px}
+body.game-mobile #mobileHUD .m-top{gap:4px!important}
+body.game-mobile #mobileHUD .m-top #village39Mobile{min-width:44px!important;min-height:36px!important;padding:6px 9px!important;font-size:12px!important;flex:0 0 auto!important;box-shadow:0 2px 12px #0003}
+body.game-mobile #mobileHUD .m-top #mTravel{margin-right:0!important}
+body.game-mobile #mobileHUD .m-top #mWallet{margin-left:auto!important;white-space:nowrap}
+body.line33 #village39Mobile,body.indoors39 #village39Mobile,body.arrival33 #village39Mobile{display:none!important}
+.v39-panel{color:#eaf0e5;font-size:14px;line-height:1.55}
+body:has(.v39-panel) #dialog{background:#172f35;border:1px solid #9aafaa75;border-radius:16px;box-shadow:0 25px 90px #08171ccf;padding:20px;width:min(520px,100%);max-height:87dvh;overflow-y:auto}
+.v39-panel p{color:#c6d6d0;margin:7px 0}
+.v39-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #b0cab12a;margin-bottom:13px}
+.v39-head small,.v39-contest small{font-size:10px;letter-spacing:2.4px;color:#9dc3bf;font-weight:700}
+.v39-head h2{font-size:26px;margin:4px 0 0;letter-spacing:-1px;color:#fff1d2}
+.v39-head #v39Close{width:40px;height:40px;display:grid;place-items:center;font-size:24px;border:none;background:#ffffff0a;border-radius:50%}
+.v39-region{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a9c1bb;font-size:12px;letter-spacing:.5px}
+.v39-region select,.v39-panel label select{padding:8px 14px;color:#f5e9d0;border:1px solid #91aaa75c;background:#203e45;min-height:42px}
+.v39-tabs{display:flex;gap:6px;margin:12px 0 14px}
+.v39-tabs button{flex:1;background:#28434a;border:1px solid #dce7d41b;min-height:42px;border-radius:8px}
+.v39-tabs button[aria-pressed=true]{background:#d6c196;color:#1b3436;font-weight:800;border-color:#e1c58e}
+.v39-hero{display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(140deg,#314f4c,#233d42);border:1px solid #a4b8a82f;border-radius:12px}
+.v39-hero svg{width:100px;border-radius:9px;flex-shrink:0}
+.v39-hero small{color:#d8d8b8;font-size:10px}
+.v39-hero h3,.v39-contest h3{margin:2px 0;font-weight:750;font-size:19px;letter-spacing:-.5px;color:#f9ebd0}
+.v39-hero p{font-size:12px;line-height:1.45}
+.v39-stat{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;margin:10px 0;background:#10262c;border-left:3px solid #d4bb87}
+.v39-stat strong{font-size:34px;font-weight:650;line-height:1;color:#f8e2b0;font-variant-numeric:tabular-nums}
+.v39-stat strong small{font-size:12px;color:#b6c6bb}
+.v39-stat span{text-align:right;color:#b6c6bb;font-size:12px}
+.v39-check{display:grid;gap:2px;margin:10px 0}
+.v39-check div,.v39-checkrow{display:flex;justify-content:space-between;align-items:center;padding:9px 8px;border-bottom:1px solid #d0d8c51a;color:#c7d4cb;font-size:13px}
+.v39-check b{font-weight:650;color:#e8bc96;font-variant-numeric:tabular-nums}
+.v39-check b.met{color:#a7dec1}
+.v39-note{padding:11px 13px;margin:9px 0;border:1px solid #8aa89c33;border-radius:9px;background:#1d383d}
+.v39-note b{color:#e8cf98}
+.v39-note small,.v39-sub{font-size:11px!important;color:#a9c2bb!important}
+.v39-panel>.primary,.v39-panel>#v39Walk,.v39-panel>#v39End{width:100%;min-height:45px;margin:9px 0 0!important;border-radius:7px;font-weight:750}
+.v39-panel>.primary{background:#e6c48b;color:#18333a}
+.v39-panel>.primary:disabled{opacity:.43;cursor:not-allowed}
+.v39-notice{background:#344f42;padding:9px 12px;border-left:3px solid #adca93;color:#e9f0d5!important}
+.v39-contest{border-radius:12px;border:1px solid #799ca170;padding:17px;background:linear-gradient(145deg,#174a55,#20313a)}
+.v39-pending{display:inline-block;color:#e6ce9d;background:#0002;padding:4px 8px;font-size:11px;border:1px solid #d7ba884c;border-radius:4px}
+.v39-history{font-size:14px;margin:15px 0 3px}
+.v39-checkrow small{font-size:10px;color:#a9c2bb}
+@media(max-width:480px){body:has(.v39-panel) #dialog{padding:13px;max-height:90dvh}.v39-head h2{font-size:23px}.v39-hero{padding:11px;gap:8px}.v39-hero svg{width:75px}.v39-check div{padding:7px 4px}.v39-region select{max-width:72%}}
+@media(max-height:480px){body:has(.v39-panel) #dialog{max-height:92dvh;padding:12px}.v39-head{margin-bottom:8px;padding-bottom:5px}}
+
+.v39-head{padding-bottom:7px;margin-bottom:9px}
+.v39-head h2{font-size:23px}
+.v39-tabs{margin:9px 0 11px}
+.v39-hero{padding:10px 12px}
+.v39-stat{padding:9px 12px;margin:8px 0}
+.v39-check{margin:7px 0}
+.v39-check div{padding:6px 8px}
+.v39-note{padding:9px 11px;margin:7px 0}
+.v39-note p{margin:3px 0}
+
+</style></head><body><header><div><div class="brand">오늘도 바다 <span style="color:#e5c68a">✦</span></div><div class="sub">EGI CLUB / JEJU EGING LIFE</div></div><div class="tag">JEJU INSPIRED · 무료 · 비영리 3D 베타 3.9.0 생활 베타 · 온라인 베타</div><div><b id="wallet" class="wallet">0 SEA</b> <button id="travel">🗺 제주 지도</button></div><div class="identity"><button id="online">연결 준비</button><button id="profile">닉네임 설정</button><button id="sound">♪ 모든 소리 켜기</button><button id="quitHeader06">게임 종료</button></div></header><main><section><div class="stage"><canvas id="map" width="960" height="620" aria-label="항구 마을 지도. 육지를 클릭해 이동"></canvas><div id="scenicPanel07" hidden><div class="scenic-title07"><small>오늘도 바다 · JEJU EGING LIFE</small><strong id="scenicPlace07">제주 바다</strong></div><div class="scenic-bottom07"><p>아무것도 잡지 않아도 괜찮은 시간.</p><div><button id="snap34">엽서 찍기</button><button id="scenicSky07">하늘 바꾸기</button><button id="scenicAuto08">실제 시간으로</button><button id="scenicSound07">♪ 바닷소리</button><button id="scenicClose07">돌아가기</button></div></div></div><div class="top"><div class="chip" id="place">항구 입구</div><button id="roomExitQuick06" hidden>↩ 항구로</button><button id="rideOff12" class="view-mode" hidden>하차</button><button id="viewMode" class="view-mode" title="2D 지도와 3D 시점 전환">3D 준비</button><div class="chip" id="env">가상 노을 · 들물</div></div><div class="bottom"><div class="bubble"><b id="status">오늘도 바다에 오신 것을 환영해요.</b><span id="hint">육지 클릭: 이동 · 캐스팅 버튼: 낚시 시작 · 드래그: 시점</span></div></div></div><div class="venuebar"><button data-venue="shop">🛍 히트피싱클럽</button><button data-venue="market">⚖ 수산시장</button><button data-venue="cafe">☕ 바다 카페</button><button id="exitRoom" hidden>↩ 밖으로 나가기</button><button id="shopRankQuick" hidden>🏆 대물 기록실</button><button id="shopGuideQuick" hidden>🎣 에깅마스터</button><span id="venueHelp">건물 클릭 → 걸어서 입장</span></div><div class="walkbar"><div class="dpad" aria-label="이동"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div><button id="wave">👋 손인사</button> <select id="greeting" class="greetingSelect" aria-label="정해진 인사말"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select> <button id="rest">☕ 바다멍</button> <button id="rig">🧵 채비</button> <button id="interact">가까운 곳 이용</button></div><div><button id="quitGame05">게임 나가기</button><button id="cameraReset">시야 초기화</button> <span class="muted">WASD / 방향키 · Shift 뛰기 · 드래그 시점 · E 이용</span></div></div></section><aside class="right"><div class="panel"><h2>🎣 에깅</h2><div id="spotinfo" class="muted">낚시 포인트로 이동하세요.</div><div class="metrics"><div><strong id="depth">0.0</strong><span id="depthUnit13"> m</span><div class="muted" id="depthLabel13">가상 수심</div></div><div style="text-align:right"><b id="line">준비</b><div class="muted">라인 상태</div></div></div><div class="meter"><i id="meter"></i></div><div class="grid"><button id="cast" class="primary">캐스팅</button><button id="jerk">샤크리</button><button id="hook">챔질</button><button id="reel">릴링</button><button id="doubleJerk">더블 샤크리</button><button id="recover">채비 회수</button></div><div class="muted">바다를 바라본 뒤 C 캐스팅 · J 샤크리 · K 더블 · H 챔질 · R 릴링</div></div><div class="panel"><h2>태클 박스</h2><div id="setup" class="muted"></div><button id="bag" style="width:100%;margin:6px 0">가방 · 장비 착용</button><label class="muted">드랙 <input id="drag" type="range" min="1" max="5" value="3" style="width:70%;vertical-align:middle"></label><div id="rigSupply" class="muted"></div><label>샤크리 강도 <select id="jerkPower"><option value="1">약</option><option value="2" selected>중</option><option value="3">강</option></select></label><button id="headLampToggle" disabled>🔦 헤드랜턴 미보유</button><button id="seaWeather">🌊 해양 환경</button><button id="tripBoat">🚤 팁런 선상</button><div class="opts"><label>에기<select id="egi"><option value="#fa9c9c">핑크</option><option value="#f5ac65">오렌지</option><option value="#9ba77c">내추럴</option><option value="#b7a1d3">퍼플</option></select></label><label>침강 타입<select id="type"><option value="normal">노멀</option><option value="shallow">쉘로우</option><option value="deep">딥</option><option value="super">슈퍼쉘로우</option><option value="tiprun">팁런</option></select></label><label>폴링<select id="fall"><option value="free">프리폴</option><option value="tension">텐션폴</option></select></label><label>하늘<select id="sky"><option value="night">밤</option><option value="sunset" selected>노을</option><option value="day">낮</option></select><button type="button" id="skyAuto08" class="sky-auto08">실제 시간으로</button></label><label>옷 색<select id="outfit"><option value="#e7bb64">머스타드</option><option value="#80b5a3">민트</option><option value="#d38d9b">로즈</option><option value="#35494e">차콜</option><option value="#e8e7dc">아이보리</option><option value="#a3be77">라임</option></select></label><label>가상 물때<select id="tide"><option value="in">들물</option><option value="out">날물</option><option value="slack">정조</option></select></label></div></div><div class="panel"><h2>나의 조행 <span id="count">0</span> 마리</h2><div class="log" id="log">아직 조행 기록이 없어요.</div><div class="grid"><button id="diary">조행 앨범</button><button id="rankOpen">🏆 대물 기록실</button><button id="cooler">쿨러</button></div><div class="muted">기록은 이 브라우저에 저장돼요.</div></div></aside></main><footer>무료 비영리 3D 베타 3.9.0 생활 베타 · 가상의 제주 항구 · 실제 이용자 및 NPC 동행 · 모델 기상·해양 정보 / 가상 조황 · 출조 판단용 아님 · 현금 거래 없음 <button id="policy" style="margin:4px">이용 안내 · 저장정보 관리</button></footer><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="dialog" id="dialog"></div></div><div id="castNotice29" role="status" aria-live="polite" hidden></div><div id="mobileHUD" hidden><div class="m-top"><button id="mTravel" aria-label="제주 여행 지도">🗺 제주</button><span class="m-title">오늘도 바다<small>EGI CLUB · 3.9.0 생활 베타</small></span><button id="mOnline">연결 준비</button><b id="mWallet">0 SEA</b></div><button id="quitQuick06" title="게임 종료 (Esc)" aria-label="게임 나가기">게임 종료</button><button id="mSoundQuick" aria-label="낚시 소리 켜기" class="m-sound-quick">♪ 소리</button><div class="m-zoom" aria-label="카메라 시야 조절"><button id="mZoomOut" aria-label="축소">−</button><button id="mZoom" aria-label="시야 변경">넓게</button><button id="mZoomIn" aria-label="확대">+</button><button id="mCameraReset" aria-label="시야 초기화">↺</button></div><div class="m-bottom"><div class="m-status" aria-live="polite"><b id="mStatus"></b><small id="mHint"></small><div class="m-fishmeter"><span id="mLine"></span><div class="m-meter"><i id="mProgress"></i></div></div></div><div class="m-control"><div class="m-dpad dpad" aria-label="캐릭터 이동"><button data-key="ArrowUp" aria-label="위">▲</button><button data-key="ArrowLeft" aria-label="왼쪽">◀</button><button data-key="ArrowDown" aria-label="아래">▼</button><button data-key="ArrowRight" aria-label="오른쪽">▶</button></div><div class="m-walk-actions"><button id="mWave">👋 인사</button><button id="mShopRank" hidden>🏆 기록실</button><button id="mShopGuide" hidden>🎣 마스터</button><button id="mUse" class="primary">이용하기</button></div><div class="m-fish-actions"><button id="mPower" aria-label="샤크리 강도 변경">강도 중</button><button id="mCast" class="primary">캐스팅</button><button id="mJerk">샤크리</button><button id="mDouble">더블 샤크리</button><button id="mHook">챔질</button><button id="mReel">릴링</button><button id="mRecover">회수</button></div></div><nav class="m-dock"><button id="mBag">🎒<small>가방</small></button><button id="mRig">🧵<small>채비</small></button><button id="mRest">☕<small>바다멍</small></button><button id="mCooler">🧊<small>쿨러</small></button><button id="mMenuToggle">☰<small>메뉴</small></button></nav></div></div><div id="mobileMenu" hidden><div class="m-sheet"><div class="m-sheet-head"><b>낚시 생활</b><button id="mCloseMenu">닫기 ✕</button></div><div id="mVenueList" class="m-sheet-grid"><button data-mobile-venue="shop">🛍 히트피싱클럽</button><button data-mobile-venue="market">⚖ 수산시장</button><button data-mobile-venue="cafe">☕ 바다 카페</button></div><button id="mQuitGame05">게임 나가기</button><button id="mExit" hidden>↩ 밖으로 나가기</button><label class="m-greet">인사말 <select id="mGreeting"><option value="">인사말 선택</option><option>안녕하세요!</option><option>즐낚하세요!</option><option>축하합니다!</option><option value="shoulder">어깨 톡!</option></select></label><div class="m-sheet-grid"><button id="mSound">♪ 소리 켜기</button><button id="mTripBoat">🚤 팁런 선상</button><button id="mSeaWeather">🌊 해양 환경</button><button id="mDiary">📷 조행 앨범</button><button id="mRankOpen">🏆 대물 기록실</button><button id="mProfile">닉네임</button><button id="mPolicy">이용 안내</button></div><button id="mHeadLamp">🔦 헤드랜턴</button><div id="mGear"></div></div></div><div id="quitOverlay06" role="alertdialog" aria-modal="true" aria-labelledby="quitTitle06" hidden><div class="quit-card06"><h2 id="quitTitle06">게임에서 나가시겠습니까?</h2><p>보유 SEA, 장비와 조행 기록은 저장됩니다. 진행 중인 낚시는 종료됩니다.</p><div class="exit-actions"><button id="stayGame05">아니요 (N)</button><button id="leaveGame05" class="primary">예 (Y)</button></div></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>function jejuAngler(T,who=''){
  const captain=who==='선장',bro=who.includes('브로'),old=captain||/고 할아버지|무늬조아|에깅마스터/.test(who),girl=/문사장|카페지기|산책중|감귤차|밤바다/.test(who),staff=/문사장|지기/.test(who),market=who.includes('시장'),cafe=who.includes('카페'),teen=who.includes('소년');
  const root=new T.Group(), parts={},pi=Math.PI, {sin,cos}=Math;
  let obj,P,C,I,dyes; const fabric=[];
@@ -684,7 +740,7 @@ function parseAppearance03(raw,night=false,inside=false){const [boot,hat,glove,b
 // === state ===
 /* World state, persistence and shared canvas helpers. */
 const $=s=>document.getElementById(s),cv=$('map'),g=cv.getContext('2d'),W=960,H=620;let rects=[[0,390,960,230],[55,265,230,155],[55,215,770,90],[750,130,75,170],[350,280,100,135],[520,330,215,90]];const walkable=(x,y)=>globalThis.__coast13?.rock?Coast13.pass39(x,y):!roomFurniture03(x,y)&&!(life.trip&&x>115&&x<237&&y>299&&y<350)&&(room||!buildingFootprint(x,y))&&!(room==='shop'&&!(typeof World3D!=='undefined'&&World3D.active)&&((x>100&&x<300&&y>271&&y<361)||(x>713&&x<767&&y>276&&y<350)))&&rects.some(([a,b,w,h])=>x>=a+9&&x<=a+w-9&&y>=b+9&&y<=b+h-9);let points=[{name:'01 빨간 등대',x:787,y:153,depth:10,flow:'빠른 조류',dx:103,dy:-50},{name:'02 외항 방파제',x:565,y:235,depth:8,flow:'중간 조류',dx:35,dy:-110},{name:'03 내항 가로등',x:385,y:281,depth:5,flow:'잔잔한 조류',dx:5,dy:75},{name:'04 검은 갯바위',x:666,y:359,depth:4,flow:'얕은 수심',dx:30,dy:-54},{name:'05 선착장',x:126,y:285,depth:6,flow:'완만한 조류',dx:-75,dy:-95}];let venues=[{name:SHOP_NAME,x:160,y:486,kind:'shop'},{name:'수산시장',x:443,y:486,kind:'market'},{name:'바다 카페',x:747,y:486,kind:'cafe'}];let p={x:365,y:462},path=[],keys=new Set(),facing=1,phase='idle',depth=0,progress=0,t=0,castAt=0,eligible=0,jerkAt=-99,lastReel=0,biteAt=0,jerks=0,biteKind=0,spot=null,waveTo=0,resting=false,last=performance.now(),catchRec=null,shimed=false;let diary=[];try{let old=JSON.parse(localStorage.getItem('egi-catches-v2')||'[]');let v=JSON.parse(localStorage.getItem('egi-v3-diary')||'null');diary=Array.isArray(v)?v:Array.isArray(old)?old:[]}catch{}let total=diary.length;const save=()=>{try{localStorage.setItem('egi-v3-diary',JSON.stringify(diary))}catch{}$('count').textContent=total};save();const rand=(a,b)=>a+Math.random()*(b-a);const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);function nearest(arr,max=48){return arr.map(a=>[dist(p,a),a]).sort((a,b)=>a[0]-b[0]).find(a=>a[0]<=max)?.[1]||null}function say(a,b){$('status').textContent=a;$('hint').textContent=b}let castNoticeTimer29;function castNotice29(a,b){say(a,b);const el=$('castNotice29');if(!el)return;el.textContent=a+' · '+b;el.hidden=false;clearTimeout(castNoticeTimer29);castNoticeTimer29=setTimeout(()=>{el.hidden=true},2800);}function log(s){let n=document.createElement('div');n.textContent=s;if(!$('log').children.length)$('log').textContent='';$('log').prepend(n);while($('log').children.length>8)$('log').lastChild.remove()}
-const npcs=[{x:260,y:242,name:'에기소년',c:'#86b6a9',wave:0},{x:681,y:245,name:'밤바다',c:'#c9988a',wave:0},{x:92,y:332,name:'고 할아버지',c:'#a9a6ce',wave:0},{x:605,y:462,name:'브로',c:'#8d979d',wave:0}];function rr(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}function ell(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}function ln(x,y,a,b,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}function poly(a,c){g.fillStyle=c;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}function txt(s,x,y,c='#f3e4c3',size=13){g.font=`600 ${size}px system-ui`;g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y)}function label(s,x,y){g.font='600 12px system-ui';let w=g.measureText(s).width+16;rr(x-w/2,y-15,w,21,6,'#17353ddd');txt(s,x,y,'#f8e7bd',12)}
+const npcs=[{x:260,y:242,name:'에기소년',c:'#86b6a9',wave:0},{x:681,y:245,name:'밤바다',c:'#c9988a',wave:0},{x:92,y:332,name:'고 할아버지',c:'#a9a6ce',wave:0},{x:605,y:462,name:'브로',c:'#8d979d',wave:0},{x:278,y:485,name:'마을 이장',c:'#8b7654',wave:0}];function rr(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}function ell(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()}function ln(x,y,a,b,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}function poly(a,c){g.fillStyle=c;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}function txt(s,x,y,c='#f3e4c3',size=13){g.font=`600 ${size}px system-ui`;g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y)}function label(s,x,y){g.font='600 12px system-ui';let w=g.measureText(s).width+16;rr(x-w/2,y-15,w,21,6,'#17353ddd');txt(s,x,y,'#f8e7bd',12)}
 const defaults={nickname:'',cash:0,region:0,regionId:null,stock:[],owned:['r0','rod0'],eq:{reel:'r0',rod:'rod0',pe:'pe08',leader:'fl25',snap:'snap',gaff:'',knot:'FG 노트',wear:''},rigReady:true};let life=structuredClone(defaults);try{const v=JSON.parse(localStorage.getItem('egi-life-v4')||'null');if(v)life={...defaults,...v,eq:{...defaults.eq,...v.eq}}}catch{}let target=null;
 if(life.regionId){const idx=regions.findIndex(r=>r.id===life.regionId);if(idx>=0)life.region=idx;}
 life.region=Math.max(0,Math.min(regions.length-1,Number(life.region)||0));
@@ -834,7 +890,7 @@ $('policy').onclick=()=>{if(phase!=='idle'){say('낚시를 마친 뒤 이용 안
 // === world ===
 /* Region layout and walk-in venues. */
 const originalMove=move,originalUpdate=update,originalGo=go;
-function configureCoast(i,reset=true){let c=coast[i],r=regions[i];rects=[[0,390,960,230],[c.left,c.lt,c.lw,420-c.lt],[c.right,c.rt,c.rw,420-c.rt],[c.mid,c.mt,c.mw,420-c.mt]];let arr=[{x:c.left+c.lw/2,y:c.lt+20,dx:0,dy:-1},{x:c.right+c.rw/2,y:c.rt+20,dx:0,dy:-1},{x:c.mid+c.mw/2,y:c.mt+20,dx:0,dy:-1},{x:c.left+c.lw-15,y:350,dx:1,dy:0},{x:c.right+15,y:350,dx:-1,dy:0}];points=arr.map((q,j)=>({...q,name:`0${j+1} ${c.names[j]}`,depth:r.d[j],flow:r.d[j]>=9?'빠른 조류':r.d[j]<=4?'얕은 여밭':'완만한 조류',bite:[.93,1.03,1.13,.95,1.08][j],sink:c.current}));venues=doors.map(v=>({...v}));npcs[0].x=c.left+c.lw/2;npcs[0].y=c.lt+65;npcs[1].x=c.right+c.rw/2;npcs[1].y=c.rt+65;npcs[2].x=c.mid+c.mw/2;const h=new Date(Date.now()+32400000).getUTCHours();npcs[2].y=c.mt+(h<9?28:52);npcs[3].x=h<9?c.right+c.rw/2:h<16?340:310;npcs[3].y=h<9?c.rt+102:h<16?459:426;if(reset)p={x:365,y:485};path=[];pendingAction=null;keys.clear()}
+function configureCoast(i,reset=true){let c=coast[i],r=regions[i];rects=[[0,390,960,230],[c.left,c.lt,c.lw,420-c.lt],[c.right,c.rt,c.rw,420-c.rt],[c.mid,c.mt,c.mw,420-c.mt]];let arr=[{x:c.left+c.lw/2,y:c.lt+20,dx:0,dy:-1},{x:c.right+c.rw/2,y:c.rt+20,dx:0,dy:-1},{x:c.mid+c.mw/2,y:c.mt+20,dx:0,dy:-1},{x:c.left+c.lw-15,y:350,dx:1,dy:0},{x:c.right+15,y:350,dx:-1,dy:0}];points=arr.map((q,j)=>({...q,name:`0${j+1} ${c.names[j]}`,depth:r.d[j],flow:r.d[j]>=9?'빠른 조류':r.d[j]<=4?'얕은 여밭':'완만한 조류',bite:[.93,1.03,1.13,.95,1.08][j],sink:c.current}));venues=doors.map(v=>({...v}));npcs[0].x=c.left+c.lw/2;npcs[0].y=c.lt+65;npcs[1].x=c.right+c.rw/2;npcs[1].y=c.rt+65;npcs[2].x=c.mid+c.mw/2;const h=new Date(Date.now()+32400000).getUTCHours();npcs[2].y=c.mt+(h<9?28:52);npcs[3].x=h<9?c.right+c.rw/2:h<16?340:310;npcs[3].y=h<9?c.rt+102:h<16?459:426;npcs[4].x=278;npcs[4].y=485;if(reset)p={x:365,y:485};path=[];pendingAction=null;keys.clear()}
 function regionChange(i){if(!Number.isInteger(i)||!regions[i])return;room=null;resting=false;meal=null;life.region=i;configureCoast(i);persist();roomControls();say(regions[i].name+'에 도착했어요.',regions[i].desc+' · 창작 지형 · 실제 조황 아님')}
 const indoors39=document.createElement('div');
 indoors39.id='indoors39';
@@ -2306,7 +2362,7 @@ const persistBeforeLamp03=persist;persist=function(){persistBeforeLamp03();updat
 $('headLampToggle').onclick=()=>{if(!life.owned.includes('headLamp03'))return;life.headLampOn=life.headLampOn===false;persist();say(life.headLampOn?'헤드랜턴 켜짐':'헤드랜턴 꺼짐',life.headLampOn?'밤에 모자 조명이 발밑을 비춥니다.':'모자에 장착된 랜턴의 빛을 껐어요.')};updateHeadLamp03();
 
 let gesture03=0,gestureFace03=0,lastGreeting03=-99;
-function greet03(msg){const touch=msg==='shoulder';if(touch&&phase!=='idle'){say('채비를 회수한 뒤 어깨 인사를 해 주세요.','다른 인사말은 낚시 중에도 사용할 수 있어요.');return}if(t-lastGreeting03<.6)return;const peers=Multiplayer.people().filter(n=>!touch||n.phase==='idle'),neighbors=[...peers,...(TipRun.onBoat()?[]:room?roomPeople:npcs)];let n=nearest(neighbors,touch?14:100);if(touch&&!n){say('어깨 인사는 가까운 사람에게만 가능해요.','낚시 중이 아닌 사람에게 가까이 다가가세요.');return}lastGreeting03=t;gesture03=touch?3:msg==='안녕하세요!'?1:2;activeGreeting=touch?'안녕하세요!':msg;gestureFace03=n?Math.atan2(n.x-p.x,n.y-p.y):0;waveTo=t+3.8;if(phase==='idle'){path=[];keys.clear()}if(n&&!n.remote){n.wave=t+2.8;n.greeting=msg==='축하합니다!'?'감사합니다!':'반가워요!'}ReelAudio.greeting(msg==='축하합니다!');say(touch?(n.name+'에게 가볍게 어깨 인사'):msg,n?n.name+' · '+(n.remote?'온라인 이용자':'NPC 동행'):'바다에 인사를 건넸어요.')}
+function greet03(msg){const touch=msg==='shoulder';if(touch&&phase!=='idle'){say('채비를 회수한 뒤 어깨 인사를 해 주세요.','다른 인사말은 낚시 중에도 사용할 수 있어요.');return}if(t-lastGreeting03<.6)return;const peers=Multiplayer.people().filter(n=>!touch||n.phase==='idle'),neighbors=[...peers,...(TipRun.onBoat()?[]:room?roomPeople:npcs)];let n=nearest(neighbors,touch?14:100);if(touch&&!n){say('어깨 인사는 가까운 사람에게만 가능해요.','낚시 중이 아닌 사람에게 가까이 다가가세요.');return}lastGreeting03=t;globalThis.__village39?.greet(n);gesture03=touch?3:msg==='안녕하세요!'?1:2;activeGreeting=touch?'안녕하세요!':msg;gestureFace03=n?Math.atan2(n.x-p.x,n.y-p.y):0;waveTo=t+3.8;if(phase==='idle'){path=[];keys.clear()}if(n&&!n.remote){n.wave=t+2.8;n.greeting=msg==='축하합니다!'?'감사합니다!':'반가워요!'}ReelAudio.greeting(msg==='축하합니다!');say(touch?(n.name+'에게 가볍게 어깨 인사'):msg,n?n.name+' · '+(n.remote?'온라인 이용자':'NPC 동행'):'바다에 인사를 건넸어요.')}
 
 $('wave').onclick=()=>greet03('안녕하세요!');$('greeting').onchange=()=>{const v=$('greeting').value;$('greeting').value='';if(v)greet03(v)};
 $('mHeadLamp').onclick=()=>{$('headLampToggle').click();Mobile.hideDrawer()};
@@ -2365,7 +2421,7 @@ const Island39=(()=>{
  // are candidate lots. Check the entire footprint in world space, not just its centre.
  const diners=houses.filter(q=>q.diner),lots=[];
  const delta=(s,t)=>wrap(s-t+L/2)-L/2;
- for(let i=0;i<N;i+=4){
+ for(let i=0;i<N;i++){
   const s=wrap(junction(i)-25),d=80;
   lots.push({s,d,x:roadX16(-s)+d,i});
  }
@@ -2394,7 +2450,7 @@ const Island39=(()=>{
  function hits(x,s,b){
   const d=x-roadX16(-s);
   if(d>128-b||x<roadCoast16(-s)+3+b)return true;
-  if(stone40(x,s,b))return true;
+  if(stone40(x,s,b)||globalThis.__village39?.blocked(x,s,b))return true;
   if(d>12-b&&d<18+b&&Math.abs(s-(43+Math.round((s-43)/118)*118))<17+b)return true;
   for(const o of obstacles){
    if(Math.abs(x-o.x)>o.hx+b)continue;
@@ -2719,9 +2775,9 @@ const mills=[];for(const z of [-300,-760,-1180,-1560,-2020,-2400]){const x=rx(z)
     cedar39.push([x,y+.32,z+zz,.14,.73,.14]);
     foam39.push([x,y+.66,z+zz,.17,.08,.17])
    }
-   let x=q.x-5,y=H(x,z);
-   for(const dz of [-.75,.75])cedar39.push([x,y+.62,z+dz,.12,1.45,.12]);
-   lotCards.push([x-.088,y+1.17,z,2.05,.69,.1,-Math.PI/2])
+   let x=q.x-5,zz=z+4.7,y=H(x,zz);
+   for(const dz of [-.75,.75])cedar39.push([x,y+.62,zz+dz,.12,1.45,.12]);
+   lotCards.push([x-.088,y+1.17,zz,2.05,.69,.1,-Math.PI/2])
   }
  }
  for(let a of J.houses){
@@ -2807,6 +2863,30 @@ const mills=[];for(const z of [-300,-760,-1180,-1560,-2020,-2400]){const x=rx(z)
  return pane
 }
 const pane39=country39();
+const residential39=new T.Group();S.add(residential39);let homeKey39='';
+function syncHome39(){
+ const q=globalThis.__village39?.built(),key=q?q.i+':'+q.style:'none';
+ if(key===homeKey39)return;homeKey39=key;
+ // Dispose only resources owned by this group.
+ residential39.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}if(o.isSprite){o.material.map?.dispose();o.material.dispose()}});
+ residential39.clear();
+ if(!q)return;
+ for(const shift of [-2600,0,2600]){
+  const z=-q.s+shift;if(z>230||z< -2830)continue;
+  const x=q.x,y=H(x,z),base=new T.Group();residential39.add(base);
+  const color=q.style==='white'?0xdcd6c6:0x6e7671;
+  const walls=CoastArt.mat(q.style==='white'?'wall':'stone',color,2,1).clone(),roof=CoastArt.mat('roof',0x29494e,2,1).clone(),trim=M(0x8b877b,.9),glass=M(0x203d43,.32),door=CoastArt.mat('wood',0x876b4b,1,1).clone();
+  box(base,6.6,.65,8.6,trim,x,y-.04,z);box(base,6.2,2.85,8.2,walls,x,y+1.55,z);
+  for(const side of [-1,1]){const r=box(base,3.55,.20,8.7,roof,x+side*1.63,y+3.27,z);r.rotation.z=-side*.27}
+  box(base,.09,2.10,1.22,door,x-3.15,y+1.16,z);
+  for(const dz of [-2.55,2.55]){
+   box(base,.12,1.32,1.62,trim,x-3.14,y+1.73,z+dz);
+   box(base,.14,1.10,1.40,glass,x-3.19,y+1.73,z+dz);
+  }
+  box(base,1.22,.18,2.1,trim,x-3.66,y+.05,z);
+  const sign=harborSign('나의 집');sign.scale.set(2.7,.70,1);sign.position.set(x-3.5,y+2.8,z);base.add(sign);
+ }
+}
 
 function buildPorts(st){
  if(portsBuilt)return;portsBuilt=true;
@@ -2838,7 +2918,7 @@ function buildPorts(st){
  const coastPeers25=new Map();
  function updateCoastPeers25(st,dt){const seen=new Set();for(const n of Multiplayer.people()){const drive=n.y<100;const kind=drive?(['bike','car','truck','open'][n.tx-1]||'car'):'foot';const k=n.name;seen.add(k);let a=coastPeers25.get(k);if(a&&a.kind!==kind){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);a=null;}if(!a){if(drive){const root=vehicle(kind,0x799eae),tag=harborSign(n.name);tag.scale.set(3.8,.95,1);tag.position.set(0,2.8,0);root.add(tag);a={kind,root,tag};}else{const actor=World3D.makeSharedActor(n.color||'#9cc8c0',n.name);S.add(actor.root);a={kind,root:actor.root,actor};}coastPeers25.set(k,a);a.fresh=true;}let zz=-(st.netZone*260+n.x/960*260);const center=st.viewZ40;while(zz-center>1300)zz-=2600;while(zz-center< -1300)zz+=2600;const xx=drive?rx(zz)+(n.ty>=100?n.y/.6-36:(n.y-50)/10*3.5*(n.ty===2?-1:1)):cx(zz)-3+(n.y===620&&n.ty===618?n.tx/4-65:(n.y-roadShore16)*roadScale16);const goal=new T.Vector3(xx,Math.max(-.82,H(xx,zz)),zz),d=goal.clone().sub(a.root.position);const moving=!a.fresh&&d.length()>.07;if(a.fresh){a.root.position.copy(goal);a.fresh=false;}else a.root.position.lerp(goal,1-Math.exp(-dt*7));if(drive){a.root.rotation.y=n.ty>=100?-(n.ty-100)*Math.PI/180:Math.atan2((rx(zz-.5)-rx(zz+.5))*(n.ty===2?-1:1),n.ty===2?1:-1);if(moving)for(const wheel of a.root.userData.wheels)wheel.rotation.x+=dt*4;}else{if(n.phase!=='idle'){const tz=-(st.netZone*260+n.tx/960*260),tx=cx(tz)-3+(n.ty-roadShore16)*roadScale16;a.root.rotation.y=Math.atan2(tx-xx,tz-zz);}else if(moving)a.root.rotation.y=Math.atan2(d.x,d.z);a.actor.root.userData.dye(n.color||n.c||'#9cc8c0');World3D.poseSharedActor(a.actor,{appearance:n.style03||'',mode:n.phase==='casting'?'cast':n.phase,walk:moving?Math.sin(t*8)*.45:0,casting:.7,lift:n.phase==='fight'?.6:n.phase==='bite'?.3:0,gesture:n.wave>t?n.gesture03:0},dt);}a.root.visible=true;}for(const [k,a] of coastPeers25){if(!seen.has(k)){S.remove(a.root);if(a.actor)World3D.disposeSharedActor(a.root);else {a.tag.material.map.dispose();a.tag.material.dispose();}coastPeers25.delete(k);}}}
  const seaGlow=seaU;let last=0,lastZ=NaN,prevKind='',w0=0,h0=0;const cameraGoal=new T.Vector3(),footLook26=new T.Vector3(),footAnchor32=new T.Vector3(),driveAnchor32=new T.Vector3();let driveYaw19=null,drivePrev19=null;
- function render(st){Cove.drive(st);const inCab=!!(st.view&&!st.foot&&st.car!=='bike');if(cockpit.parentElement.classList.contains('cab37')!==inCab)cockpit.parentElement.classList.toggle('cab37',inCab);cockpit.style.display=inCab?'block':'none';$('speed33').textContent=Math.round(Math.abs(st.speed)*3.6);const now=performance.now()/1000,dt=Math.min(.08,Math.max(.001,now-(last||now-.016)));last=now;const z=-st.pos/st.total*2600;const hz=st.heading,off=st.lane*3.5*hz;const x=rx(z)+off;const tangent=(rx(z-.5)-rx(z+.5));const direction=new T.Vector3(tangent,0,-1).normalize().multiplyScalar(hz);const psi=Math.atan2(direction.x,direction.z),y=Math.max(0,H(x,z));const p=cars[st.car];let targetYaw=psi;if(!st.foot&&drivePrev19&&Math.abs(z-drivePrev19.z)<50&&Math.abs(st.speed)>.2){const vx=x-drivePrev19.x,vz=z-drivePrev19.z;if(Math.hypot(vx,vz)>.001){const a=Math.atan2(vx,vz)+(st.speed<0?Math.PI:0);targetYaw=psi+Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(a-psi),Math.cos(a-psi))));}}if(st.roam)driveYaw19=Math.PI-st.roam.yaw;else if(st.turnAngle!=null&&!st.foot)driveYaw19=psi-st.turnAngle;else if(driveYaw19===null||!drivePrev19||Math.abs(z-drivePrev19.z)>50||drivePrev19.heading!==hz||drivePrev19.foot!==!!st.foot)driveYaw19=psi;else driveYaw19+=Math.atan2(Math.sin(targetYaw-driveYaw19),Math.cos(targetYaw-driveYaw19))*(1-Math.exp(-dt*5));drivePrev19={x,z,heading:hz,foot:!!st.foot};if(!st.foot)direction.set(Math.sin(driveYaw19),0,Math.cos(driveYaw19));
+ function render(st){syncHome39();Cove.drive(st);const inCab=!!(st.view&&!st.foot&&st.car!=='bike');if(cockpit.parentElement.classList.contains('cab37')!==inCab)cockpit.parentElement.classList.toggle('cab37',inCab);cockpit.style.display=inCab?'block':'none';$('speed33').textContent=Math.round(Math.abs(st.speed)*3.6);const now=performance.now()/1000,dt=Math.min(.08,Math.max(.001,now-(last||now-.016)));last=now;const z=-st.pos/st.total*2600;const hz=st.heading,off=st.lane*3.5*hz;const x=rx(z)+off;const tangent=(rx(z-.5)-rx(z+.5));const direction=new T.Vector3(tangent,0,-1).normalize().multiplyScalar(hz);const psi=Math.atan2(direction.x,direction.z),y=Math.max(0,H(x,z));const p=cars[st.car];let targetYaw=psi;if(!st.foot&&drivePrev19&&Math.abs(z-drivePrev19.z)<50&&Math.abs(st.speed)>.2){const vx=x-drivePrev19.x,vz=z-drivePrev19.z;if(Math.hypot(vx,vz)>.001){const a=Math.atan2(vx,vz)+(st.speed<0?Math.PI:0);targetYaw=psi+Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(a-psi),Math.cos(a-psi))));}}if(st.roam)driveYaw19=Math.PI-st.roam.yaw;else if(st.turnAngle!=null&&!st.foot)driveYaw19=psi-st.turnAngle;else if(driveYaw19===null||!drivePrev19||Math.abs(z-drivePrev19.z)>50||drivePrev19.heading!==hz||drivePrev19.foot!==!!st.foot)driveYaw19=psi;else driveYaw19+=Math.atan2(Math.sin(targetYaw-driveYaw19),Math.cos(targetYaw-driveYaw19))*(1-Math.exp(-dt*5));drivePrev19={x,z,heading:hz,foot:!!st.foot};if(!st.foot)direction.set(Math.sin(driveYaw19),0,Math.cos(driveYaw19));
  buildPorts(st);Object.values(cars).forEach(o=>o.visible=o===p&&(st.foot||st.view===0));if(cars.bike.userData.rider){cars.bike.userData.rider.visible=!st.foot;const actor=cars.bike.userData.actor;if(!st.foot&&st.car==='bike'){World3D.poseSharedActor(actor,{mode:'bike',walk:Math.sin(now*Math.min(14,Math.abs(st.speed)*1.8))*.45},dt);actor.rodRoot.visible=false;}}p.position.set(x,y,z+Math.round((st.viewZ40-z)/2600)*2600);p.rotation.y=st.foot&&!st.roam?psi:driveYaw19;p.rotation.z=st.foot?0:-st.steer*(st.car==='bike'?.12:.035)*Math.min(1,Math.abs(st.speed)/3);for(const wheel of p.userData.wheels){wheel.rotation.x+=st.speed*dt/.39;wheel.rotation.y=wheel.position.z>.1?st.steer*.26:0;}
  trafficModels.forEach((o,i)=>{
   const n=st.traffic[i];if(!n){o.visible=false;return}
@@ -3133,7 +3213,7 @@ const Coast13=(()=>{
     if(!contact(x,ns,r.yaw+angle))px=x;
     else if(!contact(nx,s,r.yaw+angle))ps=s;
     else {px=x;ps=s;angle=0;r.turn=0}
-    if(Math.hypot(px-x,J.delta(ps,s))<Math.abs(delta)*.25)speed=0;
+    if(Math.hypot(px-x,J.delta(ps,s))<Math.abs(delta)*.25){if(Math.abs(speed)>8)globalThis.__village39?.penalty();speed=0;}
     else speed*=Math.exp(-dt*5);
     r.msg=1.6;
    }
@@ -3476,7 +3556,7 @@ const roadNick=$('roadNick13');
  for(const el of ui.querySelectorAll('[data-drive13]')){const key=el.dataset.drive13;el.addEventListener('pointerdown',e=>{if(!active||ui.hidden||quitDialogOpen06||$('modal').classList.contains('open')||e.button>0)return;e.preventDefault();e.stopPropagation();drivePointers17.set(e.pointerId,{key,el,pedal:['w','s',' '].includes(key)});try{el.setPointerCapture(e.pointerId)}catch{}syncDrive17()});el.addEventListener('pointermove',e=>{const v=drivePointers17.get(e.pointerId);if(!v||!v.pedal)return;v.pedal=true;const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pedals17 [data-drive13]');const k=hit?.dataset.drive13;if(k&&['w','s',' '].includes(k)&&k!==v.key){v.key=k;syncDrive17();}else if(!k&&v.key!==null){const r=ui.querySelector('.pedals17').getBoundingClientRect();if(e.clientX<r.left-12||e.clientX>r.right+12||e.clientY<r.top-12||e.clientY>r.bottom+12){v.key=null;syncDrive17();}}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>releaseDrive17(e.pointerId));el.addEventListener('contextmenu',e=>e.preventDefault());}for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,e=>releaseDrive17(e.pointerId),true);window.addEventListener('orientationchange',clearKeys);
  window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='f'||e.repeat||quitDialogOpen06||$('modal').classList.contains('open')||(!active&&!rock))return;e.preventDefault();e.stopImmediatePropagation();if(active)fish();else tapCar19();},true);
  const codeKey=e=>({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d',Space:' '}[e.key]||e.key.toLowerCase());for(const ev of ['keydown','keyup'])window.addEventListener(ev,e=>{if(!active||ui.hidden||quitDialogOpen06)return;let k=codeKey(e);if(k==='shift'){e.preventDefault();e.stopImmediatePropagation();if(ev==='keydown'&&!e.repeat)swapBoost39();return}if(!['w','a','s','d','shift',' '].includes(k))return;e.preventDefault();e.stopImmediatePropagation();if(ev==='keydown')driveKeyboard17.add(k);else driveKeyboard17.delete(k);syncDrive17()},true);window.addEventListener('keydown',e=>{if(!ui.hidden||quitDialogOpen06||!$('roadNo13'))return;const k=e.key.toLowerCase();if(k==='y'||k==='n'){e.preventDefault();e.stopImmediatePropagation();$(k==='y'?'roadYes13':'roadNo13').click()}},true);window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='e'||e.repeat||(!active&&!rock)||quitDialogOpen06||$('modal').classList.contains('open')||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const gate=rock?footGate20():gate20();if(!gate.near)return;e.preventDefault();e.stopImmediatePropagation();askPort(true);},true);window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);
- return {traffic40,pass39:walk40,pathClear40,atPark40,shoulder40,roadWalk40,get active(){return active},get rock(){return rock},get state(){return {boost:boost39,roam:data39(),pos,speed,lane,heading,car,turnPhase:arc38?.phase||null,turnAngle:arc38?.angle||0,travelTime,steerInput:driveAxis18,pressed:[...pressed]}},show,back,fish,open,lineCue,goPort,nearestPort,at,seg,physics,clearKeys,nearCar,tapCar19,releaseFootBasis,footAxes,faceMove,get footCamera19(){return {orbit:footOrbit,face:footFace,basis:footBasis19}},get facing28(){const a=footGoal28??footFace,z=-pos/sum*2600+(p.x-480)*roadScale16,slope=roadCoast16(z+.5)-roadCoast16(z-.5);return {x:Math.cos(a),y:Math.sin(a)-slope*Math.cos(a)}},netPosition25,footRender,updateFoot,coastTap18,footZoomBy(v){footZoom=clamp(v===0?8.7:footZoom+v,4,14);if(v===0){footOrbit=footFace;footPitch25=.24;footManual19=-99;footBasis19=null;footFollow27=false;}},saveLocation,restoreLocation,gate20,footGate20,askPort,resumeParked20,onRegion20,resetRock(){rock=null;document.body.classList.remove('rocking13','road3d16');btn.hidden=true;cue.hidden=true;driveGL.hidden=true;canvas.after(driveGL);ui.append(roadNick)}};
+ return {localVillage39:()=>local40(p.x,p.y),parkVillage39:()=>rock?local40(parkX40(p.x),rock.park.y):null,walkVillage39(s,d){if(!rock||phase!=='idle')return false;const here=local40(p.x,p.y),targetS=here.s+J.delta(s,here.s);const q=point40(targetS,d);if(!walk40(q.x,q.y))return false;originalGo(q.x,q.y);return path.length>0;},traffic40,pass39:walk40,pathClear40,atPark40,shoulder40,roadWalk40,get active(){return active},get rock(){return rock},get state(){return {boost:boost39,roam:data39(),pos,speed,lane,heading,car,turnPhase:arc38?.phase||null,turnAngle:arc38?.angle||0,travelTime,steerInput:driveAxis18,pressed:[...pressed]}},show,back,fish,open,lineCue,goPort,nearestPort,at,seg,physics,clearKeys,nearCar,tapCar19,releaseFootBasis,footAxes,faceMove,get footCamera19(){return {orbit:footOrbit,face:footFace,basis:footBasis19}},get facing28(){const a=footGoal28??footFace,z=-pos/sum*2600+(p.x-480)*roadScale16,slope=roadCoast16(z+.5)-roadCoast16(z-.5);return {x:Math.cos(a),y:Math.sin(a)-slope*Math.cos(a)}},netPosition25,footRender,updateFoot,coastTap18,footZoomBy(v){footZoom=clamp(v===0?8.7:footZoom+v,4,14);if(v===0){footOrbit=footFace;footPitch25=.24;footManual19=-99;footBasis19=null;footFollow27=false;}},saveLocation,restoreLocation,gate20,footGate20,askPort,resumeParked20,onRegion20,resetRock(){rock=null;document.body.classList.remove('rocking13','road3d16');btn.hidden=true;cue.hidden=true;driveGL.hidden=true;canvas.after(driveGL);ui.append(roadNick)}};
 })();
 globalThis.__coast13=Coast13;
 const origRegion13=regionChange;regionChange=function(i){resetSprint20();Coast13.onRegion20(i);if(Coast13.rock)Coast13.resetRock();origRegion13(i);Coast13.saveLocation()};
@@ -3519,7 +3599,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const portrait='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="npcSeaGrad22" x2="0" y2="1"><stop stop-color="#6caaa9"/><stop offset="1" stop-color="#173f50"/></linearGradient></defs><rect width="100" height="100" rx="17" fill="url(#npcSeaGrad22)"/><circle cx="78" cy="19" r="10" fill="#f5d8a0"/><path d="M0 62Q23 54 48 62T100 59V100H0" fill="#2d6271"/><path d="M0 69Q20 62 44 69T100 66" stroke="#9bcac1" opacity=".6" fill="none"/><path d="M11 100V87Q14 67 50 66Q86 67 89 87V100" fill="#b3a27d"/><path d="M24 77 32 100H68L76 77 65 70 50 88 35 70Z" fill="#344f49"/><path d="M41 62h18v13l-9 8-9-8" fill="#c58f6d"/><rect x="31" y="29" width="38" height="40" rx="16" fill="#e0ad85"/><path d="M30 40V27Q50 8 70 27V40" fill="#213c40"/><path d="M24 36h53v7H24z" fill="#47615a"/><path d="M37 49h6m14 0h6" stroke="#263d3b" stroke-width="3" stroke-linecap="round"/><path d="M43 59q7 6 14 0" fill="none" stroke="#885941" stroke-width="2"/><path d="M25 80h12v12H25m38-12h12v12H63" fill="#d1bf88"/></svg>';
 let npc=null;
 function allowed(){return phase==='idle'&&!Coast13.active&&!Ride12.mode&&!quitDialogOpen06&&!World3D.scenic&&!World3D.preparing;}
-function open(n,help=false){if(!allowed())return;if(!help&&Cove.talk(n))return; npc=n;pendingAction=null;keys.clear();path=[];globalThis.__walk18?.reset();Mobile.hideDrawer();show(Math.floor(Math.random()*topics.length),true);}
+function open(n,help=false){if(!allowed())return;if(n?.name==='마을 이장'&&!help&&globalThis.__village39){globalThis.__village39.show('home');return}if(!help&&Cove.talk(n))return; npc=n;pendingAction=null;keys.clear();path=[];globalThis.__walk18?.reset();Mobile.hideDrawer();show(Math.floor(Math.random()*topics.length),true);}
 function show(i,random=false){const a=topics[i],name=npc?.name||'에깅마스터';modal('<section class="npc22"><div class="npc22-head"><div class="npc22-portrait">'+portrait+'</div><div><small>EGI CLUB / LOCAL GUIDE</small><h2 id="npcName22"></h2><p>반가워요! 무엇이 궁금하세요?</p></div><button id="npcClose22" aria-label="대화 종료">×</button></div><div class="npc22-body"><div class="npc22-feature"><div class="npc22-kicker">'+(random?'오늘의 랜덤 팁':'낚시 친구의 안내')+' <span>0'+(i+1)+' / 09</span></div><h3>'+icon(a[0])+a[1]+'</h3><p>'+a[2]+'</p><div class="npc22-steps">'+a[3].split('|').map((v,j)=>'<span><b>0'+(j+1)+'</b>'+v+'</span>').join('')+'</div></div><div class="npc22-label">다른 질문 선택</div><div class="npc22-grid">'+topics.map((v,j)=>'<button data-topic22="'+j+'" aria-pressed="'+(i===j)+'">'+icon(v[0])+'<span>'+v[1]+'</span></button>').join('')+'</div><details class="npc22-loop"><summary>처음이라면? 게임의 전체 진행 과정</summary><p>장비 준비 → 낚시 → 시메 → 쿨러 → 수산시장 판매 → SEA 획득 → 장비 업그레이드</p></details><div class="npc22-actions"><button id="npcRandom22">↻ 다른 랜덤 팁</button>'+(name==='에깅마스터'?'<button id="npcSea22">해양 환경</button>':'')+'<button class="primary" id="npcDone22">대화 종료</button></div></div></section>');$('npcName22').textContent=name;$('dialog').querySelectorAll('[data-topic22]').forEach(b=>b.onclick=()=>show(+b.dataset.topic22));$('npcRandom22').onclick=()=>show((i+1+Math.floor(Math.random()*8))%9,true);$('npcClose22').onclick=$('npcDone22').onclick=close;if($('npcSea22'))$('npcSea22').onclick=()=>SeaConditions.show(true);}
 return {open,allowed};})();
 const npcArrive22=arrive;arrive=function(n){if(n?.kind==='guide'){NpcHelp22.open({name:'에깅마스터'});return}npcArrive22(n)};
@@ -3766,7 +3846,7 @@ const Cove=(()=>{
  records()[i]={count:(old?.count||0)+1,best:Math.max(+r.weight,old?.best||0),place:r.region||r.place};
  return fresh}
  if(!book().book){records();for(const r of [...diary].reverse())logCatch(r);persist()}
- function land33(r){journey36.caught++;
+ function land33(r){journey36.caught++;globalThis.__village39?.record(r);
  r.kind=selected;r.species=species[selected];r.guide=!!guide;r.tideCode=SeaConditions.get().tide;
  const fresh=logCatch(r),day=today(),event=day.slice(0,4)+'-'+season();
  let note='';
@@ -3977,7 +4057,7 @@ const Cove=(()=>{
  document.body.classList.add('arrival33');
  if(book().outfit&&/^#[0-9a-f]{6}$/i.test(book().outfit)&&[...$('outfit').options].some(o=>o.value===book().outfit))$('outfit').value=book().outfit;
  $('outfit').addEventListener('change',()=>{book().outfit=$('outfit').value;persist()});
- document.body.insertAdjacentHTML('beforeend','<div id="title33"><section><small>JEJU ISLAND　/　EGI CLUB 3.8.1</small><h1>오늘도<br>바다<span>。</span></h1><div style="font:17px serif;margin:9px 0">아무것도 잡지 않아도 괜찮은 시간</div><p>'+regions[life.region].name+'　·　'+sets[season()]+'의 계절</p><button id="enter33">항구 들어가기　→</button><button id="still36">바다만 바라보기</button><button id="learnStart33">브로와 첫 낚시　·　약 10분</button><label><input id="enable33" type="checkbox" checked> 파도와 음악</label></section></div><button id="tip33" hidden></button><div id="notebook33"><button id="time33" aria-label="손목시계"></button><button id="note33" aria-label="바다 수첩">수첩</button></div>');
+ document.body.insertAdjacentHTML('beforeend','<div id="title33"><section><small>JEJU ISLAND　/　EGI CLUB 3.9.0 생활 베타</small><h1>오늘도<br>바다<span>。</span></h1><div style="font:17px serif;margin:9px 0">아무것도 잡지 않아도 괜찮은 시간</div><p>'+regions[life.region].name+'　·　'+sets[season()]+'의 계절</p><button id="enter33">항구 들어가기　→</button><button id="still36">바다만 바라보기</button><button id="learnStart33">브로와 첫 낚시　·　약 10분</button><label><input id="enable33" type="checkbox" checked> 파도와 음악</label></section></div><button id="tip33" hidden></button><div id="notebook33"><button id="time33" aria-label="손목시계"></button><button id="note33" aria-label="바다 수첩">수첩</button></div>');
  $('still36').hidden=paired||!!life.trip||Coast13.active||!!Coast13.rock;
  bind('still36',()=>{start(false);enterAt=-9999;path=[];if(!World3D.startScenic())resting=true});
  $('learnStart33').hidden=!!book().learned||!!life.trip||Coast13.active||!!Coast13.rock;
@@ -3994,6 +4074,189 @@ const Cove=(()=>{
  }
  return {setup34,capture,guests:()=>paired?(friend&&Date.now()-lastSeen<8000&&friend.key===Multiplayer.scene()?[friend]:[]):null,get intro(){return intro},get guide(){return guide},get kind(){return selected},get species(){return species[selected]},get elapsed(){return t-guideAt},journey36,advance,install,camera,frame,land33,weights36,pull36,choose,art,talk,environment,audio,book,drive(st){engineSpeed=Math.abs(st.speed);driving=st.car!=='bike'},journal,cloud}
 })();
+
+// === 3.9 주민 생활: local save / no public ownership claims ===
+const Village39=(()=>{
+  const VERSION=1, PERMIT_REP=22, MINUTES=15, GREETINGS=5, MIN_CASH=100000, PRICE=80000;
+  const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+  const safe=(n,max=1e9)=>Number.isFinite(n)?Math.max(0,Math.min(max,Math.floor(n))):0;
+  const ports=Coast13.seg.filter(v=>v.region!==null);
+  const total=Coast13.seg.reduce((n,v)=>n+v.len,0);
+  // Deterministic, non-overlapping inland plot for each of the ten ports.
+  const unused=[...Island39.lots], plots={};
+  for(const port of ports){
+    const s=port.start/total*Island39.L;
+    unused.sort((a,b)=>Math.abs(Island39.delta(a.s,s))-Math.abs(Island39.delta(b.s,s))||a.i-b.i);
+    const q=unused.shift();
+    plots[regions[port.region].id]={...q,region:port.region};
+  }
+  const regionId=()=>regions[localRegion()]?.id||regions[life.region].id;
+  function localRegion(){
+    if(Coast13.rock)return Coast13.footGate20().a.region;
+    if(Coast13.active)return Coast13.nearestPort(Coast13.state.pos).region;
+    return life.region;
+  }
+  function data(){
+    let v=life.village39;
+    if(!v||typeof v!=='object'||Array.isArray(v)||v.version!==VERSION)
+      v=life.village39={version:VERSION,regions:{},home:null,practice:null,history:[]};
+    if(!v.regions||typeof v.regions!=='object'||Array.isArray(v.regions))v.regions={};
+    if(!Array.isArray(v.history))v.history=[];
+    if(v.home&&(!plots[v.home.region]||!['approved','built'].includes(v.home.stage)))v.home=null;
+    return v;
+  }
+  function entry(id=regionId()){
+    const d=data();let e=d.regions[id];
+    if(!e||typeof e!=='object'||Array.isArray(e))e=d.regions[id]={};
+    return e;
+  }
+  function stats(id=regionId()){
+    const e=entry(id),minutes=Math.floor(safe(e.seconds)/60),greets=safe(e.greets),penalty=safe(e.penalty,10);
+    return {minutes,greets,penalty,rep:Math.max(0,Math.min(30,minutes)+Math.min(20,greets)*2-penalty)};
+  }
+  let lastSave=performance.now(),lastStep=performance.now(),lastActivity=-Infinity,lastGreeting=0,lastPenalty=0,tab='home',selected=regionId();
+  let secCarry=0,lastRegion=selected,dirty=false;
+  const allowed=()=>phase==='idle'&&!room&&!life.trip&&!Coast13.active&&!Ride12.mode&&!Cove.intro&&!World3D.scenic&&!World3D.preparing&&!quitDialogOpen06;
+  function activity(){lastActivity=performance.now()}
+  function step(){
+    const now=performance.now(),dt=Math.min(2,Math.max(0,(now-lastStep)/1000));lastStep=now;
+    const id=regionId();if(id!==lastRegion){lastRegion=id;secCarry=0}
+    if(!document.hidden&&!Cove.intro&&!$('modal').classList.contains('open')&&!quitDialogOpen06&&now-lastActivity<120000){
+      secCarry+=dt;if(secCarry>=1){const n=Math.floor(secCarry);secCarry-=n;entry(id).seconds=safe(entry(id).seconds)+n;dirty=true;}
+    }
+    if(dirty&&!document.hidden&&now-lastSave>=30000){lastSave=now;dirty=false;persist();}
+    const p=data().practice;
+    if(p&&!document.hidden&&(!Number.isFinite(p.end)||p.end<=Date.now()))endPractice(false);
+    for(const button of [$('village39Desk'),$('village39Mobile')])if(button)button.disabled=!allowed();
+  }
+  // Only actual approached NPC/player greetings count. Spam is capped to
+  // one interaction per minute across regions, and five per active session hour.
+  let greetingWindow=[];
+  function greet(neighbor){
+    const now=Date.now();greetingWindow=greetingWindow.filter(t=>now-t<3600000);
+    const e=entry();
+    if(!neighbor||document.hidden||Cove.intro||now-Math.max(lastGreeting,safe(e.lastGreeting,2e13))<60000||greetingWindow.length>=5)return;
+    if(typeof neighbor.x!=='number'||Math.hypot(neighbor.x-p.x,neighbor.y-p.y)>100)return;
+    lastGreeting=now;e.lastGreeting=now;greetingWindow.push(now);e.greets=safe(e.greets)+1;activity();persist();
+  }
+  function penalty(){
+    const now=Date.now();if(now-lastPenalty<120000)return;lastPenalty=now;
+    const e=entry();e.penalty=Math.min(10,safe(e.penalty,10)+1);persist();
+  }
+  function requirement(id){
+    const s=stats(id);
+    return [{title:'마을 활동',value:s.minutes,need:MINUTES,unit:'분'},
+      {title:'이웃에게 인사',value:s.greets,need:GREETINGS,unit:'회'},
+      {title:'주민 평판',value:s.rep,need:PERMIT_REP,unit:'점'},
+      {title:'보유 SEA',value:life.cash,need:MIN_CASH,unit:' SEA'}];
+  }
+  function eligible(id){return requirement(id).every(q=>q.value>=q.need)}
+  function approve(id){
+    if(!allowed()||id!==regionId()||data().home||!eligible(id))return false;
+    // Permit is free; no currency is debited until construction.
+    data().home={region:id,stage:'approved',approvedAt:Date.now()};persist();return true;
+  }
+  function nearPlot(id,radius=18){
+    if(!Coast13.rock||!plots[id])return false;
+    const q=Coast13.localVillage39(),lot=plots[id];
+    return Math.hypot(q.x-lot.x,Island39.delta(q.s,lot.s))<=radius;
+  }
+  function construct(id,style){
+    const v=data(),q=plots[id];
+    if(!allowed()||!q||!nearPlot(id)||v.home?.region!==id||v.home.stage!=='approved'||life.cash<PRICE||!['basalt','white'].includes(style))return false;
+    if(!Island39.residential(q.x,q.s,3.3,4.3))return false;
+    const curr=Coast13.localVillage39();
+    // Do not put a building over the player or their parked vehicle.
+    if(Math.abs(curr.x-q.x)<4.1&&Math.abs(Island39.delta(curr.s,q.s))<5.1)return false;
+    const park=Coast13.parkVillage39();
+    if(park&&Math.abs(park.x-q.x)<5&&Math.abs(Island39.delta(park.s,q.s))<6)return false;
+    life.cash-=PRICE;v.home={...v.home,stage:'built',style,builtAt:Date.now()};persist();return true;
+  }
+  function blocked(x,s,b=0){
+    const h=data().home;if(h?.stage!=='built')return false;
+    const q=plots[h.region];return !!q&&Math.abs(x-q.x)<3.3+b&&Math.abs(Island39.delta(s,q.s))<4.3+b;
+  }
+  function built(){const h=data().home;return h?.stage==='built'?{...plots[h.region],style:h.style}:null}
+  function plotDirection(id){
+    const q=plots[id],port=ports.find(p=>p.region===q.region);
+    const base=Coast13.rock?Coast13.localVillage39().s:Coast13.active?Coast13.state.pos/total*Island39.L:port.start/total*Island39.L;
+    const delta=Island39.delta(q.s,base);
+    return '해안도로 '+(delta>=0?'정방향 ':'역방향 ')+Math.round(Math.abs(delta))+'m · 돌담 교차로에서 내륙 80m';
+  }
+  function walkTo(id){
+    if(!allowed()||!Coast13.rock)return false;
+    const q=plots[id],here=Coast13.localVillage39();
+    if(Math.abs(Island39.delta(here.s,q.s))>90)return false;
+    close();return Coast13.walkVillage39(q.s,q.d-7);
+  }
+  const schedule=i=>{
+    const now=new Date(Date.now()+9*3600000),start=new Date(now);
+    start.setUTCHours(10+i,0,0,0);
+    start.setUTCDate(start.getUTCDate()+(6-start.getUTCDay()+7)%7);
+    if(start.getTime()+3600000<=now.getTime())start.setUTCDate(start.getUTCDate()+7);
+    return {start:start.getTime()-9*3600000,end:start.getTime()-8*3600000};
+  };
+  const dateText=ms=>new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'short',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+  function startPractice(id){
+    if(!allowed()||regionId()!==id||data().practice)return false;
+    data().practice={region:id,start:Date.now(),end:Date.now()+30*60000,count:0,best:0,kg:0};persist();return true;
+  }
+  function record(r){
+    const pr=data().practice;
+    if(!pr||pr.end<=Date.now()||pr.region!==regionId()||life.trip||!Number.isFinite(r.weight)||r.weight<=0)return;
+    pr.count=safe(pr.count)+1;pr.best=Math.max(Number(pr.best)||0,r.weight);pr.kg=(Number(pr.kg)||0)+r.weight;persist();
+  }
+  function endPractice(refresh=true){
+    const d=data(),pr=d.practice;if(!pr)return false;
+    d.history=[{region:pr.region,finished:Date.now(),count:safe(pr.count),best:Number(pr.best)||0,kg:Number(pr.kg)||0},...d.history].slice(0,15);
+    d.practice=null;persist();if(refresh&&allowed())show('contest',selected);return true;
+  }
+  const houseIcon='<svg viewBox="0 0 180 96" aria-hidden="true"><path fill="#b0c4b6" d="M0 74 55 24l33 36 39-47 53 61v22H0Z"/><path fill="#607a6d" d="M0 79h180v17H0Z"/><path fill="#b6c1bd" d="M53 42h77v39H53z"/><path fill="#344d50" d="m46 44 45-27 47 27z"/><path fill="#183a42" d="M65 52h17v15H65zM106 52h16v15h-16z"/><path fill="#866f4a" d="M87 55h15v26H87z"/><path fill="#e9d7a4" d="M85 81h19v4H85z"/></svg>';
+  function show(which='home',id=regionId(),notice=''){
+    if(!allowed())return;
+    Mobile.hideDrawer();tab=which;selected=plots[id]?id:regionId();
+    const cur=regionId(),n=regions[plots[selected].region].name,v=data(),h=v.home,s=stats(selected),q=plots[selected];
+    const nav='<div class="v39-tabs"><button id="v39Home" aria-pressed="'+(tab==='home')+'">정착 · 건축</button><button id="v39Contest" aria-pressed="'+(tab==='contest')+'">어촌 낚시대회</button></div>';
+    let body='';
+    if(tab==='home'){
+      const requirements=requirement(selected), all=eligible(selected),own=h?.region===selected,canVisit=Coast13.rock&&Math.abs(Island39.delta(Coast13.localVillage39().s,q.s))<=90;
+      body='<div class="v39-hero">'+houseIcon+'<div><small>돌담 안쪽에 나만의 쉼터</small><h3>'+n+' 마을회관</h3><p>“바다와 길은 모두의 것. 이웃들과 친해진 뒤 집을 지어 보게.”</p></div></div><div class="v39-stat"><strong>'+s.rep+'<small> 평판</small></strong><span>활동 '+s.minutes+'분 · 인사 '+s.greets+'회<br>안전 감점 '+s.penalty+'점</span></div><div class="v39-check">'+requirements.map(a=>'<div><span>'+a.title+'</span><b class="'+(a.value>=a.need?'met':'')+'">'+fmt(a.value)+' / '+fmt(a.need)+a.unit+'</b></div>').join('')+'</div>';
+      body+='<div class="v39-note"><b>집터 '+String(q.i+1).padStart(2,'0')+'</b><p>'+plotDirection(selected)+'</p><small>저장 기록당 한 채 · 해안과 도로는 공용 · 개인 건축 체험</small></div>';
+      if(!h)body+='<button id="v39Approve" class="primary" '+(all&&selected===cur?'':'disabled')+'>이장에게 건축 허가 신청</button><p class="v39-sub">허가 무료 · 건축 '+fmt(PRICE)+' SEA · 현금 거래 없음</p>';
+      else if(!own)body+='<p class="v39-note">이미 '+regions[plots[h.region].region].name+'에 '+(h.stage==='built'?'집':'건축 허가')+'가 있습니다.</p>';
+      else if(h.stage==='approved')body+='<p class="v39-note">이장 승인 완료. 집터에 직접 도착해 건축하세요.</p><label>외관 <select id="v39Style"><option value="basalt">제주 현무암 집</option><option value="white">흰 돌담집</option></select></label><button id="v39Build" class="primary" '+(nearPlot(selected)&&life.cash>=PRICE?'':'disabled')+'>집 짓기 · '+fmt(PRICE)+' SEA</button>';
+      else body+='<p class="v39-note">나의 집 건축 완료 · '+(h.style==='white'?'흰 돌담집':'제주 현무암 집')+'<br><small>내 집 앞을 방문해 조행을 쉬어가세요.</small></p>';
+      if(canVisit)body+='<button id="v39Walk">집터 앞까지 걸어가기</button>';
+    }else{
+      const when=schedule(plots[selected].region),pr=v.practice,ownPr=pr?.region===selected;
+      body='<div class="v39-contest"><small>EGI CLUB / 지역 대회</small><h3>'+n+' 해안 낚시대회</h3><p>운영 예정 · '+dateText(when.start)+' ~ '+dateText(when.end).split(' ').slice(-2).join(' ')+' (한국 시간)</p><b class="v39-pending">공식 순위 · 보상 준비 중</b><p>서버 검증 전까지 공개 순위나 SEA 보상을 지급하지 않아요. 지금은 개인 연습으로만 조과를 기록합니다.</p></div>';
+      if(ownPr)body+='<div class="v39-stat"><strong>'+pr.count+'<small> 마리</small></strong><span>최대 '+Number(pr.best).toFixed(2)+' kg<br>남은 '+Math.max(0,Math.ceil((pr.end-Date.now())/60000))+'분</span></div><button id="v39End">연습 마치기</button>';
+      else if(pr)body+='<p class="v39-note">다른 마을에서 연습 중입니다. 현재 연습을 마친 후 참여하세요.</p><button id="v39End">현재 연습 종료</button>';
+      else body+='<button id="v39Practice" class="primary" '+(selected===cur?'':'disabled')+'>30분 개인 연습 참가 · 무료</button><p class="v39-sub">연안 조과만 기록 · 방생 가능 · 연습 보상 없음</p>';
+      const hist=v.history.filter(a=>a&&a.region===selected).slice(0,3);
+      if(hist.length)body+='<h3 class="v39-history">최근 개인 기록</h3>'+hist.map(a=>'<div class="v39-checkrow">'+safe(a.count)+'마리 · 최대 '+(Number(a.best)||0).toFixed(2)+'kg <small>'+dateText(a.finished)+'</small></div>').join('');
+    }
+    modal('<section class="v39-panel"><div class="v39-head"><div><small>JEJU LIFE  /  COMMUNITY</small><h2>어촌 생활</h2></div><button id="v39Close" aria-label="닫기">×</button></div><label class="v39-region">마을 선택<select id="v39Region">'+regions.map(x=>'<option value="'+x.id+'" '+(x.id===selected?'selected':'')+'>'+x.name+(x.id===cur?' · 현재':'')+'</option>').join('')+'</select></label>'+nav+(notice?'<p class="v39-notice" role="status">'+notice+'</p>':'')+body+'</section>');
+    const on=(key,fn)=>{if($(key))$(key).onclick=fn};
+    on('v39Close',close);on('v39Home',()=>show('home',selected));on('v39Contest',()=>show('contest',selected));
+    $('v39Region').onchange=e=>show(tab,e.target.value);
+    on('v39Approve',()=>show('home',selected,approve(selected)?'이장이 건축을 허가했습니다.':'조건을 다시 확인해 주세요.'));
+    on('v39Build',()=>{const style=$('v39Style').value;if(confirm(fmt(PRICE)+' SEA를 사용하여 이 집터에 건축할까요?'))show('home',selected,construct(selected,style)?'내 집이 완성됐습니다.':'집터 앞 빈 공간과 보유 SEA를 확인해 주세요.')});
+    on('v39Walk',()=>{if(!walkTo(selected))show('home',selected,'돌담 사이의 도로를 따라 접근해 주세요.')});
+    on('v39Practice',()=>show('contest',selected,startPractice(selected)?'개인 연습을 시작했어요.':'현재 위치를 확인해 주세요.'));
+    on('v39End',()=>endPractice());
+  }
+  function install(){
+    const desk=document.createElement('button');desk.id='village39Desk';desk.className='v39-entry';desk.textContent='마을회관';desk.onclick=()=>show();$('travel').after(desk);
+    const mob=document.createElement('button');mob.id='village39Mobile';mob.className='v39-entry';mob.textContent='마을';mob.onclick=()=>show();$('mTravel').after(mob);
+    const drawer=document.createElement('button');drawer.id='village39Menu';drawer.textContent='마을회관 · 낚시대회';drawer.onclick=()=>{Mobile.hideDrawer();show()};$('mSeaWeather').after(drawer);
+    for(const evt of ['pointerdown','keydown','touchstart'])document.addEventListener(evt,activity,{passive:true});
+    setInterval(step,1000);
+  }
+  return {install,show,greet,penalty,record,stats,plots,built,blocked,activity};
+})();
+globalThis.__village39=Village39;
+Village39.install();
 
 Coast13.restoreLocation();window.friendList34=Cove.guests;Cove.install();Cove.setup34();$('fm33').onclick=()=>{if(!soundOn){Cove.book().mute=false;$('sound').click()}else Cove.book().mute=!Cove.book().mute;persist();$('fm33').textContent=Cove.book().mute?'라디오 끔':'라디오 켬'};Multiplayer.start();
 </script><script>if(new URLSearchParams(location.search).get("exit")==="1"){document.body.innerHTML='<main class="game-ended05"><div><h1>오늘도 바다</h1><p>오늘의 조행을 마쳤어요.</p><p>다음 바다에서 만나요.</p><button id="resumeGame05" class="primary">다시 시작</button></div></main>';document.getElementById("resumeGame05").onclick=()=>{const u=new URL(location.href);u.searchParams.delete("exit");location.replace(u.href)};}else{const src05=document.getElementById("gameSource05");const run05=document.createElement("script");run05.textContent=src05.textContent;src05.replaceWith(run05)}</script></body></html>
