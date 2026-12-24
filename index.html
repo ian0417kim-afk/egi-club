@@ -4084,10 +4084,14 @@ const Village39=(()=>{
   const total=Coast13.seg.reduce((n,v)=>n+v.len,0);
   // Deterministic, non-overlapping inland plot for each of the ten ports.
   const unused=[...Island39.lots], plots={};
+  const nearestPortForLot=q=>ports.reduce((a,b)=>Math.abs(Island39.delta(q.s,a.start/total*Island39.L))<=Math.abs(Island39.delta(q.s,b.start/total*Island39.L))?a:b);
   for(const port of ports){
     const s=port.start/total*Island39.L;
     unused.sort((a,b)=>Math.abs(Island39.delta(a.s,s))-Math.abs(Island39.delta(b.s,s))||a.i-b.i);
-    const q=unused.shift();
+    // Never assign a plot across a village boundary just because it lies
+    // nearer along the island seam. Each port has a local candidate.
+    const q=unused.find(lot=>nearestPortForLot(lot).region===port.region)||unused[0];
+    unused.splice(unused.indexOf(q),1);
     plots[regions[port.region].id]={...q,region:port.region};
   }
   const regionId=()=>regions[localRegion()]?.id||regions[life.region].id;
@@ -4150,11 +4154,12 @@ const Village39=(()=>{
       {title:'주민 평판',value:s.rep,need:PERMIT_REP,unit:'점'},
       {title:'보유 SEA',value:life.cash,need:MIN_CASH,unit:' SEA'}];
   }
+  const qId=id=>plots[id].i;
   function eligible(id){return requirement(id).every(q=>q.value>=q.need)}
   function approve(id){
     if(!allowed()||id!==regionId()||data().home||!eligible(id))return false;
     // Permit is free; no currency is debited until construction.
-    data().home={region:id,stage:'approved',approvedAt:Date.now()};persist();return true;
+    data().home={region:id,stage:'approved',plot:qId(id),approvedAt:Date.now()};persist();return true;
   }
   function nearPlot(id,radius=18){
     if(!Coast13.rock||!plots[id])return false;
@@ -4163,7 +4168,7 @@ const Village39=(()=>{
   }
   function construct(id,style){
     const v=data(),q=plots[id];
-    if(!allowed()||!q||!nearPlot(id)||v.home?.region!==id||v.home.stage!=='approved'||life.cash<PRICE||!['basalt','white'].includes(style))return false;
+    if(!allowed()||!q||!nearPlot(id)||v.home?.region!==id||v.home.stage!=='approved'||(v.home.plot!==undefined&&v.home.plot!==q.i)||life.cash<PRICE||!['basalt','white'].includes(style))return false;
     if(!Island39.residential(q.x,q.s,3.3,4.3))return false;
     const curr=Coast13.localVillage39();
     // Do not put a building over the player or their parked vehicle.
