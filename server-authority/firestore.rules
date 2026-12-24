@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Clients must use authenticated server functions. No direct writes or reads
+    // to wallet, catch weights, cast secrets, ownership, or official results.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

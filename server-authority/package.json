@@ -1,0 +1,11 @@
+{
+  "name":"egi-authority-demo",
+  "private":true,
+  "version":"0.1.0",
+  "scripts":{
+    "test":"node --test tests/domain.test.cjs",
+    "test:emulator:direct":"firebase emulators:exec --project demo-egi-authority --only auth,firestore 'EGI_DIRECT_HANDLER=1 FUNCTIONS_EMULATOR=true GCLOUD_PROJECT=demo-egi-authority node --test tests/emulator.test.cjs'",
+    "test:emulator":"firebase emulators:exec --project demo-egi-authority --only auth,firestore,functions 'node --test tests/emulator.test.cjs'"
+  },
+  "devDependencies":{"firebase-tools":"15.19.0"}
+}
