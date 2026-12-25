@@ -4436,7 +4436,7 @@ const Village39=(()=>{
   function worksiteClear(id){
     const lot=plots[id];if(!lot||!nearPlot(id))return false;
     const curr=Coast13.localVillage39(),park=Coast13.parkVillage39();
-    return Island39.residential(lot.x,lot.s,3.3,4.3)&&!(Math.abs(curr.x-lot.x)<4.1&&Math.abs(Island39.delta(curr.s,lot.s))<5.1)&&!(park&&Math.abs(park.x-lot.x)<5&&Math.abs(Island39.delta(park.s,lot.s))<6);
+    const apron=House45.step(data().home)===5&&curr.x-lot.x>-4.5&&curr.x-lot.x< -3&&Math.abs(Island39.delta(curr.s,lot.s))<2.2;return !apron&&Island39.residential(lot.x,lot.s,3.3,4.3)&&!(Math.abs(curr.x-lot.x)<4.1&&Math.abs(Island39.delta(curr.s,lot.s))<5.1)&&!(park&&Math.abs(park.x-lot.x)<5&&Math.abs(Island39.delta(park.s,lot.s))<6);
   }
   function construct(id,expected,choices={}){
     const v=data(),h=v.home,q=plots[id],step=House45.step(h),stage=House45.stages[step];
