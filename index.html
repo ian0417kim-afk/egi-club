@@ -4405,7 +4405,7 @@ const Village39=(()=>{
     const q=plots[id],port=ports.find(p=>p.region===q.region);
     const base=Coast13.rock?Coast13.localVillage39().s:Coast13.active?Coast13.state.pos/total*Island39.L:port.start/total*Island39.L;
     const delta=Island39.delta(q.s,base);
-    return '해안도로 '+(delta>=0?'정방향 ':'역방향 ')+Math.round(Math.abs(delta))+'m · 돌담 교차로에서 내륙 80m';
+    return '해안도로 '+(delta>=0?'정방향 ':'역방향 ')+Math.round(Math.abs(delta))+'m · 돌담 교차로에서 내륙 약 '+Math.round(q.d)+'m';
   }
   function walkTo(id){
     if(!allowed()||!Coast13.rock)return false;
@@ -4461,7 +4461,7 @@ const Village39=(()=>{
     if(tab==='home'){
       const requirements=requirement(selected), all=eligible(selected),own=h?.region===selected,canVisit=Coast13.rock&&Math.abs(Island39.delta(Coast13.localVillage39().s,q.s))<=90;
       body='<div class="v39-hero">'+houseIcon+'<div><small>돌담 안쪽에 나만의 쉼터</small><h3>'+n+' 마을회관</h3><p>“바다와 길은 모두의 것. 이웃들과 친해진 뒤 집을 지어 보게.”</p></div></div><div class="v39-stat"><strong>'+s.rep+'<small> 평판</small></strong><span>활동 '+s.minutes+'분 · 인사 '+s.greets+'회<br>안전 감점 '+s.penalty+'점 · 운전 '+s.driving+'점<br>충돌 감점 '+s.driveCollisions+'점 · 차도 방해 '+s.driveStops+'점</span></div><div class="v39-check">'+requirements.map(a=>'<div><span>'+a.title+'</span><b class="'+(a.value>=a.need?'met':'')+'">'+fmt(a.value)+' / '+fmt(a.need)+a.unit+'</b></div>').join('')+'</div>';
-      body+='<div class="v39-note"><b>정착하는 방법 · 3단계</b><ol><li>마을에서 15분 활동하고 NPC에게 인사 5회 (1분 간격). 안전 운전으로 평판 22점 이상 유지.</li><li>무늬를 잡아 수산시장에 판매해 최소 100,000 SEA 확보 후 무료 허가 신청.</li><li>제주 지도에서 해당 항구로 이동 → 해안도로에서 하차 → 집터 앞까지 걸어가기 → 외관 선택 후 80,000 SEA로 건축.</li></ol><p>'+(!h?(all?'조건 충족! 아래 허가 신청 버튼을 눌러 주세요.':'아직 부족: '+requirements.filter(a=>a.value<a.need).map(a=>a.title+' '+fmt(a.need-a.value)+a.unit).join(' · ')):own&&h.stage==='approved'?'허가 완료! 집터에 도착하면 건축 버튼이 활성화됩니다.':'집터와 현 상태를 확인하세요.')+'</p><button id="v44Map">제주 지도에서 집터 찾기</button></div>';body+='<div class="v39-note"><b>집터 '+String(q.i+1).padStart(2,'0')+'</b><p>'+plotDirection(selected)+'</p><small>저장 기록당 한 채 · 해안과 도로는 공용 · 개인 건축 체험</small></div>';
+      body+='<div class="v39-note"><b>정착하는 방법 · 3단계</b><ol><li>마을에서 15분 활동하고 NPC에게 인사 5회 (1분 간격). 안전 운전으로 평판 22점 이상 유지.</li><li>무늬를 잡아 수산시장에 판매해 최소 100,000 SEA 확보 후 무료 허가 신청.</li><li>제주 지도에서 해당 항구로 이동 → 해안도로에서 하차 → 집터 앞까지 걸어가기 → 외관 선택 후 80,000 SEA로 건축.</li></ol><p>'+(!h?(all?'조건 충족! 아래 허가 신청 버튼을 눌러 주세요.':'아직 부족: '+requirements.filter(a=>a.value<a.need).map(a=>a.title+' '+fmt(a.need-a.value)+a.unit).join(' · ')):own&&h.stage==='approved'?'허가 완료! 집터에 도착하면 건축 버튼이 활성화됩니다.':'집터와 현 상태를 확인하세요.')+'</p><button id="v44Map">제주 지도·이동 수단 열기</button></div>';body+='<div class="v39-note"><b>집터 '+String(q.i+1).padStart(2,'0')+'</b><p>'+plotDirection(selected)+'</p><small>저장 기록당 한 채 · 해안과 도로는 공용 · 개인 건축 체험</small></div>';
       if(!h)body+='<button id="v39Approve" class="primary" '+(all&&selected===cur?'':'disabled')+'>이장에게 건축 허가 신청</button><p class="v39-sub">허가 무료 · 건축 '+fmt(PRICE)+' SEA · 현금 거래 없음</p>';
       else if(!own)body+='<p class="v39-note">이미 '+regions[plots[h.region].region].name+'에 '+(h.stage==='built'?'집':'건축 허가')+'가 있습니다.</p>';
       else if(h.stage==='approved')body+='<p class="v39-note">이장 승인 완료. 집터에 직접 도착해 건축하세요.</p><label>외관 <select id="v39Style"><option value="basalt">제주 현무암 집</option><option value="white">흰 돌담집</option></select></label><button id="v39Build" class="primary" '+(nearPlot(selected)&&life.cash>=PRICE?'':'disabled')+'>집 짓기 · '+fmt(PRICE)+' SEA</button>';
@@ -4477,7 +4477,7 @@ const Village39=(()=>{
       if(hist.length)body+='<h3 class="v39-history">최근 개인 기록</h3>'+hist.map(a=>'<div class="v39-checkrow">'+safe(a.count)+'마리 · 최대 '+(Number(a.best)||0).toFixed(2)+'kg <small>'+dateText(a.finished)+'</small></div>').join('');
     }
     modal('<section class="v39-panel"><div class="v39-head"><div><small>JEJU LIFE  /  COMMUNITY</small><h2>어촌 생활</h2></div><button id="v39Close" aria-label="닫기">×</button></div><label class="v39-region">마을 선택<select id="v39Region">'+regions.map(x=>'<option value="'+x.id+'" '+(x.id===selected?'selected':'')+'>'+x.name+(x.id===cur?' · 현재':'')+'</option>').join('')+'</select></label>'+nav+(notice?'<p class="v39-notice" role="status">'+notice+'</p>':'')+body+'</section>');
-    const on=(key,fn)=>{if($(key))$(key).onclick=fn};
+    $('dialog').scrollTop=0;const on=(key,fn)=>{if($(key))$(key).onclick=fn};
     on('v44Map',()=>{close();$('travel').click()});on('v39Close',close);on('v39Home',()=>show('home',selected));on('v39Contest',()=>show('contest',selected));
     $('v39Region').onchange=e=>show(tab,e.target.value);
     on('v39Approve',()=>show('home',selected,approve(selected)?'이장이 건축을 허가했습니다.':'조건을 다시 확인해 주세요.'));
