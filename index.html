@@ -2884,16 +2884,16 @@ function syncHome39(){
  for(const shift of [-2600,0,2600]){
   const z=-q.s+shift;if(z>230||z< -2830)continue;
   const x=q.x,y=H(x,z),base=new T.Group();residential39.add(base);
-  const step=q.step,style=q.style,wallC={white:0xdcd6c6,basalt:0x6e7671,modern:0xa0b2b4}[style],roofC={teal:0x29494e,red:0xa2533d,sand:0xb4a78c}[q.roof],tileC={stone:0x747b77,terracotta:0xb76e51,deck:0x9c7956}[q.finish];
-  const soil=M(0x71523c,.98),pit=M(0x423229,.99),wood=M(0x907454,.9),concrete=M(0xb1b6b2,.9),steel=M(0x667078,.65),trim=M(0x8b877b,.9);
+  const step=q.step,style=q.style,wallC={white:0xdcd6c6,basalt:0x6e7671,modern:0xa0b2b4}[style],roofC={teal:0x16484c,red:0xa6261e,sand:0xb4a78c}[q.roof],tileC={stone:0x747b77,terracotta:0xb76e51,deck:0x9c7956}[q.finish];
+  const soil=M(0x3d2617,.98),pit=M(0x1c110a,.99),wood=M(0x907454,.9),concrete=M(0xb1b6b2,.9),steel=M(0x667078,.65),trim=M(0x8b877b,.9);
   // The excavation is a shallow cutaway earthwork overlay, not a terrain deletion.
-  box(base,6.6,.10,8.6,soil,x,y+.02,z);
-  box(base,5.8,.045,7.8,pit,x,y+.085,z);
+  box(base,6.6,.14,8.6,soil,x,y+.11,z);
+  box(base,5.8,.045,7.8,pit,x,y+.20,z);
   if(step===1){
-    for(const side of [-1,1]){box(base,.42,.32,8.1,soil,x+side*3.02,y+.20,z);box(base,5.8,.27,.4,soil,x,y+.18,z+side*4.08);}
-    for(const dx of [-2.8,2.8])for(const dz of [-3.8,3.8]){box(base,.08,.65,.08,wood,x+dx,y+.36,z+dz);}
-    for(const dz of [-3.8,3.8])box(base,5.6,.045,.045,wood,x,y+.54,z+dz);
-    for(const dx of [-2.8,2.8])box(base,.045,.045,7.6,wood,x+dx,y+.54,z);
+    for(const side of [-1,1]){box(base,.42,.39,8.1,soil,x+side*3.02,y+.28,z);box(base,5.8,.35,.4,soil,x,y+.25,z+side*4.08);}for(const [dx,dz] of [[-2.7,-2.9],[2.7,2.9]]){const mound=new T.Mesh(new T.DodecahedronGeometry(.57,0),soil);mound.position.set(x+dx,y+.40,z+dz);mound.scale.set(1,.61,1.4);mound.rotation.y=dx;base.add(mound);mound.castShadow=true;}
+    for(const dx of [-2.8,2.8])for(const dz of [-3.8,3.8]){box(base,.08,.65,.08,wood,x+dx,y+.51,z+dz);}
+    for(const dz of [-3.8,3.8])box(base,5.6,.045,.045,wood,x,y+.70,z+dz);
+    for(const dx of [-2.8,2.8])box(base,.045,.045,7.6,wood,x+dx,y+.70,z);
   }
   if(step>=2){
     box(base,6.6,.26,8.6,concrete,x,y+.16,z);
@@ -2910,9 +2910,9 @@ function syncHome39(){
     for(const dx of [-2.9,2.9])for(const dz of [-3.8,3.8])box(base,.20,h,.20,wood,x+dx,baseY+h/2,z+dz);
     if(step===3){for(const dz of [-3.5,0,3.5])box(base,6.15,.18,.18,wood,x,top+.04,z+dz);box(base,6.2,.15,8.15,steel,x,baseY+.06,z);}
     if(step>=4){
-      const roof=CoastArt.mat('roof',roofC,2,1).clone();
+      const roof=M(roofC,.87);roof.emissive.setHex(roofC);roof.emissiveIntensity=.16;
       if(q.roof==='sand'){box(base,6.62,.24,8.62,roof,x,top+.12,z);for(const dx of [-3.23,3.23])box(base,.18,.37,8.62,roof,x+dx,top+.33,z);for(const dz of [-4.22,4.22])box(base,6.6,.37,.18,roof,x,top+.33,z+dz);}
-      else for(const side of [-1,1]){const r=box(base,3.55,.20,8.65,roof,x+side*1.63,top+.46,z);r.rotation.z=-side*.27;}
+      else {for(const side of [-1,1]){const r=box(base,3.55,.20,8.65,roof,x+side*1.63,top+.46,z);r.rotation.z=-side*.27;for(let k=-3;k<=3;k++){const bat=box(base,3.53,.028,.035,roof,x+side*1.63,top+.57,z+k*1.14);bat.rotation.z=-side*.27;}}const gable=new T.Shape();gable.moveTo(-3.08,0);gable.lineTo(0,.89);gable.lineTo(3.08,0);gable.closePath();for(const dz of [-4.02,4.02]){const gm=walls.clone();gm.side=T.DoubleSide;const g=new T.Mesh(new T.ShapeGeometry(gable),gm);g.position.set(x,top,z+dz);base.add(g);g.castShadow=true;}}
     }
     if(step>=5){
       const glass=M(0x426b77,.30),frames=M(style==='modern'?0x38484c:0xb5b6a3,.72),door=M({wood:0x876b4b,glass:0x6f9aa8,charcoal:0x36454a}[q.door],.68);
@@ -2922,12 +2922,10 @@ function syncHome39(){
        if(q.window==='split'){box(base,.19,.055,ww,frames,x-3.24,baseY+1.58,z+dz);box(base,.19,hh,.055,frames,x-3.24,baseY+1.58,z+dz);}}
     }
     if(step>=6){
-      const tile=M(tileC,.84);box(base,1.00,.18,2.25,tile,x-2.75,y+.24,z);
-      for(let k=-3;k<=3;k++)box(base,.99,.025,.025,trim,x-2.75,y+.345,z+k*.31);
-      for(const dz of [-3.76,3.76]){box(base,.55,.43,.55,tile,x-2.70,y+.47,z+dz);box(base,.45,.32,.45,M(0x64865a,.9),x-2.70,y+.82,z+dz);}
+      const tile=M(tileC,.84);tile.emissive.setHex(tileC);tile.emissiveIntensity=.09;const fascia=M({stone:0x3e4e4b,terracotta:0xa84e32,deck:0x75502e}[q.finish],.90);box(base,1.00,.19,3.15,tile,x-3.44,y+.28,z);for(let k=-4;k<=4;k++)box(base,.995,.026,.033,trim,x-3.44,y+.39,z+k*.34);box(base,.72,.10,3.35,tile,x-3.62,y+.14,z);for(const dz of [-2.55,2.55]){box(base,.13,.48,1.93,fascia,x-3.15,baseY+.29,z+dz);box(base,.24,.08,2.02,fascia,x-3.19,baseY+.77,z+dz);}box(base,.14,.16,8.05,fascia,x-3.17,top-.30,z);for(const dz of [-1.36,1.36]){box(base,.40,.42,.48,tile,x-3.46,y+.49,z+dz);const leaf=new T.Mesh(new T.IcosahedronGeometry(.30,1),M(0x49733e,.93));leaf.position.set(x-3.46,y+.88,z+dz);leaf.scale.set(1,1.25,1);base.add(leaf);leaf.castShadow=true;}
     }
   }
-  const sign=harborSign(step===6?'나의 집':'공사 '+step+'/6');sign.scale.set(2.7,.70,1);sign.position.set(x-3.05,y+(step<3?1.1:3.3),z);base.add(sign);
+  const sign=harborSign(step===6?'나의 집':'공사 '+step+'/6');sign.scale.set(2.7,.70,1);sign.position.set(x-(step===6?3.66:3.25),y+(step<3?1.1:2.80),z);base.add(sign);
  }
 }
 
@@ -4451,7 +4449,7 @@ const Village39=(()=>{
   }
   function blocked(x,s,b=0){
     const h=data().home;if(!h||House45.step(h)<1)return false;
-    const q=plots[h.region];return !!q&&Math.abs(x-q.x)<3.3+b&&Math.abs(Island39.delta(s,q.s))<4.3+b;
+    const q=plots[h.region];if(!q)return false;const dx=x-q.x,dz=Math.abs(Island39.delta(s,q.s));return (Math.abs(dx)<3.3+b&&dz<4.3+b)||(House45.step(h)===6&&dx>-4.1-b&&dx< -3.0+b&&dz<1.8+b);
   }
   function built(){const h=data().home,step=House45.step(h);return step?{...plots[h.region],...House45.appearance(h),step}:null}
   function plotDirection(id){
@@ -4544,7 +4542,7 @@ const Village39=(()=>{
     on('v39Approve',()=>show('home',selected,approve(selected)?'이장이 건축을 허가했습니다.':'조건을 다시 확인해 주세요.'));
     const collect=()=>Object.fromEntries([...$('dialog').querySelectorAll('[data-house45]')].map(b=>[b.dataset.house45,b.value]));
     $('dialog').querySelectorAll('[data-house45]').forEach(b=>b.onchange=()=>{const h=data().home;if($('housePreview45'))$('housePreview45').innerHTML=House45.preview({...h,...collect()},House45.step(h)+1);});
-    on('v39Build',()=>{const expected=Number($('v39Build').dataset.step),next=House45.stages[expected],choices=collect();if(next&&confirm(next.name+' 공사에 '+fmt(next.cost)+' SEA를 사용할까요?')){const ok=construct(selected,expected,choices);show('home',selected,ok?(expected===5?'내 집이 완성되었습니다!':next.name+' 완료 · 다음 공사를 준비하세요.'):'집터 앞 빈 공간, 공사 순서, 보유 SEA를 확인해 주세요.');$('houseProgress45')?.scrollIntoView({block:'start'});}});
+    on('v39Build',()=>{const expected=Number($('v39Build').dataset.step),next=House45.stages[expected],choices=collect();if(next&&confirm(next.name+' 단계에 '+fmt(next.cost)+' SEA를 사용할까요?')){const ok=construct(selected,expected,choices);show('home',selected,ok?(expected===5?'내 집이 완성되었습니다!':next.name+' 완료 · 다음 공사를 준비하세요.'):'집터 앞 빈 공간, 공사 순서, 보유 SEA를 확인해 주세요.');$('houseProgress45')?.scrollIntoView({block:'start'});}});
     on('v39Walk',()=>{if(!walkTo(selected))show('home',selected,'돌담 사이의 도로를 따라 접근해 주세요.')});
     on('v39Practice',()=>show('contest',selected,startPractice(selected)?'개인 연습을 시작했어요.':'현재 위치를 확인해 주세요.'));
     on('v39End',()=>endPractice());
