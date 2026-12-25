@@ -900,7 +900,7 @@ $('policy').onclick=()=>{if(phase!=='idle'){say('낚시를 마친 뒤 이용 안
 // === world ===
 /* Region layout and walk-in venues. */
 const originalMove=move,originalUpdate=update,originalGo=go;
-function configureCoast(i,reset=true){let c=coast[i],r=regions[i];rects=[[0,390,960,230],[c.left,c.lt,c.lw,420-c.lt],[c.right,c.rt,c.rw,420-c.rt],[c.mid,c.mt,c.mw,420-c.mt]];let arr=[{x:c.left+c.lw/2,y:c.lt+20,dx:0,dy:-1},{x:c.right+c.rw/2,y:c.rt+20,dx:0,dy:-1},{x:c.mid+c.mw/2,y:c.mt+20,dx:0,dy:-1},{x:c.left+c.lw-15,y:350,dx:1,dy:0},{x:c.right+15,y:350,dx:-1,dy:0}];points=arr.map((q,j)=>({...q,name:`0${j+1} ${c.names[j]}`,depth:r.d[j],flow:r.d[j]>=9?'빠른 조류':r.d[j]<=4?'얕은 여밭':'완만한 조류',bite:[.93,1.03,1.13,.95,1.08][j],sink:c.current}));venues=doors.map(v=>({...v}));npcs[0].x=c.left+c.lw/2;npcs[0].y=c.lt+65;npcs[1].x=c.right+c.rw/2;npcs[1].y=c.rt+65;npcs[2].x=c.mid+c.mw/2;const h=new Date(Date.now()+32400000).getUTCHours();npcs[2].y=c.mt+(h<9?28:52);npcs[3].x=h<9?c.right+c.rw/2:h<16?340:310;npcs[3].y=h<9?c.rt+102:h<16?459:426;npcs[4].x=278;npcs[4].y=485;if(reset)p={x:365,y:414};path=[];pendingAction=null;keys.clear()}
+function configureCoast(i,reset=true){let c=coast[i],r=regions[i];rects=[[0,390,960,230],[c.left,c.lt,c.lw,420-c.lt],[c.right,c.rt,c.rw,420-c.rt],[c.mid,c.mt,c.mw,420-c.mt]];let arr=[{x:c.left+c.lw/2,y:c.lt+20,dx:0,dy:-1},{x:c.right+c.rw/2,y:c.rt+20,dx:0,dy:-1},{x:c.mid+c.mw/2,y:c.mt+20,dx:0,dy:-1},{x:c.left+c.lw-15,y:350,dx:1,dy:0},{x:c.right+15,y:350,dx:-1,dy:0}];points=arr.map((q,j)=>({...q,name:`0${j+1} ${c.names[j]}`,depth:r.d[j],flow:r.d[j]>=9?'빠른 조류':r.d[j]<=4?'얕은 여밭':'완만한 조류',bite:[.93,1.03,1.13,.95,1.08][j],sink:c.current}));venues=doors.map(v=>({...v}));npcs[0].x=c.left+c.lw/2;npcs[0].y=c.lt+65;npcs[1].x=c.right+c.rw/2;npcs[1].y=c.rt+65;npcs[2].x=c.mid+c.mw/2;const h=new Date(Date.now()+32400000).getUTCHours();npcs[2].y=c.mt+(h<9?28:52);npcs[3].x=h<9?c.right+c.rw/2:h<16?340:310;npcs[3].y=h<9?c.rt+102:h<16?459:426;npcs[4].x=278;npcs[4].y=485;if(reset)p={x:320,y:414};path=[];pendingAction=null;keys.clear()}
 function regionChange(i){if(!Number.isInteger(i)||!regions[i])return;room=null;resting=false;meal=null;life.region=i;configureCoast(i);persist();roomControls();say(regions[i].name+'에 도착했어요.',regions[i].desc+' · 창작 지형 · 실제 조황 아님')}
 const indoors39=document.createElement('div');
 indoors39.id='indoors39';
@@ -1654,7 +1654,7 @@ const RegionArt48=(()=>{
  else if(kind==='cliff')profile=Math.min(1,(1-v)*5)*(.78+.22*Math.cos(v*3.2));
  else if(kind==='bell')profile=Math.pow(Math.max(0,1-v*v),.58);
  else profile=Math.pow(Math.max(0,1-v*v),1.2);
- const yy=base+h*profile*(1+.035*Math.sin(a*8+v*12));P.push(xx,yy,zz);const color=new T.Color(v>.83||kind==='cliff'&&v>.64||kind==='crater'&&v>.70?0x4e5551:kind==='bell'?0x536942:0x69804e).convertSRGBToLinear().multiplyScalar(.83+.16*Math.sin(i*.77+j*.58)+r()*.13);C.push(color.r,color.g,color.b);
+ const yy=base+h*profile*(1+.035*Math.sin(a*8+v*12));P.push(xx,yy,zz);const color=new T.Color(base>=-3&&(v>.83||kind==='cliff'&&v>.64||kind==='crater'&&v>.70)?0x4e5551:kind==='bell'?0x536942:0x69804e).convertSRGBToLinear().multiplyScalar(.83+.16*Math.sin(i*.77+j*.58)+r()*.13);C.push(color.r,color.g,color.b);
  if(i&&j){const k=j*(nu+1)+i,l=k-nu-1;I.push(l-1,k-1,l,l,k-1,k);}}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.setIndex(I);geo.computeVertexNormals();const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}));mesh.receiveShadow=true;G.add(mesh);}
  function pier(x,z,w,d,col=stone){b(col,x,-.38,z,w,1.05,d);b(0xbabbb0,x,.18,z,w,.11,d);for(let k=-w/2+1;k<w/2;k+=2.2)b(black,x+k,.42,z+d*.5-.35,.15,.45,.15);}
@@ -1665,9 +1665,9 @@ const RegionArt48=(()=>{
  function beacon(x,z,tall=false){for(let j=0;j<(tall?5:4);j++){let w=2.1-j*.27;b([black,stone,0x59625d][j%3],x,.15+j*.47,z,w,.48,w,0,.04);for(let k=-1;k<=1;k++)b(0x444e4c,x+k*w*.29,.15+j*.47,z+w/2+.02,.035,.44,.026);}c(0xe9d9bb,x,2.2,z,.62,.33);cone(black,x,2.55,z,.85,.45);}
  function cafe(x,z,w=6){b(white,x,1.1,z,w,2.2,3.1);b(glass,x,.93,z+1.6,w-.35,1.42,.10);for(let k=-w/2+.35;k<w/2;k+=1.1)b(ink,x+k,.93,z+1.66,.06,1.42,.08);b(ink,x,2.22,z,w+.3,.16,3.35);}
  function turbine(x,z,y=0){c(white,x,y+4,z,.18,8);o(white,x,y+8.1,z,.39,.33,.37);for(let k=0;k<3;k++){let a=k*2.094+.4;o(white,x+Math.sin(a)*2.2,y+8.1+Math.cos(a)*2.2,z+.21,.22,2.35,.07,0,0,-a);} }
- const localLand=road?111:44;
+ const localLand=road?111:80;
  if(id===0){
-  hill(-8,localLand,21,15,13,'dome',road?0:3);plane(-13,11,-30);for(let j=0;j<8;j++){const col=[0xd75048,0xe98a40,0xf0cb59,0x73a964,0x55a6aa,0x5b7cb4,0x9475ae][j%7];b(col,road?24+j*2:37+j*1.3,.58,road?8:26,1.29,1.0,.68);}
+  hill(-8,localLand,26,19,25,'dome',road?-5:-5);plane(-13,11,-30);for(let j=0;j<8;j++){const col=[0xd75048,0xe98a40,0xf0cb59,0x73a964,0x55a6aa,0x5b7cb4,0x9475ae][j%7];b(col,road?24+j*2:10+j*1.7,.83,road?8:25.4,1.50,1.12,.68);}
   for(let j=0;j<8;j++)rck(black,-42+j*1.5,-.63,-25+(j%3)*.6,1.5,.57,1.6,r()*6);
  }else if(id===1){
   for(let j=0;j<25;j++){let x=-42+j*2.15,z=-30+Math.sin(j*.37)*2.7;rck(black,x,-.58,z,2.3,.47,2,r()*6);rck(0x46514d,x+.7,-.65,z-1.4,1.9,.38,1.2,r()*6);}
@@ -1689,7 +1689,7 @@ const RegionArt48=(()=>{
   // Wide ferry-like hull on the far side.
   boat(19,-45,12,0x496575);b(white,19,1.6,-45,7.5,1.8,2.4);
  }else if(id===5){
-  hill(-24,localLand,20,16,25,'bell',road?0:1);hill(-12,-43,7.5,5.6,7,'bell');hill(7,-46,5.8,4.7,4.8,'cliff');
+  hill(-24,localLand+8,27,20,38,'bell',-5);hill(-12,-43,7.5,5.6,7,'bell');hill(7,-46,5.8,4.7,4.8,'cliff');
   for(let j=0;j<14;j++)rck(black,-27+j*4,-.58,-30+(j%2)*.6,2.3,.58,2.0,r()*6);
   pier(-8,-31,29,3);rail(-8,-29.4,29,.22,blue);
  }else if(id===6){
@@ -1901,7 +1901,7 @@ const World3D=(()=>{
  function waterTap08(q){if(phase!=='idle'||castPrep)return;if(!Shore.spotHere()){say('해안의 빈 자리로 이동해 주세요.','방향키로 이동하고 캐스팅 버튼을 눌러 주세요.');return}say('캐스팅 버튼을 눌러 주세요.','바다 클릭은 낚시를 시작하지 않아요.');}
  function pointerTap05(e,cv3){if(scenic07||$('modal').classList.contains('open'))return;const r=cv3.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),C);const visible=o=>{for(let a=o;a;a=a.parent)if(!a.visible)return false;return true};const hits=rc.intersectObjects(world?.children||[],true).filter(h=>visible(h.object));const first=hits.find(h=>h.object.userData.node||h.object.isMesh&&!h.object.material.transparent);if(first&&NpcHelp22.allowed()){for(let o=first.object;o;o=o.parent){if(o.userData.helpNpc22){NpcHelp22.open(o.userData.helpNpc22);return}}}if(first?.object.userData.node){const n=first.object.userData.node;navigate05(n.x,n.y,n);return}const ground=V(0,0,0);if(rc.ray.intersectPlane(new T.Plane(V(0,1,0),0),ground)){const q=U(ground.x,ground.z);if(walkable(q.x,q.y)){navigate05(q.x,q.y);return}if(room||onLand(q.x,q.y))return}if(!room){const water=V(0,0,0);if(rc.ray.intersectPlane(new T.Plane(V(0,1,0),1.05),water)){const q=U(water.x,water.z);if(!onLand(q.x,q.y)){waterTap08(q);return}}}if(phase==='idle')say('걸어갈 수 있는 바닥이나 바다를 눌러 주세요.','육지 클릭은 이동 · 캐스팅 버튼으로 낚시');}
  function stopScenic07(){if(!scenic07)return;const a=scenic07;scenic07=null;orbit=a.oldOrbit;tilt=a.oldTilt;zoom=a.oldZoom;sceneSnap=true;document.body.classList.remove('scenic07');$('scenicPanel07').hidden=true;resting=false;}
- function startScenic07(regional=false){if(!R||!enabled||room||TipRun.onBoat()||phase!=='idle'||castPrep||!points.length)return false;if(scenic07){stopScenic07();return true;}const q=regional?{name:RegionArt48.titles[life.region],x:[365,350,330,325,365,160,480,460,335,445][life.region],y:life.region===0||life.region===5?570:397,dx:0,dy:life.region===0||life.region===5?1:-1}:points.reduce((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)<Math.hypot(b.x-p.x,b.y-p.y)?a:b);scenic07={q,scene:sceneKey(),oldOrbit:orbit,oldTilt:tilt,oldZoom:zoom};path=[];keys.clear();pendingAction=null;resting=true;orbit=Math.atan2(q.dx??0,q.dy??-1);tilt=regional?.18:.25;zoom=regional?7:5.5;sceneSnap=true;document.body.classList.add('scenic07');$('scenicPanel07').hidden=false;$('scenicPlace07').textContent=regions[life.region].name+' · '+q.name;return true;}
+ function startScenic07(regional=false){if(!R||!enabled||room||TipRun.onBoat()||phase!=='idle'||castPrep||!points.length)return false;if(scenic07){stopScenic07();return true;}const q=regional?{name:RegionArt48.titles[life.region],x:[560,350,330,325,365,250,480,460,335,445][life.region],y:life.region===0||life.region===5?550:397,dx:0,dy:life.region===0||life.region===5?1:-1}:points.reduce((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)<Math.hypot(b.x-p.x,b.y-p.y)?a:b);scenic07={q,regional,scene:sceneKey(),oldOrbit:orbit,oldTilt:tilt,oldZoom:zoom};path=[];keys.clear();pendingAction=null;resting=true;orbit=Math.atan2(q.dx??0,q.dy??-1);tilt=regional?.18:.25;zoom=regional?7:5.5;sceneSnap=true;document.body.classList.add('scenic07');$('scenicPanel07').hidden=false;$('scenicPlace07').textContent=regions[life.region].name+' · '+q.name;return true;}
  function sceneKey(){if(globalThis.__coast13?.rock)return 'rock:'+Coast13.rock.id;return room?'room:'+life.region+':'+room:TipRun.onBoat()?'boat':String(life.region)}
  let eye37=false;let walkBasis19=null,viewManual19=-99,lastWalk21=-99,followPending27=false,faceGoal28=null,baseFov24=null,camLook26=null,camAnchor32=null;function cameraAxes(dx,dy){if(!dx&&!dy){walkBasis19=null;return {dx:0,dy:0}}walkBasis19=orbit;return screenMotion21(dx,dy,orbit)}
  function occlusion(cam,look){for(const b of blockers){let hit=false;for(let j=1;j<=24;j++){const f=j/24,x=look.x+(cam.x-look.x)*f,z=look.z+(cam.z-look.z)*f,y=look.y+(cam.y-look.y)*f;if(Math.abs(x-b.x)<b.w/2+.22&&Math.abs(z-b.z)<b.d/2+.22&&y<b.h+.3){hit=true;break}}b.obj.visible=!hit}}
@@ -2378,7 +2378,7 @@ void main(){
   const lead24=room?1.2:clearWalk23?(w<h?1.8:1.5):0;
   const targetAnchor=V(px,0,pz);if(sceneSnap||!camAnchor32)camAnchor32=targetAnchor.clone();else camAnchor32.lerp(targetAnchor,1-Math.exp(-Math.max(.001,dt)*18));
   const ax=camAnchor32.x,az=camAnchor32.z,look=V(ax+Math.sin(a)*lead24,(phase==='landed'?.8:1.30)+cameraLift32(tilt,d),az+Math.cos(a)*lead24),cam=V(ax-Math.sin(a)*Math.cos(tilt)*d,Math.max(.85,1.65+Math.sin(Math.max(0,tilt))*d),az-Math.cos(a)*Math.cos(tilt)*d);
-  if(scenic07){const q=scenic07.q,x=X(q.x),z=Z(q.y),dx=Math.sin(orbit),dz=Math.cos(orbit);const range=clamp(zoom,4.5,20);cam.set(x-dx*range*.35,1.3+Math.sin(tilt)*range*.60,z-dz*range*.35);look.set(x+dx*12,1.2-(tilt-.25)*8,z+dz*12);}
+  if(scenic07){const q=scenic07.q,x=X(q.x),z=Z(q.y),dx=Math.sin(orbit),dz=Math.cos(orbit);const range=clamp(zoom,4.5,20);cam.set(x-dx*range*.35,1.3+Math.sin(tilt)*range*.60,z-dz*range*.35);look.set(x+dx*12,scenic07.regional&&(life.region===0||life.region===5)?4.35:1.2-(tilt-.25)*8,z+dz*12);}
 
   for(const {a} of np3)if(a.nameTag)a.nameTag.visible=!room&&!Cove.intro&&!scenic07&&phase==='idle'&&!Cove.guide&&a.root.position.distanceTo(hero3.root.position)<6.8&&C.position.distanceTo(a.root.position)>3.6;
  if(walkEye){
