@@ -1664,9 +1664,9 @@ const RegionArt48=(()=>{
  function beacon(x,z,tall=false){for(let j=0;j<(tall?5:4);j++){let w=2.1-j*.27;b([black,stone,0x59625d][j%3],x,.15+j*.47,z,w,.48,w,0,.04);for(let k=-1;k<=1;k++)b(0x444e4c,x+k*w*.29,.15+j*.47,z+w/2+.02,.035,.44,.026);}c(0xe9d9bb,x,2.2,z,.62,.33);cone(black,x,2.55,z,.85,.45);}
  function cafe(x,z,w=6){b(white,x,1.1,z,w,2.2,3.1);b(glass,x,.93,z+1.6,w-.35,1.42,.10);for(let k=-w/2+.35;k<w/2;k+=1.1)b(ink,x+k,.93,z+1.66,.06,1.42,.08);b(ink,x,2.22,z,w+.3,.16,3.35);}
  function turbine(x,z,y=0){c(white,x,y+4,z,.18,8);o(white,x,y+8.1,z,.39,.33,.37);for(let k=0;k<3;k++){let a=k*2.094+.4;o(white,x+Math.sin(a)*2.2,y+8.1+Math.cos(a)*2.2,z+.21,.22,2.35,.07,0,0,-a);} }
- const localLand=road?111:80;
+ const localLand=road?225:80;
  if(id===0){
-  hill(-8,localLand,26,19,25,'dome',road?-5:-5);plane(-13,11,-30);for(let j=0;j<8;j++){const col=[0xd75048,0xe98a40,0xf0cb59,0x73a964,0x55a6aa,0x5b7cb4,0x9475ae][j%7];b(col,road?24+j*2:10+j*1.7,.83,road?8:25.4,1.50,1.12,.68);}
+  hill(-8,localLand,26,19,25,'dome',road?-5:-5);plane(-13,11,-30);for(let j=0;j<8;j++){const col=[0xd75048,0xe98a40,0xf0cb59,0x73a964,0x55a6aa,0x5b7cb4,0x9475ae][j%7];b(col,road?24+j*2:10+j*1.7,.83,road?2.3:25.4,1.50,1.12,.68);}
   for(let j=0;j<8;j++)rck(black,-42+j*1.5,-.63,-25+(j%3)*.6,1.5,.57,1.6,r()*6);
  }else if(id===1){
   for(let j=0;j<25;j++){let x=-42+j*2.15,z=-30+Math.sin(j*.37)*2.7;rck(black,x,-.58,z,2.3,.47,2,r()*6);rck(0x46514d,x+.7,-.65,z-1.4,1.9,.38,1.2,r()*6);}
