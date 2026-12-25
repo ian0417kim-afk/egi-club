@@ -4189,7 +4189,7 @@ const Cove=(()=>{
  const hidden=Coast13.active||$('modal').classList.contains('open')||World3D.scenic;
  const list=room?roomPeople:npcs;
  near=phase==='idle'&&!hidden&&!life.trip&&!Coast13.rock?nearest(list,room?47:32):null;
- let text=hidden?'':tip()||(near?'E　'+near.name+'와 이야기하기':'');
+ let text=hidden?'':tip()||(near?'E　'+(near.name==='마을 이장'?'마을 이장님과':near.name+((near.name.charCodeAt(near.name.length-1)-0xac00)%28?'과':'와'))+' 이야기하기':'');
  if(hint!==text){hint=text;$('tip33').textContent=text;$('tip33').hidden=!text}
  document.body.classList.toggle('line33',phase!=='idle');document.body.classList.toggle('atSea33',!!Coast13.active);
  if(guide&&(room||life.trip||Coast13.active||Coast13.rock||t-started>600&&phase==='idle'))guide=false;
