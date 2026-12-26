@@ -4198,7 +4198,7 @@ const Cove=(()=>{
  let note='';
  if(!goals()[day]&&r.egi.includes(daily())){goals()[day]=1;life.cash+=350;note='오늘의 목표 달성 · 350 SEA'}
  if(selected===star()&&!goals()[event]){goals()[event]=1;note+='  '+sets[season()]+' 스티커 획득';book().sticker=season()+1}
- if(guide){book().firstQuest=true;book().learned=true;guide=false;note+='  첫 수업 완료 · 쿨러에 담으면 수산시장에서 SEA로 판매할 수 있어요'}
+ if(!book().firstSale54&&!diary.some(a=>a.result==='시장 판매'))book().firstQuest=true;if(guide){book().learned=true;guide=false;note+='  첫 수업 완료 · 쿨러에 담으면 수산시장에서 SEA로 판매할 수 있어요'}
  persist();return (fresh?'<div class="stamp33">새 도감 등록 · '+r.species+'</div>':'')+(note?'<p class="reward33">'+note+'</p>':'')
  }
  function weights36(z,bed,tide,night,seasonal,type,rock){
@@ -4269,7 +4269,7 @@ const Cove=(()=>{
  }
  function advance(){guideAt=t;streak=0}
  function tip(){
- if(!guide){if(book().firstQuest&&phase==='idle'&&!room&&!life.trip&&!Coast13.rock&&life.stock.length)return '첫 판매 · 수산시장으로 걸어가기';return ''}
+ if(!guide){if(book().firstQuest&&phase==='idle'&&!life.trip&&!Coast13.rock&&life.stock.length){if(room==='market')return '첫 판매 · 무게 재기와 판매';if(!room)return '첫 판매 · 수산시장으로 걸어가기';}return ''}
  if(phase==='idle')return World3D.preparing?'뒤를 확인하고 있어요':path.length?'브로와 물가로 가는 중':Shore.spotHere()?'① 캐스팅을 눌러 에기를 던져요':'물가로 이동하기';
  if(phase==='casting')return '② 에기가 물에 닿을 때까지 기다려요';
  if(phase==='sink'||phase==='bottom')return '② 잠깐 기다려요. 줄이 움직이면 입질이에요';
@@ -4408,7 +4408,7 @@ const Cove=(()=>{
  $('still36').hidden=paired||!!life.trip||Coast13.active||!!Coast13.rock;
  bind('still36',()=>{start(false);enterAt=-9999;path=[];if(!World3D.startScenic())resting=true});
  $('learnStart33').hidden=!!book().learned||!!life.trip||Coast13.active||!!Coast13.rock;
- bind('enter33',()=>start(false));bind('lowEnter49',()=>{if(!Seat43.ensureAvatar())return;globalThis.__egiLowGraphics49=true;World3D.fallback();$('viewMode').disabled=true;$('viewMode').textContent='2D 모드';start(false)});$('lowEnter49').hidden=!World3D.active;bind('learnStart33',()=>start(true));bind('tip33',()=>{if(guide)return assist();if(book().firstQuest&&life.stock.length&&!room){const d=doors.find(o=>o.kind==='market');World3D.navigate(d.x,d.y,d);return}if(near)NpcHelp22.open(near);else if(!book().learned&&!room&&!life.trip&&!Coast13.rock&&!Ride12.mode)teach()});
+ bind('enter33',()=>start(false));bind('lowEnter49',()=>{if(!Seat43.ensureAvatar())return;globalThis.__egiLowGraphics49=true;World3D.fallback();$('viewMode').disabled=true;$('viewMode').textContent='2D 모드';start(false)});$('lowEnter49').hidden=!World3D.active;bind('learnStart33',()=>start(true));bind('tip33',()=>{if(guide)return assist();if(book().firstQuest&&life.stock.length){const d=room==='market'?roomNodes.find(o=>o.kind==='sell'):!room?doors.find(o=>o.kind==='market'):null;if(d){if(room)routeNode(d);else World3D.navigate(d.x,d.y,d);return}}if(near)NpcHelp22.open(near);else if(!book().learned&&!room&&!life.trip&&!Coast13.rock&&!Ride12.mode)teach()});
  bind('note33',()=>{if(phase==='idle'){Mobile.hideDrawer();journal()}});bind('time33',()=>{if(phase==='idle'){Mobile.hideDrawer();watch()}});
  $('enable33').checked=book().sound!==false;$('enable33').onchange=e=>{book().sound=e.target.checked;persist()};
  const showTime=()=>$('time33').textContent=stamp().slice(11,16);showTime();setInterval(showTime,10000);
