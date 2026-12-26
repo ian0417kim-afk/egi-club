@@ -4371,10 +4371,10 @@ const Cove=(()=>{
  }
  async function import35(f){
  try{if(!f)return;if(f.size>4000000||phase!=='idle'||life.trip||globalThis.__egiStorageConflict54?.())throw Error();
- const raw=await f.text(),data=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k)||/[<>"'&]/.test(k)||typeof v==='string'&&/[<>"'&]/.test(v))throw Error();return v});
- const l=data.life;
+ const raw=await f.text(),data=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k)||/[<>"'&]/.test(k))throw Error();return v});
+ const l=data.life,known54=new Set(['avatar43','cash','cove','egiStock','egiType','eq','headLampOn','lineHealth','loanEgi','nickname','owned','region','regionId','rigReady','stock','trip','village39']);const safeText54=v=>typeof v==='string'?!/[<>"'&]/.test(v):v&&typeof v==='object'?Object.values(v).every(safeText54):true;if(!object50(l)||!Object.entries(l).every(([k,v])=>!known54.has(k)||safeText54(v))||!safeText54(data.diary))throw Error(); // Known renderable fields validated; opaque legacy root fields are round-tripped without rendering.
  if(l?.cove?.book)for(const el of Object.values(l.cove.book))if(!Number.isFinite(el?.best)||!Number.isInteger(el?.count))throw Error();
- if(!l?.cove||typeof l.cove!=='object'||!l.egiStock||typeof l.egiStock!=='object'||!Array.isArray(l.stock)||l.stock.some(r=>!Number.isFinite(r?.weight)))throw Error();
+ if(!l?.cove||typeof l.cove!=='object'||!l.egiStock||typeof l.egiStock!=='object'||!Array.isArray(l.stock)||l.stock.some(r=>(!Number.isFinite(r?.weight)||r.weight<=0)))throw Error();
  if(data.version!=='EGI-33'||!Array.isArray(data.diary)||!l?.eq||!Array.isArray(l.stock)||!Array.isArray(l.owned)||!Number.isFinite(l.cash)||l.cash<0||!regions[l.region]||!data.diary.every(r=>r&&Number.isFinite(r.weight)&&(!r.kind||species[r.kind]))||l.trip||life.trip)throw Error();
  if(!confirm('조행 '+data.diary.length+'건 · '+l.cash+' SEA 기록으로 교체할까요? 현재 기록은 이 기기에 한 번 보관해요.'))return;
  writer35=null;file=null;const previous=localStorage.getItem('egi-before33');if(previous!==null)localStorage.setItem('egi-before54',previous);localStorage.setItem('egi-before33',snapshot());const keys=['egi-life-v4','egi-v3-diary','egi-location-16'],before=keys.map(k=>localStorage.getItem(k));if(/^#[0-9a-f]{6}$/i.test(data.outfit))l.cove.outfit=data.outfit;
