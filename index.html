@@ -1147,7 +1147,9 @@ const Multiplayer=(()=>{
  const nickname=()=>{let n=requested();return n&&!nameError(n)&&n!==blockedName?n:guest()};
  function note(s,d){status=s;if(d!==undefined)detail=d;for(const id of ['online','mOnline']){let el=$(id);el.textContent=s;el.title=detail;el.dataset.on=ready?'yes':'no';}}
  function people(){if(pair34)return window.friendList34?.()||[];if(!ready||roomKey!==scene())return [];let now=Date.now()+offset;return [...peers.values()].filter(a=>now-a.ts<45000&&a.ts<=now+10000).slice(0,24);}
- async function load(){if(!release54.publicOrigin||!enabled)throw Error('online-not-authorized');if(db&&uid)return;stage='SDK 불러오기';const [app,a,d]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-database.js')]);api=d;const fb=app.getApps().length?app.getApp():app.initializeApp(config);stage='익명 인증';auth=a.getAuth(fb);await auth.authStateReady();if(!auth.currentUser)await a.signInAnonymously(auth);uid=auth.currentUser.uid;stage='데이터베이스 접속';db=d.getDatabase(fb);}
+ let loadPromise54=null;async function load(privateCloud=false){if(!release54.publicOrigin||(!enabled&&!privateCloud)||pair34)throw Error('online-not-authorized');if(db&&uid&&auth?.currentUser?.uid===uid)return;if(loadPromise54)return loadPromise54;loadPromise54=(async()=>{stage='SDK 불러오기';const [app,a,d]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-database.js')]);api=d;const fb=app.getApps().length?app.getApp():app.initializeApp(config);stage='익명 인증';auth=a.getAuth(fb);await auth.authStateReady();if(!auth.currentUser)await a.signInAnonymously(auth);uid=auth.currentUser.uid;stage='데이터베이스 접속';db=d.getDatabase(fb);})();try{await loadPromise54}finally{loadPromise54=null;}}
+ async function privateTransport54(){if(!release54.publicOrigin||pair34)throw Error('preview');await load(true);api.goOnline(db);return {api,db,uid};}
+ function closePrivate54(){if(!enabled&&db&&api)api.goOffline(db);}
  function errorInfo(e){const code=String(e?.code||'');if(code.includes('operation-not-allowed')||code.includes('admin-restricted-operation'))return '익명 인증이 꺼져 있습니다. Firebase Authentication → 로그인 방법 → 익명 → 사용 설정/저장 확인.';if(/permission.denied/i.test(code+' '+e?.message))return '데이터베이스 접근이 거부되었습니다. Firebase 규칙에 5.0 전용 규칙이 게시됐는지 확인하세요.';if(code.includes('invalid-api-key')||code.includes('api-key-not-valid'))return 'Firebase 웹 앱 설정의 API 키를 확인해야 합니다.';if(code.includes('unauthorized-domain'))return 'Firebase Authentication 설정의 승인된 도메인에 GitHub Pages 주소가 있는지 확인하세요.';if(code.includes('too-many-requests')||code.includes('quota'))return '접속 요청 또는 무료 사용량 한도에 도달했을 수 있습니다.';if(stage==='SDK 불러오기')return 'Firebase SDK를 불러오지 못했습니다. 인터넷, 브라우저 차단 설정을 확인하세요.';return stage+' 단계 실패'+(code?' ('+code+')':'')+'. 네트워크 상태를 확인하세요.';}
  function fail(e){console.warn('EGI online',stage,e);ready=false;peers.clear();retryAfter=Date.now()+Math.min(30000,2000*2**Math.min(failCount++,4));note('연결 오류',errorInfo(e)+' 개인 낚시는 계속 가능하며 자동으로 재시도합니다.');}
  async function clearRoom(){ready=false;peers.clear();if(unsub)unsub();unsub=null;let old=refHere,dc=disconnect;refHere=null;disconnect=null;roomKey='';signature='';if(old&&connected){try{await api.remove(old);if(dc)await dc.cancel();}catch(e){console.warn('presence cleanup',e)}}}
@@ -1225,7 +1227,7 @@ const Multiplayer=(()=>{
  setInterval(()=>{if(!enabled||document.hidden)return;if(!db&&!loading&&Date.now()>=retryAfter)start();if(!connected&&connectingSince&&Date.now()-connectingSince>12000){if(loading)note('연결 지연',stage+' 응답이 늦습니다. 개인 낚시는 계속 가능합니다.');else if(db)note('연결 지연','데이터베이스 응답이 늦습니다. 인터넷 연결을 확인하세요.');}loop();},250);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){gen++;clearRoom();if(db&&api)api.goOffline(db);}else if(enabled){retryAfter=0;connectingSince=Date.now();if(db&&api)api.goOnline(db);start();}});window.addEventListener('pagehide',()=>{gen++;clearRoom();if(db&&api)api.goOffline(db);});window.addEventListener('pageshow',()=>{if(enabled&&!document.hidden){if(db&&api)api.goOnline(db);start();}});
  function list(){return people().map(a=>{a.px+=(a.x-a.px)*.22;a.py+=(a.y-a.py)*.22;return {...a,x:a.px,y:a.py,moving:Math.hypot(a.x-a.px,a.y-a.py)>1.2};});}
- return {displayName:()=>ready&&claim?claim:life.nickname||'나 · 개인 모드',scene,payload,start,nameChanged,list,people,active:()=>ready&&roomKey===scene(),greetings,queueTransport:()=>connected&&uid&&claim?{api,db,uid,claim,now:()=>Date.now()+offset}:null,transport:()=>ready&&connected&&uid&&claim?{api,db,uid,claim,now:()=>Date.now()+offset,databaseURL:config.databaseURL,getIdToken:()=>auth.currentUser?.uid===uid?auth.currentUser.getIdToken():Promise.reject(new Error("계정 변경"))}:null};
+ return {displayName:()=>ready&&claim?claim:life.nickname||'나 · 개인 모드',scene,payload,start,nameChanged,list,people,privateTransport54,closePrivate54,privateIdentity54:()=>auth?.currentUser?.uid||null,active:()=>ready&&roomKey===scene(),greetings,queueTransport:()=>connected&&uid&&claim?{api,db,uid,claim,now:()=>Date.now()+offset}:null,transport:()=>ready&&connected&&uid&&claim?{api,db,uid,claim,now:()=>Date.now()+offset,databaseURL:config.databaseURL,getIdToken:()=>auth.currentUser?.uid===uid?auth.currentUser.getIdToken():Promise.reject(new Error("계정 변경"))}:null};
 })();
 const offlinePaintPeople=paintPeople;paintPeople=function(list){let peers=Multiplayer.list();offlinePaintPeople([...list,...peers]);};
 
@@ -4054,6 +4056,7 @@ const Cove=(()=>{
  }
  const pairURL=()=>baseURL()+'&pair='+code;
  function pairMenu(){
+ if(!release54.publicOrigin){open('둘만의 포구','<p>미리보기에서는 친구 방 연결을 할 수 없습니다. 실제 서버에 연결하지 않고 개인 플레이를 즐길 수 있어요.</p>');return;}
  open('둘만의 포구','<p>초대 링크를 가진 한 사람과 같은 포구에 앉아요. 방장이 나가면 연결이 끝나요. 신뢰하는 친구에게만 링크를 건네세요.</p><p>PeerJS 연결·중계 서버를 쓰며 두 기기가 직접 연결돼 상대에게 IP가 보일 수 있어요. 공용 항구와 분리되고 일부 네트워크에서는 연결이 어려워요.</p>'+(paired?'<p id="state34"></p><button id="retry34">다시 연결</button>'+(host?'<button id="invite34">초대 링크</button>':'')+'<button id="leave34">공용 항구로</button>':'<button id="create34">방 만들기</button><p>받은 초대 링크를 열거나 아래에 방 코드를 입력하세요.</p><input placeholder="32자리 방 코드" id="key34"><button id="join34">입장</button>'));
  if(paired){$('state34').textContent=status34+' · 방 코드 '+code;$('state34').style.overflowWrap='anywhere';bind('retry34',()=>{if(!wire?.open||status34==='응답 대기')connect()});bind('invite34',()=>shareLink(pairURL(),'친구 초대'));bind('leave34',()=>go(baseURL()))}
  bind('create34',()=>go(baseURL()+'&pair='+randomUUID50().replace(/-/g,'')+'&host=1'));
@@ -4325,8 +4328,7 @@ const Cove=(()=>{
  async function connection35(){
  if(!release54.publicOrigin)throw Error('preview');
  if(paired)throw Error('private');
- if(account35?.auth.currentUser)return {api:account35.api,db:account35.db,uid:account35.auth.currentUser.uid};
- const n=Multiplayer.transport();if(!n)throw Error('offline');return n
+ return Multiplayer.privateTransport54()
  }
  async function sync35(action){
  if(working35)return;
@@ -4346,16 +4348,16 @@ const Cove=(()=>{
  }
  if(action==='tick'){if(!writer35||writer35.rev!==rev)throw Error('changed')}
  else if(old&&!confirm(label+' 저장본을 이 기기 기록으로 교체할까요? 이전 기록이 필요하면 취소 후 먼저 불러오세요.')){report35('기존 저장본을 유지했어요.');return}
- if(life.trip||phase!=='idle'||(!account35?.auth.currentUser&&Multiplayer.transport()?.uid!==uid))throw Error('offline');
+ if(life.trip||phase!=='idle'||Multiplayer.privateIdentity54()!==uid)throw Error('offline');
  const sig=sign35(),body=snapshot();if(body.length>900000)throw Error('size');
- const next={body,ts:api.serverTimestamp(),rev:rev+1};const result=await api.runTransaction(ref,current=>{const same=old===null?current===null:!!current&&current.rev===rev&&current.ts===old.ts&&current.body===old.body;return same?next:undefined;},{applyLocally:false});if(!result.committed)throw Error('changed');
+ const next={body,ts:api.serverTimestamp(),rev:rev+1};const result=await api.runTransaction(ref,current=>{const same=old===null?current===null:!!current&&(current.rev||0)===rev&&current.ts===old.ts&&current.body===old.body;return same?next:undefined;},{applyLocally:false});if(!result.committed)throw Error('changed');
  if(action==='auto'||writer35)writer35={uid,rev:rev+1,sig};
  report35('클라우드 저장 완료 · '+stamp().slice(11,19)+(writer35?' · 자동 저장 켜짐':''))
- }catch(e){writer35=null;report35(e.message==='preview'?'미리보기에서는 실제 클라우드 저장소에 연결하지 않습니다. 파일 사본을 이용하세요.':e.message==='size'?'저장 한도를 초과했어요. 파일 사본을 저장하세요.':e.message==='changed'||/permission.denied/i.test(e.message+' '+e.code)?'다른 저장본이 있거나 권한이 바뀌어 저장을 중지했어요. 파일로 백업 후 확인하세요.':'온라인 연결을 확인해 주세요. 개인 모드·친구 방에서는 공용 항구로 돌아오세요.')}
- finally{working35=false}
+ }catch(e){writer35=null;report35(e.message==='preview'?'미리보기에서는 실제 클라우드 저장소에 연결하지 않습니다. 파일 사본을 이용하세요.':e.message==='size'?'저장 한도를 초과했어요. 파일 사본을 저장하세요.':e.message==='changed'||/permission.denied/i.test(e.message+' '+e.code)?'다른 저장본이 있거나 권한이 바뀌어 저장을 중지했어요. 파일로 백업 후 확인하세요.':'온라인 연결을 확인해 주세요. 친구 방에서 나오거나 파일 사본을 저장해 주세요.')}
+ finally{working35=false;Multiplayer.closePrivate54()}
  }
  setInterval(()=>{if(writer35&&!working35&&phase==='idle'&&!life.trip&&!document.hidden&&writer35.sig!==sign35())sync35('tick')},15000);
- function panel35(){return '<div class="today33"><h3>개인 클라우드 · 선택</h3><p id="who35">현재 브라우저의 익명 계정 · 사이트 데이터를 지우면 복구할 수 없어요.</p><p>선택 후에만 SEA, 도감, 조행일지, 장비와 이야기 진행도가 Firebase 싱가포르 서버에 저장됩니다. 사진과 승선 상태는 제외됩니다. 이 기록은 서버 검증된 재산이나 공식 순위가 아닙니다.</p><p id="status35" role="status"></p><button id="up35">지금 저장</button><button id="down35">클라우드 불러오기</button><button id="auto35"></button><div id="account35"></div></div><h3>파일로 옮기기</h3>'}
+ function panel35(){return '<div class="today33"><h3>개인 클라우드 · 선택</h3><p id="who35">공용 접속과 별도로 선택하는 이 브라우저의 익명 계정 · 사이트 데이터를 지우면 복구할 수 없어요.</p><p>선택 후에만 SEA, 도감, 조행일지, 장비와 이야기 진행도가 Firebase 싱가포르 서버에 저장됩니다. 사진과 승선 상태는 제외됩니다. 이 기록은 서버 검증된 재산이나 공식 순위가 아닙니다.</p><p id="status35" role="status"></p><button id="up35">지금 저장</button><button id="down35">클라우드 불러오기</button><button id="auto35"></button><div id="account35"></div></div><h3>파일로 옮기기</h3>'}
  function controls35(){
  const consent=async action=>{if(!release54.publicOrigin){report35('미리보기에서는 클라우드 저장을 사용할 수 없습니다. 파일 사본을 이용하세요.');return;}if(action==='auto'&&writer35){await sync35(action);return;}if(!confirm(action==='read'?'개인 클라우드의 기존 저장본을 확인할까요?':'선택한 개인 기록을 Firebase 싱가포르 서버에 보관할까요? 익명 계정 삭제 시 복구할 수 없습니다.'))return;await sync35(action);};bind('up35',()=>consent('write'));bind('down35',()=>consent('read'));bind('auto35',()=>consent('auto'));for(const id of ['up35','down35','auto35'])$(id).disabled=!release54.publicOrigin;report35(latest35||(!release54.publicOrigin?'미리보기에서는 클라우드 저장이 비활성화됩니다. 파일 사본을 이용하세요.':'저장을 선택하기 전에는 이 기기에만 기록해요.'));
  }
