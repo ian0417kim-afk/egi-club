@@ -1,0 +1,8 @@
+EGI CLUB C2 original art direction, modifications, assembly and animation integration.
+Head geometry/texture bases: Mint, CC0 1.0 Universal; customized, reshaped and retextured.
+Male: https://mint.gg/free-3d-models/east-asian-man-head
+Female: https://mint.gg/free-3d-models/southeast-asian-woman-head
+Body geometry and apparel: MakeHuman CC0.
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Three.js r128 is separately licensed MIT; see THREE-LICENSE.txt.
