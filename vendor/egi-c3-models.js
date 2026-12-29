@@ -157,10 +157,44 @@ function makeEgiCartoon(T,d,gameParts=false){
    }
   };mergeStatic(H);mergeStatic(hatGroup);
 
+  // Keep the approved loose hairstyle intact. For a hat, tuck only the
+  // upper locks below the crown; the sideburns, bob and ponytail remain.
+  // Cache the two vertex states per actor and swap only on hat changes.
+  const hatHair=[],toHead=new T.Vector3(),back=new T.Vector3();
+  let hairHatted=null;
+  function setHatHair(on){
+   on=!!on;if(on===hairHatted)return;
+   if(on&&hatHair.length===0)for(const o of H.children){
+    if(!o.isMesh||o.userData.crownRelief)continue;
+    const pos=o.geometry.attributes.position;
+    const loose=pos.array.slice(),tucked=loose.slice();
+    o.updateMatrix();const inv=o.matrix.clone().invert();
+    for(let i=0;i<pos.count;i++){
+     toHead.fromArray(loose,3*i).applyMatrix4(o.matrix);
+     const y=toHead.y;
+     // Taper the fit below the lowest brim; keep long hair beneath it.
+     let w=T.MathUtils.smoothstep(y,.034,.079);if(w<=0)continue;
+     const yy=Math.min(y,.181),r=profile(yy),qz=toHead.z-r[3];
+     const radial=Math.hypot(toHead.x/Math.max(.001,r[1]),qz/Math.max(.001,r[2]));
+     const shrink=Math.min(1,.92/Math.max(radial,.001));
+     back.set(toHead.x*shrink,yy,r[3]+qz*shrink);
+     toHead.lerp(back,w).applyMatrix4(inv).toArray(tucked,3*i);
+    }
+    hatHair.push({o,loose,tucked});
+   }
+   for(const {o,loose,tucked} of hatHair){
+    o.geometry.attributes.position.array.set(on?tucked:loose);
+    o.geometry.attributes.position.needsUpdate=true;
+    o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();
+   }
+   for(const child of H.children)if(child.userData.crownRelief)child.visible=!on;
+   hairHatted=on;
+  }
+  setHatHair(!!d.hat);
   h.position.set(0,0,0); root.remove(h); root.remove(neck); neck.position.y-=1.585;
   torso.remove(apronGroup);
   root.traverse(o=>{if(o.isMesh){o.geometry.dispose();}}); // only unused prototype torso meshes
-  return {head:h,neck,apron:apronGroup,hat:hatGroup,hair:H,def:d};
+  return {head:h,neck,apron:apronGroup,hat:hatGroup,hair:H,setHatHair,def:d};
  }
  const limbs=[],bootsG=[];
  function foot(parent){
