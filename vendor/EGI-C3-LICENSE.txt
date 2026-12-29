@@ -1,0 +1,1 @@
+EGI CLUB C3 original illustrated faces, head and hair meshes, NPC styling and runtime by EGI CLUB. Body geometry adapted from MakeHuman CC0 graphical assets: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md . Three.js MIT (see THREE-LICENSE.txt). C2 attribution remains in EGI-C2-LICENSE.txt.
