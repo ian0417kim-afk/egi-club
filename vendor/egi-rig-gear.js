@@ -7,7 +7,7 @@ function setup(T,a,st){
  if(!faces[st.id])return;
  const [lo,hi,ymin,ymax,h]=faces[st.id],s=1.9/h;
  const front=-ymin*s,center=-(ymin+ymax)*s/2,eyes=(lo+(hi-lo)*.57)*s,brim=(lo+(hi-lo)*.76)*s;
- const u={rigInv:{value:new T.Matrix4()},rigHat:{value:0},rigCut:{value:brim},rigCoat:{value:0},rigGlove:{value:0},rigBoot:{value:0},rigCoatColor:{value:new T.Color()},rigGloveColor:{value:new T.Color()},rigAnkleR:{value:new T.Vector3()},rigAnkleL:{value:new T.Vector3()},rigAxisR:{value:new T.Vector3(0,1,0)},rigAxisL:{value:new T.Vector3(0,1,0)},rigLenR:{value:0},rigLenL:{value:0},rigHem:{value:({BRO:.83,GO:.82,MOON:.61,JAY:.84})[st.id]}};
+ const u={rigInv:{value:new T.Matrix4()},rigHat:{value:0},rigCut:{value:brim},rigCoat:{value:0},rigGlove:{value:0},rigBoot:{value:0},rigCoatColor:{value:new T.Color()},rigGloveColor:{value:new T.Color()},rigAnkleR:{value:new T.Vector3()},rigAnkleL:{value:new T.Vector3()},rigAxisR:{value:new T.Vector3(0,1,0)},rigAxisL:{value:new T.Vector3(0,1,0)},rigLenR:{value:0},rigLenL:{value:0},rigHatPoint:{value:new T.Vector3()},rigHatUp:{value:new T.Vector3(0,1,0)},rigHem:{value:({BRO:.83,GO:.82,MOON:.61,JAY:.84})[st.id]}};
  st.wardrobe={u,center,front,eyes,brim,boots:[],hats:[],created:new T.Group()};
  st.wardrobe.created.name='DedicatedGear_'+st.id;a.root.add(st.wardrobe.created);
  const color=(hex)=>new T.Color(hex).convertSRGBToLinear();
@@ -24,9 +24,9 @@ function setup(T,a,st){
    vRigP=(rigInv*modelMatrix*vec4(transformed,1.0)).xyz;vRigRest=(rigRest*vec4(position,1.0)).xyz;
    vRigM=vec3(${sum(['chest','spine','upperarm.L','upperarm.R','forearm.L','forearm.R'])},${sum(['hand.L','hand.R'])},${sum(['foot.L','foot.R'])});vRigLower=vec2(${sum(['shin.R','foot.R'])},${sum(['shin.L','foot.L'])});`);
    sh.vertexShader=sh.vertexShader.replace('void main() {',`float rigWeight(float j){return dot(1.0-step(vec4(.5),abs(skinIndex-vec4(j))),skinWeight);}\nvoid main() {`);
-   sh.fragmentShader='varying vec3 vRigP,vRigRest; varying vec3 vRigM; varying vec2 vRigLower; uniform vec3 rigAnkleR,rigAnkleL,rigAxisR,rigAxisL; uniform float rigLenR,rigLenL,rigHem; uniform float rigHat,rigCut,rigCoat,rigGlove,rigBoot; uniform vec3 rigCoatColor,rigGloveColor;\n'+sh.fragmentShader;
+   sh.fragmentShader='varying vec3 vRigP,vRigRest; varying vec3 vRigM; varying vec2 vRigLower; uniform vec3 rigAnkleR,rigAnkleL,rigAxisR,rigAxisL,rigHatPoint,rigHatUp; uniform float rigLenR,rigLenL,rigHem; uniform float rigHat,rigCut,rigCoat,rigGlove,rigBoot; uniform vec3 rigCoatColor,rigGloveColor;\n'+sh.fragmentShader;
    sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-   ${head?'if(rigHat>.5 && vRigP.y>rigCut) discard;':`
+   ${head?'if(rigHat>.5 && dot(vRigP-rigHatPoint,rigHatUp)>0.0) discard;':`
    if(rigBoot>.5&&(vRigM.z>.51||(vRigLower.x>.58&&dot(vRigP-rigAnkleR,rigAxisR)<rigLenR-.013)||(vRigLower.y>.58&&dot(vRigP-rigAnkleL,rigAxisL)<rigLenL-.013))) discard;
    vec3 src=diffuseColor.rgb;
    float lum=dot(src,vec3(.2126,.7152,.0722));
@@ -68,19 +68,19 @@ function setup(T,a,st){
  // woven material and seam piping preserve a wearable rather than primitive look.
  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
  const c=canvas.getContext('2d'),im=c.createImageData(128,128);let rnd=17;
- for(let j=0;j<128;j++)for(let i=0;i<128;i++){rnd=(rnd*1664525+1013904223)>>>0;const q=205+((rnd>>>24)&31)+(i%3===0?8:0)+(j%4===0?5:0),p=(j*128+i)*4;im.data[p]=im.data[p+1]=im.data[p+2]=q;im.data[p+3]=255;}
- c.putImageData(im,0,0);const tx=new T.CanvasTexture(canvas);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(4,2);tx.encoding=T.sRGBEncoding;
+ for(let j=0;j<128;j++)for(let i=0;i<128;i++){rnd=(rnd*1664525+1013904223)>>>0;const q=201+((rnd>>>24)&27)+(i%3===0?7:0)+(j%4===0?5:0)+((i%32===0&&j%4<2)?15:0),p=(j*128+i)*4;im.data[p]=im.data[p+1]=im.data[p+2]=q;im.data[p+3]=255;}
+ c.putImageData(im,0,0);const tx=new T.CanvasTexture(canvas);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(2,2);tx.encoding=T.sRGBEncoding;
  const fabric=new T.MeshStandardMaterial({color:'#242731',map:tx,roughness:.93,metalness:0}),stitch=new T.MeshStandardMaterial({color:'#51535a',roughness:.92});
  for(let i=0;i<4;i++){
   const group=new T.Group();st.wardrobe.created.add(group);group.visible=false;
   if(i===1){
    // bucket brim curves down at edges; round crown with cloth band
-   mesh(new T.LatheGeometry([new T.Vector2(.235,-.033),new T.Vector2(.232,-.020),new T.Vector2(.205,.003),new T.Vector2(.173,.030),new T.Vector2(.166,.045),new T.Vector2(.154,.117),new T.Vector2(.143,.139),new T.Vector2(.11,.150),new T.Vector2(.045,.153),new T.Vector2(0,.153)],48),fabric,0,0,0,group);
+   mesh(new T.LatheGeometry([new T.Vector2(.235,-.033),new T.Vector2(.232,-.020),new T.Vector2(.205,.003),new T.Vector2(.173,.030),new T.Vector2(.166,.045),new T.Vector2(.158,.106),new T.Vector2(.152,.125),new T.Vector2(.138,.143),new T.Vector2(.11,.153),new T.Vector2(.045,.157),new T.Vector2(0,.157)],48),fabric,0,0,0,group);
    for(const [rad,y] of [[.212,-.005],[.169,.038]]){const q=mesh(new T.TorusGeometry(rad,.003,6,44),stitch,0,y,0,group);q.rotation.x=Math.PI/2;}
   }else if(i===3){
-   const b=mesh(new T.SphereGeometry(1,32,20),fabric,0,.059,-.018,group);b.scale.set(.213,.075,.183);
+   const b=mesh(new T.SphereGeometry(1,32,20),fabric,0,.056,-.021,group);b.scale.set(.213,.090,.185);
    const rim=mesh(new T.SphereGeometry(1,26,12),fabric,0,.014,.095,group);rim.scale.set(.186,.017,.142);
-   mesh(new T.CylinderGeometry(.202,.201,.069,40),fabric,0,.012,-.012,group);const seam=mesh(new T.TorusGeometry(.179,.003,6,42),stitch,0,.012,0,group);seam.rotation.x=Math.PI/2;seam.scale.y=.91;
+   mesh(new T.CylinderGeometry(.201,.200,.061,40),fabric,0,.009,-.012,group);const seam=mesh(new T.TorusGeometry(.179,.003,6,42),stitch,0,.012,0,group);seam.rotation.x=Math.PI/2;seam.scale.y=.91;
   }else if(i===2){
    mesh(new T.LatheGeometry([new T.Vector2(.182,-.022),new T.Vector2(.185,.015),new T.Vector2(.184,.049),new T.Vector2(.172,.102),new T.Vector2(.154,.135),new T.Vector2(.10,.16),new T.Vector2(0,.165)],40),fabric,0,0,0,group);
    mesh(new T.CylinderGeometry(.195,.195,.070,42),fabric,0,-.004,0,group);
@@ -98,13 +98,18 @@ function apply(T,a,st,appearance,opts){
  const w=st.wardrobe;if(!w)return;
  const v=appearance||{},u=w.u,rest=st.root.userData;
  const player=!a.root.userData.c3?.npc;
- const defaultHat=st.id==='BRO'?{style:1,color:'#33343a'}:st.id==='GO'?{style:3,color:'#34363c'}:null;
+ const defaultHat=st.id==='BRO'?{style:1,color:'#40434c'}:st.id==='GO'?{style:3,color:'#41434a'}:null;
  const hat=v.hat||defaultHat;
  const headScale=st.id==='MOON'?1.03:st.id==='JAY'?1.00:1.00;
  // Old head servos also carry catalog glasses, lamp and ear accessories. Align
  // their anchor to the real sculpt rather than the old procedural face.
- a.head.position.y=w.eyes;a.head.position.z=w.front-.160;
- a.torso.position.z=({BRO:-.045,GO:-.055,MOON:-.021,JAY:.108})[st.id]||0;
+ const bob=(st.root.position.y-st.baseY)||0, sx=(st.root.position.x-st.baseX)||0,sz=(st.root.position.z-st.baseZ)||0;
+ const aq=a.root.getWorldQuaternion(new T.Quaternion()),hq=st.bones.head.getWorldQuaternion(new T.Quaternion()).premultiply(aq.clone().invert());
+ const hp=a.root.worldToLocal(st.bones.head.getWorldPosition(new T.Vector3())),hdq=hq.multiply(st.headRestQ.clone().invert());
+ const headPoint=(x,y,z)=>new T.Vector3(x,y,z).sub(st.headRestPos).applyQuaternion(hdq).add(hp);
+ a.head.position.copy(headPoint(0,w.eyes,w.front-.160));a.head.quaternion.copy(hdq);a.torso.position.x=sx;a.torso.position.y=bob;
+ if(st.gait?.active)a.torso.rotation.x=(st.gait.lean||0)*.38;
+ a.torso.position.z=((({BRO:-.045,GO:-.055,MOON:-.021,JAY:.108})[st.id])||0)+sz;
  const style=a.root.userData.style59||[];
  if(style[0]?.g){const g=style[0].g;g.scale.set(st.id==='BRO'?1.43:st.id==='JAY'?1.51:1.34,st.id==='BRO'?2.40:st.id==='JAY'?2.02:1.34,1.16);g.position.set(0,st.id==='BRO'?-.035:st.id==='JAY'?-.012:-.024,-.011);}
  if(style[5]?.g){const g=style[5].g;g.scale.set(1.15,1.12,1.1);g.position.z=-.055;}
@@ -115,12 +120,12 @@ function apply(T,a,st,appearance,opts){
   const b=w.hats[i],on=!!hat&&hat.style===i;b.group.visible=on;
   if(on){
    const ss=(st.id==='GO'?1.07:st.id==='MOON'?1.08:st.id==='JAY'?1.06:1.0);
-   b.group.scale.set(ss*1.025,ss,ss*1.10);b.group.position.set(0,w.brim-(i===3?.027:i===0?.020:i===2?.010:.006),w.center+.012);
+   b.group.scale.set(ss*1.025,ss,ss*1.10);b.group.position.copy(headPoint(0,w.brim-(i===3?.027:i===0?.020:i===2?.010:.006),w.center+.012));b.group.quaternion.copy(hdq);
    b.fabric.color.set(hat.color).convertSRGBToLinear();
    b.stitch.color.copy(b.fabric.color).multiplyScalar(1.55);
   }
  }
- u.rigHat.value=hat?1:0;u.rigCut.value=w.brim-(hat?.style===0?.051:hat?.style===3?.039:hat?.style===2?.036:.030);
+ u.rigHat.value=hat?1:0;const cut=w.brim-(hat?.style===0?.051:hat?.style===3?.039:hat?.style===2?.036:.030);u.rigCut.value=cut+bob;u.rigHatPoint.value.copy(headPoint(0,cut,w.center));u.rigHatUp.value.set(0,1,0).applyQuaternion(hdq);
  // The base garment is character-specific. Other owned jacket colors shade
  // the actual garment fabric and preserve the unique sculpt, pockets and trim.
  const wear=v.wear===undefined?Object.keys(coatColors).find(k=>coatColors[k].toLowerCase()===String(a.root.userData.c2Color||'').toLowerCase())||'':v.wear,dye=coatColors[wear];
@@ -139,6 +144,7 @@ function apply(T,a,st,appearance,opts){
   const footQ=st.bones['foot.'+side].getWorldQuaternion(new T.Quaternion()).premultiply(rqi);
   const fwd=up.clone().applyQuaternion(footQ);fwd.y=0;fwd.normalize();
   foot.position.copy(ankle);foot.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),fwd.lengthSq()>.01?fwd:new T.Vector3(0,0,1));
+  const pitch=st.gait?.pitches?.[side]||0;if(pitch)foot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),pitch));
   const heel=st.id==='JAY'?.15:.17;
   shoe.position.y=-heel*.70;outsole.position.y=-heel*.92;ankleBulge.position.y=-.025;spikes.position.y=-(heel-.17)*.92;
   shaft.position.copy(ankle).addScaledVector(axis,.008);shaft.quaternion.setFromUnitVectors(up,axis);
