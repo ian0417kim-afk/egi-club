@@ -52,7 +52,8 @@ function prepare(T,a,model,opts){
  const teleport=dist>Math.max(1.0,dt*10);
  const qnow=a.root.getWorldQuaternion(new T.Quaternion());const facing=new T.Vector3(0,0,1).applyQuaternion(qnow),yaw=Math.atan2(facing.x,facing.z),yawDelta=g.prevYaw===null?0:Math.atan2(Math.sin(yaw-g.prevYaw),Math.cos(yaw-g.prevYaw));g.prevYaw=yaw;
  g.turn+=(T.MathUtils.clamp(yawDelta/Math.max(.016,dt),-3,3)-g.turn)*(dt>0?1-Math.exp(-dt*10):1);
- const eligible=opts.mode==='idle'&&!opts.seated&&!opts.shime&&!opts.gesture;
+ // Greetings layer over locomotion rather than disabling the leg cycle.
+ const eligible=opts.mode==='idle'&&!opts.seated&&!opts.shime;
  const moving=eligible&&!teleport&&(opts.moving===undefined?dist>.0002:opts.moving===true);
  const step=moving?dist:0,instant=dt>0?step/dt:0;
  if(moving&&!g.prevMoving&&g.blend<.08){g.startLeg=1-g.startLeg;g.phase=.075+g.startLeg*.5;g.locks.R=g.locks.L=null;}g.prevMoving=moving;g.moving=moving;g.yawDelta=yawDelta;
@@ -154,7 +155,12 @@ function apply(T,a,model,opts,targets,elbows){
   const pole=elbows[i].clone().sub(S),perp=pole.addScaledVector(axis,-pole.dot(axis));
   if(perp.lengthSq()<.0001)perp.set(sign,0,0).addScaledVector(axis,-sign*axis.x);perp.normalize();
   const along=(L1*L1-L2*L2+d*d)/(2*d),offset=Math.sqrt(Math.max(0,L1*L1-along*along));let E=S.clone().addScaledVector(axis,along).addScaledVector(perp,offset);
-  if(gaitOn&&(i===0||!opts.carryRod)){
+  // Reserve only the arms used by the current social action. The free
+  // arm can keep its locomotion swing while the legs maintain foot contact.
+  const social=opts.mode==='idle'&&opts.gesture&&!seated&&!shime;
+  const gestureArm=social&&(opts.gesture===3?i===1:opts.gesture===2&&opts.face===1?true:i===0);
+  const swingArm=gaitOn&&!gestureArm&&(social||i===0||!opts.carryRod);
+  if(swingArm){
    const m=plans[side].motion,mirror=i?-1:1,weight=g.blend;
    const energy=manner[st.id]||1;
    // Preserve capture timing, shift the running swing so the elbow travels
@@ -174,7 +180,7 @@ function apply(T,a,model,opts,targets,elbows){
    palm.copy(W).addScaledVector(newLower,.06);
   }
   aim(upper,E.clone().sub(S));aim(lower,W.clone().sub(E));aim(hand,palm.clone().sub(W));
-  if(gaitOn&&(i===0||!opts.carryRod)){
+  if(swingArm){
    // Wrist pronation softened a little during the backswing, so open palms
    // do not face upward throughout the running cycle.
    const handBone=b[hand],q=handBone.quaternion.clone(),twist=(i?-1:1)*(.22+.23*g.run)*g.blend;
