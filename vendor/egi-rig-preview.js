@@ -137,6 +137,71 @@ function refineMaterial(mesh){
  m.needsUpdate=true;
 }
 
+// Cache a compact support surface from the actual bind-pose footwear. A sole
+// sample contains weighted bone-local coordinates, not a shadow or guessed
+// ankle radius. Once per character; at most 16 points per foot each stance.
+const walkSupport331=new Map();
+function supportSamples331(T,a,st){
+ const cached=walkSupport331.get(st.id);if(cached)return cached;
+ const inv=a.root.matrixWorld.clone().invert(),ankles={},out={R:[],L:[]};
+ for(const k of ['R','L'])ankles[k]=st.bones['foot.'+k].getWorldPosition(new T.Vector3()).applyMatrix4(inv);
+ let mesh=null;st.root.traverse(o=>{if(o.isSkinnedMesh&&!o.name.includes('SeparateHead'))mesh=o});if(!mesh)return null;
+ const geo=mesh.geometry,p=geo.attributes.position,j=geo.attributes.skinIndex,w=geo.attributes.skinWeight;if(!p||!j||!w)return null;
+ const denom=v=>v.normalized?(v.array instanceof Int16Array?32767:v.array instanceof Uint16Array?65535:v.array instanceof Uint8Array?255:v.array instanceof Int8Array?127:1):1;
+ const dp=denom(p),dw=denom(w),q=new T.Vector3(),base=mesh.skeleton;
+ const rest=new T.Matrix4().copy(inv).multiply(mesh.matrixWorld).multiply(mesh.bindMatrixInverse).multiply(base.bones[0].matrixWorld).multiply(base.boneInverses[0]).multiply(mesh.bindMatrix);
+ const values={R:[],L:[]};
+ for(let i=0;i<p.count;i++){
+  q.set(p.getX(i)/dp,p.getY(i)/dp,p.getZ(i)/dp).applyMatrix4(rest);
+  if(q.y>.25)continue;const side=Math.abs(q.x-ankles.R.x)<Math.abs(q.x-ankles.L.x)?'R':'L';
+  if(q.y<ankles[side].y+.017)values[side].push({i,x:q.x,y:q.y,z:q.z});
+ }
+ for(const side of ['R','L']){
+  const v=values[side];if(!v.length)return null;
+  const z0=Math.min(...v.map(q=>q.z)),z1=Math.max(...v.map(q=>q.z)),bins=new Array(16).fill(null);
+  for(const item of v){const bi=Math.min(7,Math.floor(8*(item.z-z0)/Math.max(.0001,z1-z0)))*2+(item.x>ankles[side].x?1:0);if(!bins[bi]||item.y<bins[bi].y)bins[bi]=item;}
+  out[side]=bins.filter(Boolean).map(item=>{
+   const i=item.i,src=new T.Vector3(p.getX(i)/dp,p.getY(i)/dp,p.getZ(i)/dp).applyMatrix4(mesh.bindMatrix),
+     ix=[j.getX(i),j.getY(i),j.getZ(i),j.getW(i)],ww=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)],weights=[];
+   for(let k=0;k<4;k++){const weight=ww[k]/dw;if(weight<=0)continue;
+    const z=src.clone().applyMatrix4(base.boneInverses[ix[k]]).multiplyScalar(weight),
+      name=base.bones[ix[k]].name.replace(/^(upperarm|forearm|hand|thigh|shin|foot)[_.-]?([LR])$/,"$1.$2");
+    weights.push([name,z.x,z.y,z.z,weight]);
+   }
+   return weights;
+  });
+ }
+ walkSupport331.set(st.id,out);return out;
+}
+function gaitSole331(T,a,st,side,boot,rootInv){
+ const list=st.soles331?.[side];if(!list?.length&&!boot)return null;
+ const world=new T.Vector3(),local=new T.Vector3(),points=[];
+ if(boot&&st.wardrobe?.fit?.[side]){
+  // The procedural boot's actual outsole ring/metal studs, as defined in
+  // egi-rig-gear.js. Do not solve against hidden original scan shoes.
+  const f=st.wardrobe.fit[side],ank=st.bones['foot.'+side].getWorldPosition(new T.Vector3()).applyMatrix4(rootInv),
+    rq=a.root.getWorldQuaternion(new T.Quaternion()).invert(),
+    rot=st.bones['foot.'+side].getWorldQuaternion(new T.Quaternion()).premultiply(rq).multiply(f.restQ.clone().invert()).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),f.yaw)),
+    yy=Math.max(.78,Math.min(1.12,f.ankle.y/.173)),
+    width=Math.max(.92,Math.min(1.14,Math.abs(st.wardrobe.fit.R.ankle.x-st.wardrobe.fit.L.ankle.x)/.28)),
+    zz=Math.max(.91,Math.min(1.08,width));
+  const add=(x,y,z)=>points.push(new T.Vector3(x*width,y*yy,z*zz).applyQuaternion(rot).add(ank).applyMatrix4(a.root.matrixWorld));
+  // Base sole ring has y=-.173 and toe/heel -.090/.224; sample the four sides
+  // and fore/aft extremes. Studs protrude .012 below the base sole.
+  for(const [y,rx,back,front] of [[-.173,.098,-.090,.224],[-.165,.108,-.100,.235]])for(let i=0;i<8;i++){const th=i*Math.PI/4,c=Math.cos(th);add(rx*Math.sin(th)*(.93+.07*c),y,(front+back)*.5+(front-back)*.5*c);}
+  if(boot.spike)for(const x of [-.058,.058])for(const z of [-.055,.025,.105,.185])add(x,-.185,z);
+ }else for(const sample of list||[]){
+  world.set(0,0,0);for(const [key,x,y,z,w] of sample){
+   const e=st.bones[key]?.matrixWorld.elements;if(!e)continue;
+   world.x+=e[0]*x+e[4]*y+e[8]*z+e[12]*w;
+   world.y+=e[1]*x+e[5]*y+e[9]*z+e[13]*w;
+   world.z+=e[2]*x+e[6]*y+e[10]*z+e[14]*w;
+  }points.push(world.clone());
+ }
+ if(!points.length)return null;
+ let idx=0,y=Infinity;for(let i=0;i<points.length;i++){local.copy(points[i]).applyMatrix4(rootInv);if(local.y<y){idx=i;y=local.y;}}
+ return {point:points[idx],idx,y,points};
+}
 function state(T,a,id){
  if(a.root.userData.rigPreview?.id===id)return a.root.userData.rigPreview;
  const old=a.root.userData.rigPreview;
@@ -144,12 +209,12 @@ function state(T,a,id){
  load(T,id);const g=models.get(id);if(!g)return null;
  const r=T.SkeletonUtils.clone(g.scene);r.name='EGI_Dedicated_'+id;r.scale.setScalar(1.90/heights[id]);a.root.add(r);
  const bones={},rest={},restPos={};r.traverse(o=>{if(o.isBone){const key=o.name.replace(/^(upperarm|forearm|hand|thigh|shin|foot)[_.-]?([LR])$/,"$1.$2");bones[key]=o;rest[key]=o.quaternion.clone();restPos[key]=o.position.clone()}if(o.isMesh){o.material=o.material.clone();if(o.material.isMeshStandardMaterial){o.material.roughness=Math.min(1,o.material.roughness+.035);o.material.metalness=0;}o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;}});
- const st={id,root:r,bones,rest,restPos,baseX:r.position.x,baseY:r.position.y,baseZ:r.position.z,metrics:{},gait:{phase:.12,blend:0,speed:0,run:0,dir:new T.Vector3(0,0,1),last:null,bob:0,pitches:{R:0,L:0},locks:{R:null,L:null},prevMoving:false,prevYaw:null,turn:0,startLeg:0}};a.root.userData.rigPreview=st;a.root.updateMatrixWorld(true);
+ const st={id,root:r,bones,rest,restPos,baseX:r.position.x,baseY:r.position.y,baseZ:r.position.z,metrics:{},gait:{phase:.12,blend:0,speed:0,run:0,dir:new T.Vector3(0,0,1),last:null,bob:0,pitches:{R:0,L:0},locks:{R:null,L:null},soleLocks:{R:null,L:null},prevMoving:false,prevYaw:null,turn:0,startLeg:0}};a.root.userData.rigPreview=st;a.root.updateMatrixWorld(true);
  const loc=n=>a.root.worldToLocal(bones[n].getWorldPosition(new T.Vector3()));
  st.shoulders={R:loc('upperarm.R'),L:loc('upperarm.L')};st.headRestPos=loc('head');st.headRestQ=bones.head.getWorldQuaternion(new T.Quaternion()).premultiply(a.root.getWorldQuaternion(new T.Quaternion()).invert());
  st.legLength=['R','L'].reduce((v,side)=>{const h=loc('thigh.'+side),k=loc('shin.'+side),f=loc('foot.'+side);return v+h.distanceTo(k)+k.distanceTo(f)},0)/2;
 
- globalThis.EGIRigGear?.setup(T,a,st);r.traverse(refineMaterial);return st;
+ st.soles331=supportSamples331(T,a,st);globalThis.EGIRigGear?.setup(T,a,st);r.traverse(refineMaterial);return st;
 }
 // Human motion capture retargeted to our short-limbed stylized skeletons.
 // 64 phase samples per cycle; walk and run are different captured motions.
@@ -175,7 +240,7 @@ function prepare(T,a,model,opts){
  const eligible=opts.mode==='idle'&&!opts.seated&&!opts.shime;
  const moving=eligible&&!teleport&&(opts.moving===undefined?dist>.0002:opts.moving===true);
  const step=moving?dist:0,instant=dt>0?step/dt:0;
- if(moving&&!g.prevMoving&&g.blend<.08){g.startLeg=1-g.startLeg;g.phase=.075+g.startLeg*.5;g.locks.R=g.locks.L=null;}g.prevMoving=moving;g.moving=moving;g.yawDelta=yawDelta;
+ if(moving&&!g.prevMoving&&g.blend<.08){g.startLeg=1-g.startLeg;g.phase=.075+g.startLeg*.5;g.locks.R=g.locks.L=g.soleLocks.R=g.soleLocks.L=null;}g.prevMoving=moving;g.moving=moving;g.yawDelta=yawDelta;
  const ease=dt>0?1-Math.exp(-dt*12):1;
  g.speed+=(Math.min(5.2,instant)-g.speed)*ease;
  // Player movement speed is unchanged. Match longer strides and quicker
@@ -184,21 +249,21 @@ function prepare(T,a,model,opts){
  g.run+=(runTarget-g.run)*ease;
  const targetBlend=moving&&dist>.0002?Math.min(1,.64+g.speed*.40):0;
  g.blend+=(targetBlend-g.blend)*(dt>0?1-Math.exp(-dt*(moving?15:11)):1);
- if(!eligible||teleport){g.blend=0;g.speed=0;g.run=0;g.bob=0;g.pitches.R=g.pitches.L=0;g.locks.R=g.locks.L=null;}
+ if(!eligible||teleport){g.blend=0;g.speed=0;g.run=0;g.bob=0;g.pitches.R=g.pitches.L=0;g.locks.R=g.locks.L=g.soleLocks.R=g.soleLocks.L=null;}
  if(g.blend<.005)g.blend=0;
  const leg=st.legLength||.62;
  const mocap=globalThis.EGIMocap315;
  // Translational distance drives the full two-step cycle. Contact travel equals
  // the actual translation during stance, not the unscaled mocap foot curve.
  const stride=leg*(1.79+.83*g.run);
- g.stride=stride;g.stance=.61-.285*g.run;
+ g.stride=stride;const turnRelease=T.MathUtils.clamp((Math.abs(g.turn)-.65)/1.65,0,1);g.stance=.64-.225*g.run-turnRelease*(.03+.06*g.run);
  if(moving&&step>0&&!teleport){
   g.phaseAdvance=Math.min(step/stride,.85);g.phase=(g.phase+g.phaseAdvance)%1;
   const q=a.root.getWorldQuaternion(new T.Quaternion()).invert();
   delta.applyQuaternion(q);delta.y=0;
   if(delta.lengthSq()>.000001){delta.normalize();delta.x=T.MathUtils.clamp(delta.x,-.55,.55);delta.z=Math.max(.28,delta.z);delta.normalize();g.dir.lerp(delta,Math.min(1,Math.max(.2,ease*2))).normalize();}
  }
- if(!moving){g.phaseAdvance=0;g.locks.R=g.locks.L=null;}
+ if(!moving){g.phaseAdvance=0;g.locks.R=g.locks.L=g.soleLocks.R=g.soleLocks.L=null;}
  g.bob=0;g.active=eligible&&g.blend>.005;
  g.forward=g.active?g.blend*(.012+.042*g.run):0;g.lean=g.active?g.blend*(.035+.14*g.run):0;
  const sh=st.shoulders.L;g.carry={x:sh.x+.025,y:sh.y-.24,z:sh.z+.24};
@@ -239,8 +304,9 @@ function apply(T,a,model,opts,targets,elbows){
    // smooth Hermite arc with matching endpoint velocity (no snap at crossover).
    const half=g.stride*D*.5;
    const z=contact?half-g.stride*ph:-half+2*half*smooth(u)-g.stride*(1-D)*u*(1-u)*(1-2*u);
-   const pitch=(contact?(-.22*(1-g.run*.62)*(1-smooth(u/.24))+.36*(1+g.run*.22)*smooth((u-.72)/.28)):
-    (.36*(1+g.run*.22)*(1-smooth(u/.46))-.22*(1-g.run*.62)*smooth((u-.62)/.38)))*g.blend;
+   const heel=.18*(1-g.run*.55),toe=.27*(1+g.run*.25);
+   const pitch=(contact?(-heel*(1-smooth(u/.22))+toe*smooth((u-.76)/.24)):
+    (toe*(1-smooth(u/.48))-heel*smooth((u-.62)/.38)))*g.blend;
    g.pitches[side]=pitch;
    const target=restAnkles[side].clone().addScaledVector(g.dir,z*g.blend);
    // Rest scan ankles are behind the hips; center the stride under the pelvis.
@@ -251,12 +317,12 @@ function apply(T,a,model,opts,targets,elbows){
    const lifter=contact?0:Math.pow(Math.sin(Math.PI*u),1.65)*(leg*(.15+.25*g.run));
    const toeLength=leg*.235,heelLength=leg*.105,soleDepth=restAnkles[side].y;
    const rollLift=Math.max(0,Math.sin(Math.abs(pitch))*(pitch>0?toeLength:heelLength)-(1-Math.cos(pitch))*soleDepth);
-   target.y+=lifter*g.blend+rollLift;
+   target.y+=lifter*g.blend+rollLift-(contact&&st.soles331?.[side]?.length ? .012*g.blend : 0);
    // In continuous motion lock horizontal position at initial ground contact.
    // Keep the lock across the complete planted phase, even on gentle turns.
    // Retain a controlled release during transitions where stride changes.
    const support=contact?g.blend:0;
-   if(contact&&g.moving&&g.blend>.84&&Math.abs(g.yawDelta)<.22&&g.phaseAdvance<.28){
+   if(contact&&g.moving&&g.blend>.84&&Math.abs(g.yawDelta)<.115&&Math.abs(g.turn)<1.20&&g.phaseAdvance<.28){
     if(!g.locks[side])g.locks[side]=a.root.localToWorld(target.clone());
     const fixed=a.root.worldToLocal(g.locks[side].clone()),corr=fixed.sub(target);corr.y=0;
     if(corr.length()>.38*leg)g.locks[side]=a.root.localToWorld(target.clone());
@@ -278,9 +344,11 @@ function apply(T,a,model,opts,targets,elbows){
   const posture=(.035+.095*g.run+(st.id==='GO'?.025:0))*g.blend;rotateRoot('pelvis',rv(1,0,0),posture);
   rotateRoot('pelvis',rv(0,0,1),(data[5]*.60-g.turn*.017)*g.blend);
   rotateRoot('spine',rv(1,0,0),g.lean*.75);rotateRoot('chest',rv(1,0,0),g.lean*.25);
-  rotateRoot('chest',rv(0,1,0),(data[3]-data[2])*g.blend*.70*energy);
+  const sway=Math.sin(g.phase*Math.PI*2);
+  rotateRoot('chest',rv(0,1,0),((data[3]-data[2])*.77+sway*(.040+.014*g.run))*g.blend*energy);
   rotateRoot('chest',rv(0,0,1),(data[6]-data[5])*.48*g.blend-g.turn*.014*g.blend);
   rotateRoot('head',rv(1,0,0),-g.lean*.78-posture*.65);
+  rotateRoot('head',rv(0,1,0),-sway*(.027+.010*g.run)*g.blend);
  }
  // Root-local inverse kinematics use true mesh skeleton lengths, not old
  // procedural lengths. This keeps wrist attached to the existing rod and reel.
@@ -303,7 +371,7 @@ function apply(T,a,model,opts,targets,elbows){
    const energy=manner[st.id]||1;
    // Preserve capture timing, shift the running swing so the elbow travels
    // ahead and behind the ribcage rather than keeping both hands out front.
-   const swingZ=T.MathUtils.clamp((m[6]+(.025+.14*g.run))*(.90+.20*g.run)*energy,-.68,.70);
+   const swingZ=T.MathUtils.clamp((m[6]+(.025+.13*g.run))*(1.08+.22*g.run)*energy,-.68,.70);
    const upperDir=rv(m[4]*mirror,-Math.sqrt(Math.max(.12,1-swingZ*swingZ)),swingZ).normalize();
    // Keep sleeves clear of the torso; the recorded elbow bend remains real.
    upperDir.x+=sign*.09;upperDir.normalize();
@@ -332,14 +400,37 @@ function apply(T,a,model,opts,targets,elbows){
    const {ph,target,pitch,stance,support}=plans[side];
    const upper='thigh.'+side,lower='shin.'+side,ankle='foot.'+side;
    const S=pos(upper),K=pos(lower),F=pos(ankle),L1=S.distanceTo(K),L2=K.distanceTo(F);
-   const axis=target.clone().sub(S),distance=T.MathUtils.clamp(axis.length(),.07,L1+L2-.004);axis.normalize();
-   const W=S.clone().addScaledVector(axis,distance);
-   // Knees flex forward in the walking direction, never backward or outward.
-   const pole=rv(g.dir.x*.45,.0,Math.max(.65,g.dir.z)),perp=pole.addScaledVector(axis,-pole.dot(axis));
-   if(perp.lengthSq()<.001)perp.set(0,0,1);perp.normalize();
-   const along=(L1*L1-L2*L2+distance*distance)/(2*distance),offset=Math.sqrt(Math.max(0,L1*L1-along*along)),E=S.clone().addScaledVector(axis,along).addScaledVector(perp,offset);
-   aim(upper,E.clone().sub(S));aim(lower,W.clone().sub(E));footPose(side,pitch);
-   st.metrics['foot'+side]={phase:+ph.toFixed(3),stance,target:target.toArray(),actual:pos(ankle).toArray(),error:pos(ankle).distanceTo(target),pitch,support};
+   const solve=()=>{
+    const axis=target.clone().sub(S),distance=T.MathUtils.clamp(axis.length(),.07,L1+L2-.004);axis.normalize();
+    const W=S.clone().addScaledVector(axis,distance);
+    // Knees flex forward in the walking direction, never backward or outward.
+    const pole=rv(g.dir.x*.45,.0,Math.max(.65,g.dir.z)),perp=pole.addScaledVector(axis,-pole.dot(axis));
+    if(perp.lengthSq()<.001)perp.set(0,0,1);perp.normalize();
+    const along=(L1*L1-L2*L2+distance*distance)/(2*distance),offset=Math.sqrt(Math.max(0,L1*L1-along*along)),E=S.clone().addScaledVector(axis,along).addScaledVector(perp,offset);
+    aim(upper,E.clone().sub(S));aim(lower,W.clone().sub(E));footPose(side,pitch);
+   };
+   solve();
+   // Correct the actual mesh support plane, not a shadow. Keep heel/toe roll
+   // free to pivot; during flat stance lock one actual contact point as well.
+   // One bounded second IK solve, at most once per planted leg per frame.
+   let soleGapBefore331=null,soleLocked331=false;
+   if(stance&&g.moving&&g.blend>.55&&(st.soles331||opts.appearance?.boot)){
+    const inv=a.root.matrixWorld.clone().invert(),sol=gaitSole331(T,a,st,side,opts.appearance?.boot,inv);
+    if(sol){
+     const blend=T.MathUtils.clamp((g.blend-.55)/.38,0,1),flat=Math.abs(pitch)<.05&&g.blend>.89&&Math.abs(g.yawDelta)<.09&&Math.abs(g.turn)<.85&&g.phaseAdvance<.18;
+     let dy=T.MathUtils.clamp(.002-sol.y,-.065,.045)*blend;
+     let adjust=rv(0,dy,0);
+     if(flat){
+      let lock=g.soleLocks[side];if(!lock||!sol.points[lock.idx]){lock={idx:sol.idx,point:sol.point.clone()};g.soleLocks[side]=lock;}
+      const delta=lock.point.clone().applyMatrix4(inv).sub(sol.points[lock.idx].clone().applyMatrix4(inv));delta.y=0;
+      if(delta.length()>.10)g.soleLocks[side]={idx:sol.idx,point:sol.point.clone()};
+      else{if(delta.length()>.047)delta.setLength(.047);adjust.add(delta);soleLocked331=true;}
+     }else g.soleLocks[side]=null;
+     if(adjust.lengthSq()>.000004){target.add(adjust);solve();}
+     soleGapBefore331=sol.y;
+    }
+   }else g.soleLocks[side]=null;
+   st.metrics['foot'+side]={phase:+ph.toFixed(3),stance,target:target.toArray(),actual:pos(ankle).toArray(),error:pos(ankle).distanceTo(target),pitch,support,soleGapBefore331,soleLocked331};
   }else if(seated||mode==='bike'||shime){
    let thigh=rv(sign*.07,-1,-sign*w*.9),shin=rv(sign*.03,-1,-Math.max(0,-sign*w)*.7);
    if(seated){thigh=rv(sign*.08,-.10,1);shin=rv(sign*.03,-1,-.14)}
