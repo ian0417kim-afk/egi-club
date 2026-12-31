@@ -1,22 +1,52 @@
 // Dedicated-character wardrobe. IDs and save values remain the original game's.
 (()=> {
 const faces={BRO:[1.2573,1.6890,-.0729,.2645,1.72],GO:[1.2135,1.6351,-.0722,.2679,1.66],MOON:[1.2202,1.6498,-.0462,.2694,1.64],JAY:[1.3012,1.7889,-.2843,.0960,1.78]};
-const coatColors={wear1:'#80b5a3',wear2:'#35494e',wear4:'#252d33',wear5:'#a3be77',wearRose44:'#d38d9b',wearCoral44:'#eb8cad'};
+const coatColors={wear1:'#80b5a3',wear2:'#35494e',wear3:'#e8e7dc',wear4:'#252d33',wear5:'#a3be77',wearRose44:'#d38d9b',wearCoral44:'#eb8cad'};
 const keyName=n=>n.replace(/[.\-]/g,'').toLowerCase();
 function setup(T,a,st){
  if(!faces[st.id])return;
  const [lo,hi,ymin,ymax,h]=faces[st.id],s=1.9/h;
  const front=-ymin*s,center=-(ymin+ymax)*s/2,eyes=(lo+(hi-lo)*.57)*s,brim=(lo+(hi-lo)*.76)*s;
- const u={rigInv:{value:new T.Matrix4()},rigHat:{value:0},rigCut:{value:brim},rigCoat:{value:0},rigGlove:{value:0},rigBoot:{value:0},rigCoatColor:{value:new T.Color()},rigGloveColor:{value:new T.Color()},rigAnkleR:{value:new T.Vector3()},rigAnkleL:{value:new T.Vector3()},rigAxisR:{value:new T.Vector3(0,1,0)},rigAxisL:{value:new T.Vector3(0,1,0)},rigLenR:{value:0},rigLenL:{value:0},rigHatPoint:{value:new T.Vector3()},rigHatUp:{value:new T.Vector3(0,1,0)},rigHem:{value:({BRO:.83,GO:.82,MOON:.61,JAY:.84})[st.id]}};
- st.wardrobe={u,center,front,eyes,brim,boots:[],hats:[],created:new T.Group()};
+ const u={rigInv:{value:new T.Matrix4()},rigHat:{value:0},rigCut:{value:brim},rigCoat:{value:0},rigGlove:{value:0},rigBoot:{value:0},rigCoatColor:{value:new T.Color()},rigGloveColor:{value:new T.Color()},rigAnkleR:{value:new T.Vector3()},rigAnkleL:{value:new T.Vector3()},rigAxisR:{value:new T.Vector3(0,1,0)},rigAxisL:{value:new T.Vector3(0,1,0)},rigLenR:{value:0},rigLenL:{value:0},rigRestAnkleR:{value:new T.Vector3()},rigRestAnkleL:{value:new T.Vector3()},rigRestAxisR:{value:new T.Vector3(0,1,0)},rigRestAxisL:{value:new T.Vector3(0,1,0)},rigHatPoint:{value:new T.Vector3()},rigHatUp:{value:new T.Vector3(0,1,0)},rigHem:{value:({BRO:.83,GO:.82,MOON:.61,JAY:.84})[st.id]}};
+ st.wardrobe={u,center,front,eyes,brim,boots:[],hats:[],created:new T.Group(),fit:{}};
  st.wardrobe.created.name='DedicatedGear_'+st.id;a.root.add(st.wardrobe.created);
  const color=(hex)=>new T.Color(hex).convertSRGBToLinear();
  a.root.updateMatrixWorld(true);st.root.updateMatrixWorld(true);
+ const rootInv=a.root.getWorldQuaternion(new T.Quaternion()).invert();
+ const restLoc=n=>a.root.worldToLocal(st.bones[n].getWorldPosition(new T.Vector3()));
+ for(const side of ['R','L']){
+  const ankle=restLoc('foot.'+side),knee=restLoc('shin.'+side),axis=knee.clone().sub(ankle).normalize();
+  const q=st.bones['foot.'+side].getWorldQuaternion(new T.Quaternion()).premultiply(rootInv);
+  const fwd=new T.Vector3(0,1,0).applyQuaternion(q);fwd.y=0;if(fwd.z<0)fwd.negate();
+  const yaw=fwd.lengthSq()>.01?Math.atan2(fwd.x,fwd.z):0;
+  st.wardrobe.fit[side]={ankle,knee,axis,restQ:q.clone(),yaw:Math.max(-.30,Math.min(.30,yaw)),samples:[]};
+  u['rigRestAnkle'+side].value.copy(ankle);u['rigRestAxis'+side].value.copy(axis);
+ }
+ const cutBody=`if(rigBoot>.5&&vRigRest.y<.77){
+   bool sideR=abs(vRigRest.x-rigRestAnkleR.x)<abs(vRigRest.x-rigRestAnkleL.x);
+   vec3 rel=vRigRest-(sideR?rigRestAnkleR:rigRestAnkleL);
+   float h=dot(rel,sideR?rigRestAxisR:rigRestAxisL);
+   float top=sideR?rigLenR:rigLenL;
+   // Mask the entire original shoe and below-cuff trouser region in bind
+   // coordinates, including blended weights. Leave a small inside overlap.
+   if(h<top-.012)discard;
+  }`;
+ const cutHead='if(rigHat>.5 && dot(vRigP-rigHatPoint,rigHatUp)>0.0) discard;';
  st.root.traverse(o=>{
   if(!o.isSkinnedMesh)return;
   const head=o.name.includes('SeparateHead'),names=o.skeleton.bones.map(x=>keyName(x.name)),idx=n=>names.indexOf(keyName(n));
   const sum=ns=>ns.map(n=>idx(n)).filter(i=>i>=0).map(i=>'rigWeight('+i+'.0)').join('+')||'0.0';
-  const mat=o.material;const restMatrix=new T.Matrix4().copy(a.root.matrixWorld).invert().multiply(o.matrixWorld).multiply(o.bindMatrixInverse).multiply(o.skeleton.bones[0].matrixWorld).multiply(o.skeleton.boneInverses[0]).multiply(o.bindMatrix);const ru={value:restMatrix};o.onBeforeRender=()=>{u.rigInv.value.copy(a.root.matrixWorld).invert()};
+  const mat=o.material;const restMatrix=new T.Matrix4().copy(a.root.matrixWorld).invert().multiply(o.matrixWorld).multiply(o.bindMatrixInverse).multiply(o.skeleton.bones[0].matrixWorld).multiply(o.skeleton.boneInverses[0]).multiply(o.bindMatrix);const ru={value:restMatrix};
+  // Sample the actual bind-pose trouser silhouette once. Choose cuff radius
+  // per character and height instead of a one-size cylinder.
+  if(!head){const p=o.geometry.attributes.position,skin=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight,vec=new T.Vector3();if(p&&skin&&weights){
+   const denom=p.normalized&&p.array instanceof Int16Array?32767:1;
+   for(let i=0;i<p.count;i++){vec.set(p.getX(i)/denom,p.getY(i)/denom,p.getZ(i)/denom).applyMatrix4(restMatrix);
+    if(vec.y>.73)continue;const side=Math.abs(vec.x-st.wardrobe.fit.R.ankle.x)<Math.abs(vec.x-st.wardrobe.fit.L.ankle.x)?'R':'L',f=st.wardrobe.fit[side],delta=vec.clone().sub(f.ankle),h=delta.dot(f.axis);
+    if(h>.02&&h<f.knee.distanceTo(f.ankle)+.06){const rad=delta.addScaledVector(f.axis,-h).length();if(rad<.22)f.samples.push([h,rad]);}
+   }
+  }}
+  o.onBeforeRender=()=>{u.rigInv.value.copy(a.root.matrixWorld).invert()};
   mat.onBeforeCompile=sh=>{
    Object.assign(sh.uniforms,u);sh.uniforms.rigRest=ru;
    sh.vertexShader='uniform mat4 rigInv,rigRest; varying vec3 vRigP,vRigRest; varying vec3 vRigM; varying vec2 vRigLower;\n'+sh.vertexShader;
@@ -24,10 +54,10 @@ function setup(T,a,st){
    vRigP=(rigInv*modelMatrix*vec4(transformed,1.0)).xyz;vRigRest=(rigRest*vec4(position,1.0)).xyz;
    vRigM=vec3(${sum(['chest','spine','upperarm.L','upperarm.R','forearm.L','forearm.R'])},${sum(['hand.L','hand.R'])},${sum(['foot.L','foot.R'])});vRigLower=vec2(${sum(['shin.R','foot.R'])},${sum(['shin.L','foot.L'])});`);
    sh.vertexShader=sh.vertexShader.replace('void main() {',`float rigWeight(float j){return dot(1.0-step(vec4(.5),abs(skinIndex-vec4(j))),skinWeight);}\nvoid main() {`);
-   sh.fragmentShader='varying vec3 vRigP,vRigRest; varying vec3 vRigM; varying vec2 vRigLower; uniform vec3 rigAnkleR,rigAnkleL,rigAxisR,rigAxisL,rigHatPoint,rigHatUp; uniform float rigLenR,rigLenL,rigHem; uniform float rigHat,rigCut,rigCoat,rigGlove,rigBoot; uniform vec3 rigCoatColor,rigGloveColor;\n'+sh.fragmentShader;
+   sh.fragmentShader='varying vec3 vRigP,vRigRest; varying vec3 vRigM; varying vec2 vRigLower; uniform vec3 rigAnkleR,rigAnkleL,rigAxisR,rigAxisL,rigRestAnkleR,rigRestAnkleL,rigRestAxisR,rigRestAxisL,rigHatPoint,rigHatUp; uniform float rigLenR,rigLenL,rigHem; uniform float rigHat,rigCut,rigCoat,rigGlove,rigBoot; uniform vec3 rigCoatColor,rigGloveColor;\n'+sh.fragmentShader;
    sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-   ${head?'if(rigHat>.5 && dot(vRigP-rigHatPoint,rigHatUp)>0.0) discard;':`
-   if(rigBoot>.5&&(vRigM.z>.51||(vRigLower.x>.58&&dot(vRigP-rigAnkleR,rigAxisR)<rigLenR-.013)||(vRigLower.y>.58&&dot(vRigP-rigAnkleL,rigAxisL)<rigLenL-.013))) discard;
+   ${head?cutHead:`
+   ${cutBody}
    vec3 src=diffuseColor.rgb;
    float lum=dot(src,vec3(.2126,.7152,.0722));
    // Retain pocket, seam and fabric highlights; keep skin and low-light vest panels.
@@ -38,32 +68,50 @@ function setup(T,a,st){
    diffuseColor.rgb=mix(diffuseColor.rgb,rigGloveColor*(.52+lum*.94),gl*rigGlove*.95);
    `}`);
   };
-  mat.customProgramCacheKey=()=>('egiDedicatedGear'+st.id+ (head?'head':'body')+names.join(','));
+  mat.customProgramCacheKey=()=>('egiDedicatedGear325'+st.id+ (head?'head':'body')+names.join(','));
   mat.needsUpdate=true;
+  // The original covered geometry must not continue casting a second boot
+  // or hair shadow after it has been removed from the color pass.
+  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,skinning:true});
+  depth.onBeforeCompile=sh=>{
+   Object.assign(sh.uniforms,u);sh.uniforms.rigRest=ru;
+   sh.vertexShader='uniform mat4 rigInv,rigRest; varying vec3 vRigP,vRigRest;\n'+sh.vertexShader;
+   sh.vertexShader=sh.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\nvRigP=(rigInv*modelMatrix*vec4(transformed,1.0)).xyz;vRigRest=(rigRest*vec4(position,1.0)).xyz;');
+   sh.fragmentShader='varying vec3 vRigP,vRigRest; uniform vec3 rigRestAnkleR,rigRestAnkleL,rigRestAxisR,rigRestAxisL,rigHatPoint,rigHatUp; uniform float rigLenR,rigLenL,rigBoot,rigHat;\n'+sh.fragmentShader;
+   sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+(head?cutHead:cutBody));
+  };
+  depth.customProgramCacheKey=()=>('egiGearDepth325'+(head?'head':'body'));
+  o.customDepthMaterial=depth;
  });
  const bodyM=new T.MeshStandardMaterial({color:'#344e58',roughness:.70,metalness:.03}),trimM=new T.MeshStandardMaterial({color:'#a1b5b2',roughness:.54,metalness:.15}),soleM=new T.MeshStandardMaterial({color:'#18232a',roughness:.88});
  const mesh=(g,m,x,y,z,parent)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=true;q.receiveShadow=true;parent.add(q);return q};
- // Rounded waterproof footwear with a flat sole, true heel/toe, ankle gusset,
- // shaped shaft and a stitched top cuff. All follow the actual skeleton.
- const bootShape=new T.Shape();
- bootShape.moveTo(-.078,.075);bootShape.quadraticCurveTo(-.113,.04,-.110,-.052);bootShape.lineTo(-.094,-.16);bootShape.quadraticCurveTo(-.087,-.216,0,-.22);bootShape.quadraticCurveTo(.09,-.215,.103,-.16);bootShape.lineTo(.112,-.045);bootShape.quadraticCurveTo(.109,.075,.07,.084);bootShape.quadraticCurveTo(0,.105,-.078,.075);
- const bootGeo=(depth,bevel)=>{const g=new T.ExtrudeGeometry(bootShape,{depth,steps:1,curveSegments:12,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3});g.rotateX(-Math.PI/2);g.computeVertexNormals();return g};
+ // One smooth molded upper and thin outsole per foot; a tapered shaft
+ // overlaps the ankle with rounded rubber rather than projecting as a
+ // second squared-off shoe. Geometry is shared between the two boot colors.
+ const loft=(rings)=>{const n=36,positions=[],indices=[];
+  for(const [y,rx,back,front] of rings){for(let k=0;k<n;k++){const t=k/n*Math.PI*2,c=Math.cos(t),sn=Math.sin(t),z=(front+back)*.5+(front-back)*.5*c;positions.push(rx*sn*(.93+.07*c),y,z);}}
+  for(let j=0;j<rings.length-1;j++)for(let k=0;k<n;k++){const a=j*n+k,b=j*n+(k+1)%n,c=a+n,d=b+n;indices.push(a,b,c,b,d,c);}
+  const cap=(ring,flip)=>{const [y,rx,back,front]=rings[ring],i=positions.length/3;positions.push(0,y,(back+front)/2);for(let k=0;k<n;k++){const a=ring*n+k,b=ring*n+(k+1)%n;if(flip)indices.push(i,b,a);else indices.push(i,a,b);}};
+  cap(0,true);cap(rings.length-1,false);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();return g;
+ };
+ const upperRings=[[-.147,.105,-.094,.225],[-.133,.108,-.097,.232],[-.108,.109,-.097,.230],[-.080,.104,-.095,.218],[-.052,.101,-.092,.192],[-.025,.095,-.090,.152],[.015,.091,-.087,.106],[.063,.094,-.087,.098]];
+ const soleRings=[[-.173,.098,-.090,.224],[-.165,.108,-.100,.235],[-.144,.112,-.103,.238],[-.135,.104,-.095,.229]];
+ const upperGeo=loft(upperRings),soleGeo=loft(soleRings);
+ const rubber=new T.MeshStandardMaterial({color:'#344e58',roughness:.83,metalness:0}),lining=new T.MeshStandardMaterial({color:'#425057',roughness:.91}),outsoleMat=new T.MeshStandardMaterial({color:'#202c31',roughness:.94}),studM=new T.MeshStandardMaterial({color:'#77848a',roughness:.45,metalness:.58});
  for(const side of ['R','L']){
-  const foot=new T.Group(),shaft=new T.Group(),spikes=new T.Group();st.wardrobe.created.add(foot,shaft);foot.add(spikes);foot.visible=shaft.visible=false;
-  const shoe=mesh(bootGeo(.072,.017),bodyM,0,-.115,.02,foot);
-  const outsole=mesh(bootGeo(.017,.009),soleM,0,-.152,.02,foot);
-  const ankleBulge=mesh(new T.SphereGeometry(1,22,12),bodyM,0,-.038,.012,foot);ankleBulge.scale.set(.11,.089,.112);
-  // Rubber toe seam and outsole treads.
-  const toe=mesh(new T.TorusGeometry(.089,.005,7,24,Math.PI),trimM,0,-.062,.133,foot);toe.rotation.x=-Math.PI/2;toe.rotation.z=Math.PI;
-  for(const x of [-.058,.058])for(const z of [-.055,.035,.125,.195])mesh(new T.CylinderGeometry(.012,.017,.024,6),trimM,x,-.173,z,spikes);
-  const leg=mesh(new T.LatheGeometry([new T.Vector2(.098,-.05),new T.Vector2(.106,.06),new T.Vector2(.116,.30),new T.Vector2(.121,.64),new T.Vector2(.127,.94),new T.Vector2(.123,1),new T.Vector2(.114,1)],28),bodyM,0,0,0,shaft);
-  const cuff=mesh(new T.TorusGeometry(.126,.008,8,26),trimM,0,1,0,shaft);cuff.rotation.x=Math.PI/2;
-  const band=mesh(new T.TorusGeometry(.107,.006,7,24),soleM,0,.04,0,shaft);band.rotation.x=Math.PI/2;
-  const accent=new T.MeshStandardMaterial({color:'#2b3941',roughness:.82});const panels=[];
-  for(let z of [-.071,.071]){const q=mesh(new T.BoxGeometry(.013,1,.028),accent,side==='R'?.112:-.112,.50,z,shaft);panels.push(q)}
-  const pull=mesh(new T.TorusGeometry(.025,.004,7,18,Math.PI*1.65),trimM,0,1,-.12,shaft);pull.rotation.y=Math.PI/2;
-  st.wardrobe.boots.push({side,foot,shaft,spikes,shoe,outsole,ankleBulge,leg,cuff,band,panels,pull,accent,bodyM,trimM});
+  const foot=new T.Group(),shaft=new T.Group(),spikes=new T.Group();foot.name='BootFoot325_'+side;shaft.name='BootShaft325_'+side;
+  st.wardrobe.created.add(foot,shaft);foot.add(spikes);foot.visible=shaft.visible=false;
+  const shoe=mesh(upperGeo.clone(),rubber,0,0,0,foot),outsole=mesh(soleGeo.clone(),outsoleMat,0,0,0,foot);
+  // Sole lugs only on the bottom; do not protrude through the rubber sidewall.
+  for(const x of [-.058,.058])for(const z of [-.055,.025,.105,.185])mesh(new T.CylinderGeometry(.011,.014,.014,8),studM,x,-.178,z,spikes);
+  const leg=mesh(new T.LatheGeometry([new T.Vector2(.072,-.095),new T.Vector2(.078,.035),new T.Vector2(.087,.24),new T.Vector2(.100,.60),new T.Vector2(.110,.90),new T.Vector2(.112,.965),new T.Vector2(.114,1),new T.Vector2(.101,1),new T.Vector2(.100,.91)],36),rubber,0,0,0,shaft);
+  const cuff=mesh(new T.TorusGeometry(.109,.007,8,36),lining,0,0,0,shaft);cuff.rotation.x=Math.PI/2;
+  // An integrated low-profile reinforcement at the ankle, not a detached cuff.
+  const band=new T.Group();shaft.add(band);band.visible=false;
+  st.wardrobe.boots.push({side,foot,shaft,spikes,shoe,outsole,leg,cuff,band,bodyM:rubber,trimM:lining,fitKey:null});
  }
+ upperGeo.dispose();soleGeo.dispose();
  // Three fabric silhouette families. A curved brim and continuous crown,
  // woven material and seam piping preserve a wearable rather than primitive look.
  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
@@ -137,24 +185,37 @@ function apply(T,a,st,appearance,opts){
  const rootQ=a.root.getWorldQuaternion(new T.Quaternion()),rqi=rootQ.clone().invert(),up=new T.Vector3(0,1,0);
  const pos=n=>a.root.worldToLocal(st.bones[n].getWorldPosition(new T.Vector3()));
  for(const item of w.boots){
-  const {side,foot,shaft,spikes,shoe,outsole,ankleBulge,leg,cuff,band,panels,pull,accent}=item;
+  const {side,foot,shaft,spikes,leg,cuff,band}=item;
   foot.visible=shaft.visible=!!boot;if(!boot)continue;
-  const ankle=pos('foot.'+side),knee=pos('shin.'+side),axis=knee.clone().sub(ankle).normalize(),length=Math.min(Math.max(.11,boot.height-.11),knee.distanceTo(ankle)*1.08);
-  // Preserve the actual foot orientation and heel position; shaft follows shin.
+  const fit=w.fit[side],ankle=pos('foot.'+side),knee=pos('shin.'+side),axis=knee.clone().sub(ankle).normalize(),joint=knee.distanceTo(ankle);
+  const length=Math.min(Math.max(.115,boot.height-.11),joint*.96);
+  const key=boot.height+'|'+st.id;
+  if(item.fitKey!==key){
+   // Fit rim to the real pants at its upper boundary; limit lateral width
+   // so left/right boots cannot interpenetrate in the neutral stance.
+   const near=fit.samples.filter(q=>Math.abs(q[0]-length)<.043).map(q=>q[1]).sort((a,b)=>a-b);
+   const rad=near.length?near[Math.floor((near.length-1)*.92)]:.112;
+   const other=w.fit[side==='R'?'L':'R'],center=fit.ankle.clone().addScaledVector(fit.axis,length),otherLen=Math.min(Math.max(.115,boot.height-.11),other.knee.distanceTo(other.ankle)*.96),otherCenter=other.ankle.clone().addScaledVector(other.axis,otherLen);
+   const spacing=Math.min(Math.abs(w.fit.R.ankle.x-w.fit.L.ankle.x),Math.abs(center.x-otherCenter.x))/2;
+   item.width=Math.max(.80,Math.min(1.18,Math.min(rad+.009,spacing-.014)/.114));
+   item.fitKey=key;
+  }
   const footQ=st.bones['foot.'+side].getWorldQuaternion(new T.Quaternion()).premultiply(rqi);
-  const fwd=up.clone().applyQuaternion(footQ);fwd.y=0;fwd.normalize();
-  foot.position.copy(ankle);foot.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),fwd.lengthSq()>.01?fwd:new T.Vector3(0,0,1));
-  const pitch=st.gait?.pitches?.[side]||0;if(pitch)foot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),pitch));
-  const heel=st.id==='JAY'?.15:.17;
-  shoe.position.y=-heel*.70;outsole.position.y=-heel*.92;ankleBulge.position.y=-.025;spikes.position.y=-(heel-.17)*.92;
-  shaft.position.copy(ankle).addScaledVector(axis,.008);shaft.quaternion.setFromUnitVectors(up,axis);
-  leg.scale.y=length+.035;leg.position.y=-.028;cuff.position.y=length;band.position.y=.008;for(const q of panels){q.scale.y=length*.66;q.position.y=length*.53;}pull.position.y=length-.02;accent.color.set(boot.color).convertSRGBToLinear().multiplyScalar(.50);u['rigAnkle'+side].value.copy(ankle);u['rigAxis'+side].value.copy(axis);u['rigLen'+side].value=length;
-  item.bodyM.color.set(boot.color).convertSRGBToLinear();item.trimM.color.set(boot.trim).convertSRGBToLinear();spikes.visible=!!boot.spike;
+  const delta=footQ.multiply(fit.restQ.clone().invert()).normalize();
+  foot.position.copy(ankle);foot.quaternion.copy(delta).multiply(new T.Quaternion().setFromAxisAngle(up,fit.yaw));
+  // Actual ankle height makes the sole sit at the model's ground level.
+  const soleY=Math.max(.78,Math.min(1.12,fit.ankle.y/.173));
+  const width=Math.max(.92,Math.min(1.14,Math.abs(w.fit.R.ankle.x-w.fit.L.ankle.x)/.28));
+  foot.scale.set(width,soleY,Math.max(.91,Math.min(1.08,width)));
+  shaft.position.copy(ankle);shaft.quaternion.setFromUnitVectors(up,axis);
+  leg.scale.set(item.width,length,item.width);cuff.scale.set(item.width,item.width,1);cuff.position.y=length-.001;band.scale.set(item.width,item.width,1);
+  u['rigAnkle'+side].value.copy(ankle);u['rigAxis'+side].value.copy(axis);u['rigLen'+side].value=length;
+  item.bodyM.color.set(boot.color).convertSRGBToLinear();item.trimM.color.set(boot.trim).convertSRGBToLinear().multiplyScalar(.55);spikes.visible=!!boot.spike;
  }
  // Head lamp follows the crown when a cap is present, not inside the face.
  const lamp=a.accessories?.lampGroup;
  if(lamp&&v.lamp){lamp.position.y=w.brim-w.eyes+.03;lamp.position.z=w.front-a.head.position.z-.13;}
 }
-function dispose(st){const w=st?.wardrobe;if(!w)return;if(w.created.parent)w.created.parent.remove(w.created);const mats=new Set();w.created.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material)}});const maps=new Set();for(const m of mats){if(m.map)maps.add(m.map);m.dispose()}for(const t of maps)t.dispose();}
+function dispose(st){st?.root?.traverse(o=>{if(o.customDepthMaterial)o.customDepthMaterial.dispose()});const w=st?.wardrobe;if(!w)return;if(w.created.parent)w.created.parent.remove(w.created);const mats=new Set();w.created.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material)}});const maps=new Set();for(const m of mats){if(m.map)maps.add(m.map);m.dispose()}for(const t of maps)t.dispose();}
 window.EGIRigGear={setup,apply,dispose};
 })();

@@ -171,9 +171,14 @@ function prepare(T,a,model,opts){
 }
 function apply(T,a,model,opts,targets,elbows){
  if(!model||!allowed.includes(model.id)){const old=a.root.userData.rigPreview;if(old){globalThis.EGIRigGear?.dispose(old);if(old.root.parent)old.root.parent.remove(old.root);old.root.traverse(o=>{if(o.isMesh)o.material.dispose()});a.root.userData.rigPreview=null;a.head.position.x=a.head.position.z=0;a.torso.position.x=a.torso.position.z=a.torso.position.y=0;}return false;}
- const st=state(T,a,model.id);if(!st)return false;
+ const st=state(T,a,model.id);if(!st){model.body.group.visible=true;for(const bone of model.body.bones||[])bone.visible=true;return false;}
  const b=st.bones;if(['foot.L','foot.R','hand.L','hand.R','thigh.L','thigh.R','upperarm.L','upperarm.R'].some(n=>!b[n])){console.warn('EGIRig missing bones',Object.keys(b));return false;}for(const [key,q] of Object.entries(st.rest)){b[key].quaternion.copy(q);if(st.restPos[key])b[key].position.copy(st.restPos[key]);}st.root.position.set(st.baseX,st.baseY,st.baseZ);
  model.parts.head.visible=false;model.parts.neck.visible=false;model.parts.apron.visible=false;model.body.group.visible=false;
+ // Legacy C3 boot shafts are bone children, not descendants of body.group.
+ // Suppress that entire fallback rig while the dedicated model is drawing.
+ // Invisible bones still update matrices, so fallback IK and gear code remain
+ // compatible; no second footwear or shadow can reach the renderer.
+ for(const bone of model.body.bones||[])bone.visible=false;
  const {mode,walk,seated,shime}=opts;
  const rv=(x,y,z)=>new T.Vector3(x,y,z);
  const rootQ=a.root.getWorldQuaternion(new T.Quaternion());
