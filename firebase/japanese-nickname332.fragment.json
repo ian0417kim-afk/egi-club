@@ -1,0 +1,7 @@
+{
+ "oldNamePattern": "^[가-힣a-z0-9_]{2,12}$",
+ "newNamePattern": "^[가-힣ぁ-ゖァ-ヺ一-鿿々ーゝゞヽヾa-z0-9_]{2,12}$",
+ "expectedReplacements": 14,
+ "paths": ["beta5/names/$name/.validate", "beta5/rooms/$scene/$uid/name/.validate", "beta55/boats/$region/$round/waiting/$uid/name/.validate", "beta58/records/$uid/name/.validate", "beta62/top/r0/name/.validate through r9"],
+ "note":"Strictly replace only the existing character class at the listed paths. Preserve access, ownership, timestamps, indexes and all other validation."
+}
