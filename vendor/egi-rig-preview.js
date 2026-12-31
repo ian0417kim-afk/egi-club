@@ -79,16 +79,20 @@ function refineMaterial(mesh){
  const jointNames=mesh.skeleton.bones.map(b=>b.name.replace(/[_.-]/g,''));
  const skinJoints=jointNames.map((n,i)=>/^(head|neck|hand[LR]|forearm[LR])$/.test(n)?i:-1).filter(i=>i>=0);
  const skinExpr=skinJoints.map(i=>'dot(1.0-step(vec4(.5),abs(skinIndex-vec4('+i+'.0))),skinWeight)').join('+')||'0.0';
+ // A separate portrait-region weight keeps the extra fill off hands, sleeves,
+ // equipment and the world. Combined NPC meshes use their actual head bones.
+ const portraitJoints=jointNames.map((n,i)=>/^(head|neck)$/.test(n)?i:-1).filter(i=>i>=0);
+ const portraitExpr=portraitJoints.map(i=>'dot(1.0-step(vec4(.5),abs(skinIndex-vec4('+i+'.0))),skinWeight)').join('+')||'0.0';
  m.onBeforeCompile=function(sh,renderer){
   prior.call(this,sh,renderer);
   if(!sh.fragmentShader.includes('#include <roughnessmap_fragment>'))return;
-  sh.vertexShader='varying vec3 egiRest323;varying float egiSkinRegion326;\n'+sh.vertexShader;
-  sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\negiRest323=position;egiSkinRegion326='+(head?'1.0':skinExpr)+';');
-  sh.fragmentShader='varying vec3 egiRest323;varying float egiSkinRegion326;\n'+sh.fragmentShader;
+  sh.vertexShader='varying vec3 egiRest323;varying vec2 egiSkinRegion326;\n'+sh.vertexShader;
+  sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\negiRest323=position;egiSkinRegion326=vec2('+(head?'1.0':skinExpr)+','+(head?'1.0':portraitExpr)+');');
+  sh.fragmentShader='varying vec3 egiRest323;varying vec2 egiSkinRegion326;\n'+sh.fragmentShader;
   sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    vec3 egiBase=diffuseColor.rgb;
    float egiLum=dot(egiBase,vec3(.2126,.7152,.0722));
-   float egiSkin=smoothstep(.032,.112,egiBase.r-egiBase.g)*smoothstep(.030,.115,egiBase.r-egiBase.b)*smoothstep(.070,.24,egiLum)*smoothstep(.22,.74,egiSkinRegion326);
+   float egiSkin=smoothstep(.032,.112,egiBase.r-egiBase.g)*smoothstep(.030,.115,egiBase.r-egiBase.b)*smoothstep(.070,.24,egiLum)*smoothstep(.22,.74,egiSkinRegion326.x);
    float egiSatin=(1.0-smoothstep(.05,.27,egiLum))*(1.0-egiSkin);
    float egiFabric=(1.0-egiSkin)*(1.0-egiSatin);
    roughnessFactor=mix(.91,.68,egiSkin);roughnessFactor=mix(roughnessFactor,.76,egiSatin*.8);
@@ -103,8 +107,33 @@ function refineMaterial(mesh){
    diffuseColor.rgb+=egiBase*(.08*(1.0-smoothstep(.03,.23,egiLum)))*(1.0-egiSkin);
    roughnessFactor=clamp(roughnessFactor+egiWeave*.035*egiFabric,.58,.99);
    `}`);
+  // Local beauty fill AFTER the actual PBR lights. No extra scene lights or
+  // shadow maps and no emission/material changes to clothing or scenery.
+  // The existing indirect illumination limits the fill under night lighting;
+  // lit faces roll off and keep the original highlights and sculpt shadows.
+  const output='gl_FragColor = vec4( outgoingLight, diffuseColor.a );';
+  if(sh.fragmentShader.includes(output)){
+   sh.fragmentShader=sh.fragmentShader.replace(output,`
+    float egiPortraitSkin329=smoothstep(.012,.076,egiBase.r-egiBase.g)*smoothstep(.018,.102,egiBase.r-egiBase.b);
+    float egiPortraitRegionFactor329=${head?'smoothstep(-.25,.20,egiRest323.z)*(1.0-.78*smoothstep(.38,.92,egiRest323.y))':'smoothstep(.30,.82,egiSkinRegion326.y)'};
+    float egiPortraitMask329=egiPortraitRegionFactor329*smoothstep(.024,.155,egiLum)*(.14+.86*egiPortraitSkin329);
+    // A broad, slightly upper-left key preserves cheek/nose modelling. Its
+    // minimum is only a soft shadow bounce, not a flat constant face gain.
+    float egiPortraitKey329=smoothstep(-.22,.87,dot(normal,vec3(-.28,.42,.863)));
+    vec3 egiLuma329=vec3(.2126,.7152,.0722);
+    float egiBaseY329=max(dot(diffuseColor.rgb,egiLuma329),.028);
+    float egiAmbient329=dot(reflectedLight.indirectDiffuse,egiLuma329)/egiBaseY329;
+    float egiExisting329=dot(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse,egiLuma329)/egiBaseY329;
+    float egiScene329=.38+.62*smoothstep(.018,.135,egiAmbient329);
+    float egiShadow329=1.0-.80*smoothstep(.36,.90,egiExisting329);
+    float egiFill329=egiPortraitMask329*(.14+.19*egiPortraitKey329)*egiScene329*egiShadow329;
+    // A nearly neutral cool fill complements the warm key light and keeps
+    // skin shading less orange, without brightening black pupils or glasses.
+    outgoingLight+=diffuseColor.rgb*vec3(.985,1.0,1.025)*egiFill329;
+    ${output}`);
+  }
  };
- m.customProgramCacheKey=()=>key+'-egi326-'+(head?'head':'body')+skinJoints.join(',');
+ m.customProgramCacheKey=()=>key+'-egi329-'+(head?'head':'body')+skinJoints.join(',')+'-portrait'+portraitJoints.join(',');
  m.needsUpdate=true;
 }
 
