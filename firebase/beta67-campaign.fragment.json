@@ -1,0 +1,143 @@
+{
+  ".read": false,
+  ".write": false,
+  "$collection": {
+    "$day": {
+      "$uid": {
+        "$sid": {
+          ".write": "auth != null && auth.uid === $uid && ($collection === 'daily' || $collection === 'qa') && $day.matches(/^[0-9]{8}$/) && $sid.matches(/^[0-9a-f]{24}$/) && newData.exists() && (!data.exists() || data.child('ts').val() <= now - 10000)",
+          ".validate": "newData.hasChildren(['version','ts','seconds','counts'])",
+          "version": {
+            ".validate": "newData.isNumber() && newData.val() === 1"
+          },
+          "ts": {
+            ".validate": "newData.isNumber() && newData.val() === now"
+          },
+          "seconds": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+          },
+          "counts": {
+            "entries": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "resume": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "tutorial": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "tutorialDone": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "firstCast": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "cast": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "bite": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "hook": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "catch": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "shop": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "market": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "cafe": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "buy": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "sale": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "travel": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "permit": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "build": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "houseDone": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "npc": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "quit": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "error": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port0": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port1": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port2": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port3": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port4": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port5": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port6": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port7": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port8": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "port9": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999 && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "sourceJP": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "sourceKR": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "langJA": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "langKO": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "touchDevice": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "finePointer": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            ".validate": "!(newData.child('sourceJP').exists() && newData.child('sourceKR').exists()) && !(newData.child('langJA').exists() && newData.child('langKO').exists()) && !(newData.child('touchDevice').exists() && newData.child('finePointer').exists())",
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -212,9 +212,30 @@ function apply(T,a,st,appearance,opts){
   u['rigAnkle'+side].value.copy(ankle);u['rigAxis'+side].value.copy(axis);u['rigLen'+side].value=length;
   item.bodyM.color.set(boot.color).convertSRGBToLinear();item.trimM.color.set(boot.trim).convertSRGBToLinear().multiplyScalar(.55);spikes.visible=!!boot.spike;
  }
- // Head lamp follows the crown when a cap is present, not inside the face.
+ // Mount the existing headlamp at the actual hat crown, rather than adding its
+ // old child-local y offset above the brim. The band, housing and lens are fitted
+ // individually in head-local bind coordinates and therefore follow head motion.
  const lamp=a.accessories?.lampGroup;
- if(lamp&&v.lamp){lamp.position.y=w.brim-w.eyes+.03;lamp.position.z=w.front-a.head.position.z-.13;}
+ if(lamp&&v.lamp){
+  let y,z,rx,rz;
+  if(hat){
+   const i=Math.max(0,Math.min(3,hat.style|0)),ss=st.id==='GO'?1.07:st.id==='MOON'?1.08:st.id==='JAY'?1.06:1.0;
+   const offset=[.020,.006,.010,.027][i],mount=[.047,.064,.036,.030][i],centerOffset=[-.007,0,0,-.010][i];
+   y=w.brim-offset+mount*ss;z=w.center+.012+centerOffset*ss;
+   rx=[.194,.164,.189,.198][i]*ss*1.025+.004;
+   rz=[.182,.164,.187,.181][i]*ss*1.10+.004;
+  }else{
+   // Head slices measured from each approved sculpt at its forehead band height.
+   const fit={BRO:[.193,-.109,.178],GO:[.218,-.121,.179],MOON:[.211,-.132,.170],JAY:[.212,.093,.190]}[st.id];
+   y=w.eyes+.065;z=fit[1];rx=fit[0]+.004;rz=fit[2]+.004;
+  }
+  lamp.scale.set(1,1,1);lamp.position.set(0,y-w.eyes,z-(w.front-.160));
+  const [band,housing,lens]=lamp.children;
+  if(band){band.position.set(0,0,0);band.scale.set(rx/.149,rz/.149,.72);}
+  if(housing){housing.scale.setScalar(.78);housing.position.set(0,.012,rz+.020);}
+  if(lens){lens.scale.setScalar(.78);lens.position.set(0,.012,rz+.052);}
+  if(a.accessories.light)a.accessories.light.position.set(0,lamp.position.y+.012,lamp.position.z+rz+.067);
+ }
 }
 function dispose(st){st?.root?.traverse(o=>{if(o.customDepthMaterial)o.customDepthMaterial.dispose()});const w=st?.wardrobe;if(!w)return;if(w.created.parent)w.created.parent.remove(w.created);const mats=new Set();w.created.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material)}});const maps=new Set();for(const m of mats){if(m.map)maps.add(m.map);m.dispose()}for(const t of maps)t.dispose();}
 window.EGIRigGear={setup,apply,dispose};

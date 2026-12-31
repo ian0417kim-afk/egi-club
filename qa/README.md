@@ -15,3 +15,9 @@ Release only when:
 - Each boot, hat, glove and coat is equipped and removed; base appearance restores, and no unexpected active visual remains.
 - Korean PC high quality and Japanese mobile auto quality purchase, swap and remove through store UI without wrong cash, inventory or save changes; no JavaScript or WebGL program errors.
 - Inspect the saved **front, side, moving, seated and fishing** screenshots. A passing boolean alone is not a visual quality gate; reject detached shafts, duplicate boots, cuff/hair penetration, missing or overlapping accessories, or unnatural clipping.
+
+
+## Optional campaign attribution release gate
+`python qa/campaign_consent.py .` checks the actual analytics implementation in a browser with a synthetic transport and **all external traffic blocked**. It proves that entry alone binds no analytics records, consent can be declined, previous explicit denial is retained, only the allowlisted `src=yt-ja` / `src=yt-ko` promotional source and selected UI language + touch/pointer mode are tagged, and arbitrary URLs are ignored. The fixture is not a production user and never contacts Firebase.
+
+The corresponding `firebase/beta67-campaign.fragment.json` is a narrowly scoped analytics-rule fragment. It must be merged at `rules.beta67` without replacing unrelated production authorization rules. Verify the old client and valid opt-in tags are accepted, unknown fields, contradictory or invalid tags, cross-user writes, unauthenticated writes, and user reads are denied before deploying the client. Do not collect behavior or campaign tags without explicit consent; report campaign session-days, not video clicks or unique people.

@@ -9,7 +9,7 @@ const allowed=requested==='all'?Object.keys(heights):requested.split(',').filter
 const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)});
 function ready(T){return loaderReady||(loaderReady=(async()=>{await loadScript('./vendor/meshopt_decoder.js?v=31212');await loadScript('./vendor/GLTFLoader.js?v=31212');await loadScript('./vendor/SkeletonUtils.js?v=31212');return new T.GLTFLoader().setMeshoptDecoder(window.MeshoptDecoder)})())}
 function load(T,id){if(!allowed.includes(id)||failed.has(id)||pending.has(id))return pending.get(id);
-pending.set(id,ready(T).then(l=>new Promise((res,rej)=>l.load('./models/'+id+'.glb?v=31213',res,undefined,rej))).then(g=>{g.scene.traverse(o=>{if(o.isMesh){
+pending.set(id,ready(T).then(l=>new Promise((res,rej)=>l.load('./models/'+id+'.glb?v=31226',res,undefined,rej))).then(g=>{g.scene.traverse(o=>{if(o.isMesh){
  if(id==='JAY'&&o.name==='JAY_DedicatedMesh'){
   const p=o.geometry.attributes.position;
   if(p?.normalized&&p.array instanceof Int16Array){
@@ -27,15 +27,15 @@ function refineExtremities(mesh){
  if(!mesh.isSkinnedMesh||mesh.name.includes('SeparateHead'))return;
  const g=mesh.geometry,p=g.attributes.position,j=g.attributes.skinIndex,w=g.attributes.skinWeight,n=g.attributes.normal,idx=g.index;
  if(!p||!j||!w||!n||!idx||!(p.array instanceof Int16Array)||!p.normalized||!(n.array instanceof Int8Array)||!n.normalized)return;
- const bones=mesh.skeleton.bones.map(b=>b.name),target=bones.map(b=>/^(hand|foot)[_.-]?[LR]$/.test(b));if(!target.some(Boolean))return;
+ const bones=mesh.skeleton.bones.map(b=>b.name),target=bones.map(b=>/^(hand|foot)[_.-]?[LR]$/.test(b)),footTarget=bones.map(b=>/^foot[_.-]?[LR]$/.test(b));if(!target.some(Boolean))return;
  const groups=[],lookup=new Map(),verts=new Int32Array(p.count),xyz=p.array,js=j.array,ws=w.array;
  const offset=(a,i)=>a.isInterleavedBufferAttribute?i*a.data.stride+a.offset:i*a.itemSize;
  const maxW=ws instanceof Uint8Array?255:ws instanceof Uint16Array?65535:1;
  for(let i=0;i<p.count;i++){
   const k=offset(p,i),x=xyz[k],y=xyz[k+1],z=xyz[k+2],key=x+','+y+','+z;let id=lookup.get(key);
-  let influence=0;for(let a=0;a<4;a++)if(target[js[offset(j,i)+a]])influence+=ws[offset(w,i)+a]/maxW;
-  if(id===undefined){id=groups.length;lookup.set(key,id);groups.push({pos:[x,y,z],weight:influence,verts:[],adj:new Set()});}
-  const v=groups[id];v.weight=Math.min(v.weight,influence);v.verts.push(i);verts[i]=id;
+  let influence=0,footInfluence=0;for(let a=0;a<4;a++){const bone=js[offset(j,i)+a],v=ws[offset(w,i)+a]/maxW;if(target[bone])influence+=v;if(footTarget[bone])footInfluence+=v;}
+  if(id===undefined){id=groups.length;lookup.set(key,id);groups.push({pos:[x,y,z],weight:influence,footWeight:footInfluence,verts:[],adj:new Set()});}
+  const v=groups[id];v.weight=Math.min(v.weight,influence);v.footWeight=Math.min(v.footWeight,footInfluence);v.verts.push(i);verts[i]=id;
  }
  const face=idx.array;
  for(let t=0;t<face.length;t+=3){let a=verts[face[t]],b=verts[face[t+1]],c=verts[face[t+2]];if(a===b||a===c||b===c)continue;groups[a].adj.add(b).add(c);groups[b].adj.add(a).add(c);groups[c].adj.add(a).add(b);}
@@ -45,10 +45,13 @@ function refineExtremities(mesh){
   const avg=[0,0,0];let count=0;for(const other of v.adj){const q=ps[other];if(Math.hypot(q[0]-pt[0],q[1]-pt[1],q[2]-pt[2])>3100)continue;for(let a=0;a<3;a++)avg[a]+=q[a];count++;}
   if(!count)return pt;return pt.map((x,a)=>x+(avg[a]/count-x)*f);
  });
- const orig=groups.map(v=>v.pos),smooth=lap(lap(orig,.34),-.29);
+ const orig=groups.map(v=>v.pos),smooth1=lap(lap(orig,.34),-.29),smooth2=lap(lap(lap(lap(smooth1,.39),-.32),.38),-.30);
+ // The footwear scan receives a second bounded smoothing pass. Blended cuff
+ // weights, hand silhouette, joints and original UVs are unaffected.
+ const smooth=groups.map((v,i)=>smooth1[i].map((x,a)=>x+(smooth2[i][a]-x)*value(v.footWeight)));
  let count=0,maxDelta=0;
  for(let i=0;i<groups.length;i++){
-  const v=groups[i],pt=orig[i],q=smooth[i],delta=q.map((x,a)=>x-pt[a]),len=Math.hypot(...delta),cap=150*mask(v),factor=len>cap?cap/len:1;
+  const v=groups[i],pt=orig[i],q=smooth[i],delta=q.map((x,a)=>x-pt[a]),len=Math.hypot(...delta),cap=(150+290*value(v.footWeight))*mask(v),factor=len>cap?cap/len:1;
   if(len<1||!mask(v))continue;
   for(const k of v.verts)for(let a=0;a<3;a++)xyz[offset(p,k)+a]=Math.max(-32767,Math.min(32767,Math.round(pt[a]+delta[a]*factor)));
   maxDelta=Math.max(maxDelta,len*factor);count+=v.verts.length;
@@ -57,7 +60,7 @@ function refineExtremities(mesh){
  // extremity surfaces only. No smoothing across texture/shape hard edges.
  const prior=n.array.slice(),sumNormals=groups.map(v=>{const s=[0,0,0];for(const i of v.verts)for(let a=0;a<3;a++)s[a]+=prior[offset(n,i)+a];const l=Math.hypot(...s);return l?s.map(x=>x/l):[0,1,0]});
  for(let k=0;k<groups.length;k++){
-  const v=groups[k],f=mask(v)*.34;if(!f)continue;
+  const v=groups[k],f=mask(v)*(.34+.34*value(v.footWeight));if(!f)continue;
   for(const i of v.verts){
    const q=[prior[offset(n,i)]/127,prior[offset(n,i)+1]/127,prior[offset(n,i)+2]/127],avg=[...q];let count=1;
    for(const other of v.adj){const z=sumNormals[other];if(q[0]*z[0]+q[1]*z[1]+q[2]*z[2]<.76)continue;for(let a=0;a<3;a++)avg[a]+=z[a];count++;}
@@ -73,16 +76,19 @@ function refineExtremities(mesh){
 function refineMaterial(mesh){
  if(!mesh.isSkinnedMesh||!mesh.material?.isMeshStandardMaterial)return;
  const m=mesh.material,head=mesh.name.includes('SeparateHead'),prior=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m),key=cache();
+ const jointNames=mesh.skeleton.bones.map(b=>b.name.replace(/[_.-]/g,''));
+ const skinJoints=jointNames.map((n,i)=>/^(head|neck|hand[LR]|forearm[LR])$/.test(n)?i:-1).filter(i=>i>=0);
+ const skinExpr=skinJoints.map(i=>'dot(1.0-step(vec4(.5),abs(skinIndex-vec4('+i+'.0))),skinWeight)').join('+')||'0.0';
  m.onBeforeCompile=function(sh,renderer){
   prior.call(this,sh,renderer);
   if(!sh.fragmentShader.includes('#include <roughnessmap_fragment>'))return;
-  sh.vertexShader='varying vec3 egiRest323;\n'+sh.vertexShader;
-  sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\negiRest323=position;');
-  sh.fragmentShader='varying vec3 egiRest323;\n'+sh.fragmentShader;
+  sh.vertexShader='varying vec3 egiRest323;varying float egiSkinRegion326;\n'+sh.vertexShader;
+  sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\negiRest323=position;egiSkinRegion326='+(head?'1.0':skinExpr)+';');
+  sh.fragmentShader='varying vec3 egiRest323;varying float egiSkinRegion326;\n'+sh.fragmentShader;
   sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    vec3 egiBase=diffuseColor.rgb;
    float egiLum=dot(egiBase,vec3(.2126,.7152,.0722));
-   float egiSkin=smoothstep(.032,.112,egiBase.r-egiBase.g)*smoothstep(.030,.115,egiBase.r-egiBase.b)*smoothstep(.070,.24,egiLum);
+   float egiSkin=smoothstep(.032,.112,egiBase.r-egiBase.g)*smoothstep(.030,.115,egiBase.r-egiBase.b)*smoothstep(.070,.24,egiLum)*smoothstep(.22,.74,egiSkinRegion326);
    float egiSatin=(1.0-smoothstep(.05,.27,egiLum))*(1.0-egiSkin);
    float egiFabric=(1.0-egiSkin)*(1.0-egiSatin);
    roughnessFactor=mix(.91,.68,egiSkin);roughnessFactor=mix(roughnessFactor,.76,egiSatin*.8);
@@ -92,13 +98,13 @@ function refineMaterial(mesh){
    vec3 egiAA=1.0-smoothstep(vec3(.5),vec3(2.1),fwidth(egiWeaveCoord));
    vec3 egiWave=cos(egiWeaveCoord)*egiAA;
    float egiWeave=(egiWave.x*egiWave.y+egiWave.y*egiWave.z+egiWave.z*egiWave.x)*.33333;
-   diffuseColor.rgb*=1.0+egiWeave*.095*(egiFabric+egiSatin*.55);
+   diffuseColor.rgb*=1.0+egiWeave*.038*(egiFabric+egiSatin*.55);
    // Lift dark textiles just enough to keep pocket/zip and crease detail in shade.
    diffuseColor.rgb+=egiBase*(.08*(1.0-smoothstep(.03,.23,egiLum)))*(1.0-egiSkin);
    roughnessFactor=clamp(roughnessFactor+egiWeave*.035*egiFabric,.58,.99);
    `}`);
  };
- m.customProgramCacheKey=()=>key+'-egi323-'+(head?'head':'body');
+ m.customProgramCacheKey=()=>key+'-egi326-'+(head?'head':'body')+skinJoints.join(',');
  m.needsUpdate=true;
 }
 
