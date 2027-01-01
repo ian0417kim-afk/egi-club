@@ -26,6 +26,7 @@ with sync_playwright() as pw:
   a=p.locator(sel).first;print('TAP',sel,flush=True)
   a.wait_for(state='visible',timeout=30000)
   a.evaluate("(e)=>e.scrollIntoView({block:'nearest',inline:'nearest'})")
+  p.wait_for_function("""sel=>{const e=document.querySelector(sel);if(!e||e.disabled)return false;const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!t&&(t===e||e.contains(t))}""",arg=sel,timeout=15000)
   box=a.evaluate("""e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);if(e.disabled||!t||!(e===t||e.contains(t)))throw Error('Unreachable touch '+e.id+' '+t?.id);return {x,y}}""")
   p.touchscreen.tap(box['x'],box['y'])
  def snap(label,selectors=(),shot=None):
@@ -51,11 +52,22 @@ with sync_playwright() as pw:
   p.evaluate("()=>{spot=Shore.spotHere();target=Shore.target(spot);landing()}")
   wait("()=>phase==='landing'&&!!$('lift')");tap('#lift')
   wait("()=>phase==='landed'&&!!$('keep')")
+  wait("()=>['shime','keep','release','viewCatch329','saveCatchPhoto'].every(id=>{const e=$(id);if(!e)return false;const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!t&&(e===t||e.contains(t))&&r.top>=0&&r.bottom<=innerHeight})",20000)
+  print('DOM',p.evaluate("""()=>['modal','dialog','shime','keep'].map(id=>{const e=$(id),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {id,cls:e.className,rect:[r.x,r.y,r.width,r.height],scroll:[e.scrollTop,e.scrollHeight,e.clientHeight],pointer:c.pointerEvents,visibility:c.visibility,opacity:c.opacity,display:c.display,overflow:c.overflow,stack:document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).map(n=>n.id||n.tagName).slice(0,10)}})"""),flush=True)
   v=snap('landed',['#shime','#release','#keep','#viewCatch329','#saveCatchPhoto'],False)
   assert all(x['hit'] and x['bounds'][1]>=0 and x['bounds'][1]+x['bounds'][3]<=h for x in v['buttons']),v
   tap('#viewCatch329');wait("()=>$('modal').classList.contains('catchView329')");tap('#catchBack329')
   tap('#shime');wait("()=>!!$('keep')&&!$('keep').disabled");tap('#keep');wait("()=>phase==='idle'&&life.stock.length===1")
   snap('kept',['#tip33','#mMenuToggle'],False)
+  if p.evaluate("Cove.book().firstQuest&&!!$('tip33')"):tap('#tip33')
+  else:p.evaluate("()=>routeVenue328(doors.find(d=>d.kind==='market'))")
+  wait("()=>room==='market'&&!SceneSwap327.target");snap('market',['#goOut39','#mUse','#mMenuToggle'],False)
+  p.evaluate("()=>routeNode(roomNodes.find(n=>n.kind==='sell'))");wait("()=>!!$('sell')&&$('modal').classList.contains('open')")
+  before=p.evaluate("life.cash");quote=p.evaluate("marketQuote311().amount")
+  tap('#sell');wait("()=>life.stock.length===0");assert p.evaluate("life.cash")==before+quote and quote>0
+  tap('#marketClose311');tap('#goOut39');wait("()=>!room&&!SceneSwap327.target")
+  snap('market-exit',['#mMenuToggle','#mBag'],False)
+
   assert not errors and not shaders,(errors,shaders)
   print('PASS',lang,w,h,flush=True)
  except Exception as e:

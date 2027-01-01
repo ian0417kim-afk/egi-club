@@ -26,6 +26,7 @@ with sync_playwright() as pw:
   a=p.locator(sel).first;print('TAP',sel,flush=True)
   a.wait_for(state='visible',timeout=30000)
   a.evaluate("(e)=>e.scrollIntoView({block:'nearest',inline:'nearest'})")
+  p.wait_for_function("""sel=>{const e=document.querySelector(sel);if(!e||e.disabled)return false;const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!t&&(t===e||e.contains(t))}""",arg=sel,timeout=15000)
   box=a.evaluate("""e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);if(e.disabled||!t||!(e===t||e.contains(t)))throw Error('Unreachable touch '+e.id+' '+t?.id);return {x,y}}""")
   p.touchscreen.tap(box['x'],box['y'])
  def snap(label,selectors=(),shot=None):
@@ -63,7 +64,7 @@ with sync_playwright() as pw:
    tap('#mReel')
   wait("()=>phase==='landing'||phase==='landed'")
   if p.evaluate("phase==='landing'"):snap('landing',['#lift']);tap('#lift')
-  wait("()=>phase==='landed'&&!!$('keep')");snap('landed',['#shime','#keep','#release'])
+  wait("()=>phase==='landed'&&!!$('keep')");wait("()=>['shime','keep','release','viewCatch329','saveCatchPhoto'].every(id=>{const e=$(id);if(!e)return false;const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!t&&(e===t||e.contains(t))&&r.top>=0&&r.bottom<=innerHeight})",20000);snap('landed',['#shime','#keep','#release'])
   tap('#shime');wait("()=>!!$('keep')&&!$('keep').disabled");tap('#keep');wait("()=>phase==='idle'&&life.stock.length===1")
   snap('kept',['#tip33','#mMenuToggle','#mBag'])
   if p.evaluate("Cove.book().firstQuest&&!!$('tip33')"):tap('#tip33')
