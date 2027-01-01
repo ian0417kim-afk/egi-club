@@ -243,7 +243,7 @@ function prepare(T,a,model,opts){
  if(moving&&!g.prevMoving&&g.blend<.08){g.startLeg=1-g.startLeg;g.phase=.075+g.startLeg*.5;g.locks.R=g.locks.L=g.soleLocks.R=g.soleLocks.L=null;}g.prevMoving=moving;g.moving=moving;g.yawDelta=yawDelta;
  const ease=dt>0?1-Math.exp(-dt*12):1;
  g.speed+=(Math.min(5.2,instant)-g.speed)*ease;
- // Player movement speed is unchanged. Match longer strides and quicker
+ // Player movement speed is unchanged. A shorter upright walking stride and longer running stride match
  // recovery to sprinting, including faster coast movement.
  const runTarget=moving?(opts.running!==undefined?(opts.running?1:0):T.MathUtils.clamp((g.speed-2.15)/.85,0,1)):0;
  g.run+=(runTarget-g.run)*ease;
@@ -255,7 +255,7 @@ function prepare(T,a,model,opts){
  const mocap=globalThis.EGIMocap315;
  // Translational distance drives the full two-step cycle. Contact travel equals
  // the actual translation during stance, not the unscaled mocap foot curve.
- const stride=leg*(1.79+.83*g.run);
+ const stride=leg*(1.52+.98*g.run);
  g.stride=stride;const turnRelease=T.MathUtils.clamp((Math.abs(g.turn)-.65)/1.65,0,1);g.stance=.64-.225*g.run-turnRelease*(.03+.06*g.run);
  if(moving&&step>0&&!teleport){
   g.phaseAdvance=Math.min(step/stride,.85);g.phase=(g.phase+g.phaseAdvance)%1;
@@ -304,7 +304,7 @@ function apply(T,a,model,opts,targets,elbows){
    // smooth Hermite arc with matching endpoint velocity (no snap at crossover).
    const half=g.stride*D*.5;
    const z=contact?half-g.stride*ph:-half+2*half*smooth(u)-g.stride*(1-D)*u*(1-u)*(1-2*u);
-   const heel=.18*(1-g.run*.55),toe=.27*(1+g.run*.25);
+   const heel=.14-.06*g.run,toe=.21+.12*g.run;
    const pitch=(contact?(-heel*(1-smooth(u/.22))+toe*smooth((u-.76)/.24)):
     (toe*(1-smooth(u/.48))-heel*smooth((u-.62)/.38)))*g.blend;
    g.pitches[side]=pitch;
@@ -314,7 +314,7 @@ function apply(T,a,model,opts,targets,elbows){
    // Preserve natural foot spacing; excessive left/right motion in the
    // human capture was not suited to the short-legged cartoon proportions.
    target.x+=(i?-1:1)*m[0]*leg*.24*g.blend;
-   const lifter=contact?0:Math.pow(Math.sin(Math.PI*u),1.65)*(leg*(.15+.25*g.run));
+   const lifter=contact?0:Math.pow(Math.sin(Math.PI*u),1.65)*(leg*(.125+.275*g.run));
    const toeLength=leg*.235,heelLength=leg*.105,soleDepth=restAnkles[side].y;
    const rollLift=Math.max(0,Math.sin(Math.abs(pitch))*(pitch>0?toeLength:heelLength)-(1-Math.cos(pitch))*soleDepth);
    target.y+=lifter*g.blend+rollLift-(contact&&st.soles331?.[side]?.length ? .012*g.blend : 0);
@@ -337,7 +337,7 @@ function apply(T,a,model,opts,targets,elbows){
   // Actual measured pelvis oscillation and heel-strike flexion. Raise during
   // running flight, but never overextend the legs or sink into the ground.
   const rise=data[1]*leg*g.blend;
-  g.bob=T.MathUtils.clamp(Math.min(rise*.58+.025*g.run,verticalCap)-.018*g.blend,-.12,.075);
+  g.bob=T.MathUtils.clamp(Math.min(rise*.46+(.014+.017*g.run)*g.blend,verticalCap)-.009*g.blend,-.10,.075);
   st.root.position.set(st.baseX+shift.x,st.baseY+g.bob,st.baseZ+shift.z);st.root.updateMatrixWorld(true);
   const rotateRoot=(n,axis,angle)=>{const o=b[n];if(!o||!angle)return;const q=o.getWorldQuaternion(new T.Quaternion()),r=new T.Quaternion().setFromAxisAngle(axis.clone().applyQuaternion(rootQ),angle);o.quaternion.copy(o.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(r.multiply(q)));o.updateMatrixWorld(true)};
   rotateRoot('pelvis',rv(0,1,0),data[2]*g.blend*.82);
@@ -355,7 +355,11 @@ function apply(T,a,model,opts,targets,elbows){
  for(const [i,side] of ['R','L'].entries()){
   const upper='upperarm.'+side,lower='forearm.'+side,hand='hand.'+side,sign=i?1:-1;
   const S=pos(upper),oldE=pos(lower),oldW=pos(hand),L1=oldE.distanceTo(S),L2=oldW.distanceTo(oldE);
-  const palm=targets[i].clone(),back=elbows[i].clone().sub(palm).normalize();let W=palm.clone().addScaledVector(back,.065);
+  const palm=targets[i].clone(),back=elbows[i].clone().sub(palm).normalize();
+  // Solve the wrist with the intended palm axis before IK. Rotating the hand
+  // afterward displaced the actual grip relative to the cup handle.
+  const teaAxis=opts.teaGrip&&i===0?back.clone().negate().lerp(rv(.72,.58,.12).normalize(),.70*(opts.teaPeak||0)).normalize():null;
+  let W=teaAxis?palm.clone().addScaledVector(teaAxis,-.065):palm.clone().addScaledVector(back,.065);
   const axis=W.clone().sub(S),d=T.MathUtils.clamp(axis.length(),.05,L1+L2-.005);axis.normalize();
   W.copy(S).addScaledVector(axis,d);
   const pole=elbows[i].clone().sub(S),perp=pole.addScaledVector(axis,-pole.dot(axis));
@@ -385,7 +389,7 @@ function apply(T,a,model,opts,targets,elbows){
    W=E.clone().addScaledVector(newLower,L2);
    palm.copy(W).addScaledVector(newLower,.06);
   }
-  aim(upper,E.clone().sub(S));aim(lower,W.clone().sub(E));aim(hand,palm.clone().sub(W));
+  aim(upper,E.clone().sub(S));aim(lower,W.clone().sub(E));aim(hand,teaAxis||palm.clone().sub(W));
   if(swingArm){
    // Wrist pronation softened a little during the backswing, so open palms
    // do not face upward throughout the running cycle.

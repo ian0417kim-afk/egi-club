@@ -1,0 +1,66 @@
+{
+  "BRO": [
+    {
+      "seated": false,
+      "oldGripGap": 0.031603093368391975,
+      "newGripGap": 0,
+      "oldRimGap": 3.276277685396787e-08,
+      "newRimGap": 3.773495181603779e-08
+    },
+    {
+      "seated": true,
+      "oldGripGap": 0.031603093368391975,
+      "newGripGap": 0,
+      "oldRimGap": 3.276277685396787e-08,
+      "newRimGap": 3.773495181603779e-08
+    }
+  ],
+  "GO": [
+    {
+      "seated": false,
+      "oldGripGap": 0.03267290011456585,
+      "newGripGap": 0,
+      "oldRimGap": 0.014808981510486213,
+      "newRimGap": 0.013763598218263779
+    },
+    {
+      "seated": true,
+      "oldGripGap": 0.032672900114565855,
+      "newGripGap": 0,
+      "oldRimGap": 0.014808981510486268,
+      "newRimGap": 0.013763598218264436
+    }
+  ],
+  "MOON": [
+    {
+      "seated": false,
+      "oldGripGap": 0.030648897945464305,
+      "newGripGap": 0,
+      "oldRimGap": 0.00975094043824545,
+      "newRimGap": 0.00879696427891173
+    },
+    {
+      "seated": true,
+      "oldGripGap": 0.030648897945464305,
+      "newGripGap": 0,
+      "oldRimGap": 0.009750940438245474,
+      "newRimGap": 0.008796964278911709
+    }
+  ],
+  "JAY": [
+    {
+      "seated": false,
+      "oldGripGap": 0.038770668931686424,
+      "newGripGap": 0,
+      "oldRimGap": 0.016848013363678492,
+      "newRimGap": 0.0159395485529667
+    },
+    {
+      "seated": true,
+      "oldGripGap": 0.03877066893168636,
+      "newGripGap": 0,
+      "oldRimGap": 0.016848013363678613,
+      "newRimGap": 0.015939548552967198
+    }
+  ]
+}
