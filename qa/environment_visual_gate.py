@@ -34,7 +34,7 @@ with sync_playwright() as pw:
   p.wait_for_function('(r)=>room===r&&qaEnvKey===(r?"room:"+life.region+":"+r+(r==="market"?":"+marketDay311():""):String(life.region))&&!SceneSwap327.target',arg=kind,timeout=90000)
  capture('harbor-default')
  for x,kind in [(160,'shop'),(443,'market'),(747,'cafe')]:
-  p.evaluate('([x])=>{qaEnvPose(x,405,Math.PI);World3D.render()}',[x]);capture(kind+'-exterior')
+  p.evaluate('([x])=>{qaEnvPose(x,510,Math.PI);World3D.render()}',[x]);capture(kind+'-exterior')
   p.locator('[data-venue='+kind+']').evaluate('(e)=>e.click()');ready(kind);capture(kind+'-interior')
   p.locator('#goOut39').evaluate('(e)=>e.click()');ready(None)
  assert not errors and not shader and all(x['cash']==190000 for x in steps),(errors,shader,steps)
