@@ -8,7 +8,7 @@ out=Path(os.environ.get('EGI_QA_OUTPUT','/tmp/mobile-frame44'))/f'{lang}-{w}x{h}
 src=(root/'index.html').read_text()
 mark='R.render(S,C);Cove.capture(R.domElement);'
 assert src.count(mark)==1
-src=src.replace(mark,"""const qaKey=sceneKey()+':'+phase+':'+innerWidth+'x'+innerHeight;if(window.qaMobile?.key!==qaKey||window.qaMobile?.redraw){R.render(S,C);window.qaMobile={key:qaKey,calls:R.info.render.calls,triangles:R.info.render.triangles,canvas:[R.domElement.width,R.domElement.height],zoom:camDistance329,phase,fov:C.fov,hero:V(X(p.x),1.30,Z(p.y)).project(C).toArray(),head:V(X(p.x),1.75,Z(p.y)).project(C).toArray()};}Cove.capture(R.domElement);""")
+src=src.replace(mark,"""const qaKey=sceneKey()+':'+phase+':'+innerWidth+'x'+innerHeight;if(window.qaMobile?.key!==qaKey||window.qaMobile?.redraw){R.render(S,C);window.qaMobile={key:qaKey,calls:R.info.render.calls,triangles:R.info.render.triangles,canvas:[R.domElement.width,R.domElement.height],zoom:camDistance329,phase,fov:C.fov,hero:V(X(p.x),1.30,Z(p.y)).project(C).toArray(),head:V(X(p.x),1.75,Z(p.y)).project(C).toArray(),image:window.qaMobile?.redraw?R.domElement.toDataURL("image/jpeg",.91).split(",")[1]:null};}Cove.capture(R.domElement);""")
 steps=[];errors=[];shaders=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['EGI_QA_CHROME'],args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--in-process-gpu'])
@@ -23,13 +23,19 @@ with sync_playwright() as pw:
  p.add_init_script("localStorage.setItem('egi-online-disabled','1');if(!localStorage.getItem('egi-life-v4'))localStorage.setItem('egi-life-v4',JSON.stringify({cove:{quality36:'low',sound:false}}));")
  def wait(expr,ms=90000):p.wait_for_function(expr,timeout=ms)
  def tap(sel): 
-  a=p.locator(sel).first;print('TAP',sel,flush=True);a.tap(timeout=12000)
- def snap(label,selectors=(),shot=None):
+  a=p.locator(sel).first;print('TAP',sel,flush=True)
+  a.wait_for(state='visible',timeout=30000)
+  a.evaluate("(e)=>e.scrollIntoView({block:'nearest',inline:'nearest'})")
+  box=a.evaluate("e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);if(e.disabled||!t||!(e===t||e.contains(t)))throw Error('Unreachable touch '+e.id);return {x,y}}")
+  p.touchscreen.tap(box['x'],box['y'])
+ def snap(label,selectors=(),shot=False):
   if shot is None:shot=label in ("entry","rotated","landed","market")
   if shot and label!="entry":
    p.evaluate("()=>{if(window.qaMobile)qaMobile.redraw=true}")
    wait("()=>window.qaMobile&&!qaMobile.redraw")
   v=p.evaluate("""sels=>({size:[innerWidth,innerHeight],doc:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],visual:[visualViewport.width,visualViewport.height],phase,room,guide:Cove.guide,qa:window.qaMobile,buttons:sels.map(s=>{const e=document.querySelector(s);if(!e)return {s,missing:true};const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {s,text:e.innerText||e.value||'',bounds:[r.x,r.y,r.width,r.height].map(Math.round),disabled:e.disabled,hit:!!t&&(t===e||e.contains(t)),top:t?.id||t?.className?.toString(),scroll:[e.scrollWidth,e.clientWidth]}})})""",list(selectors))
+  if v.get('qa') and v['qa'].get('image'):
+   (out/(label+'-world.jpg')).write_bytes(base64.b64decode(v['qa'].pop('image')))
   steps.append({'label':label,**v});print(label,json.dumps(v,ensure_ascii=False),flush=True)
   if shot:p.screenshot(path=str(out/(label+'.jpg')),type='jpeg',quality=86,timeout=60000)
   return v
@@ -45,11 +51,11 @@ with sync_playwright() as pw:
   snap('walk',['#mUse','#mBag','#mMenuToggle','#mWave','#goal329'])
   action('mUse','mCast');wait("()=>phase==='sink'||phase==='bottom'")
   p.wait_for_timeout(750);p.evaluate("()=>qaMobile.redraw=true");wait("()=>qaMobile.key.includes(':sink:')&&!qaMobile.redraw")
-  v=snap('sink',['#mJerk','#depthInset329'],True)
+  v=snap('sink',['#mJerk','#depthInset329'],False)
   assert v['qa']['fov']==74 and abs(v['qa']['head'][0])<.74 and abs(v['qa']['hero'][0])<.74,v
   wait("()=>phase==='bite'");tap('#mHook');wait("()=>phase==='fight'")
   p.wait_for_timeout(800);p.evaluate("()=>qaMobile.redraw=true");wait("()=>qaMobile.key.includes(':fight:')&&!qaMobile.redraw")
-  v=snap('fight',['#mReel','#depthInset329'],True)
+  v=snap('fight',['#mReel','#depthInset329'],False)
   assert v['qa']['fov']==74 and abs(v['qa']['head'][0])<.74 and abs(v['qa']['hero'][0])<.74,v
   assert v['qa']['zoom']<10
   assert not errors and not shaders,(errors,shaders)

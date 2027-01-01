@@ -23,9 +23,13 @@ with sync_playwright() as pw:
  p.add_init_script("localStorage.setItem('egi-online-disabled','1');if(!localStorage.getItem('egi-life-v4'))localStorage.setItem('egi-life-v4',JSON.stringify({cove:{quality36:'low',sound:false}}));")
  def wait(expr,ms=90000):p.wait_for_function(expr,timeout=ms)
  def tap(sel): 
-  a=p.locator(sel).first;print('TAP',sel,flush=True);a.tap(timeout=12000)
+  a=p.locator(sel).first;print('TAP',sel,flush=True)
+  a.wait_for(state='visible',timeout=30000)
+  a.evaluate("(e)=>e.scrollIntoView({block:'nearest',inline:'nearest'})")
+  box=a.evaluate("""e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);if(e.disabled||!t||!(e===t||e.contains(t)))throw Error('Unreachable touch '+e.id+' '+t?.id);return {x,y}}""")
+  p.touchscreen.tap(box['x'],box['y'])
  def snap(label,selectors=(),shot=None):
-  if shot is None:shot=label in ("entry","rotated","landed","market")
+  if shot is None:shot=os.environ.get("EGI_QA_SCREENSHOTS")=="1" and label in ("entry","rotated","landed","market")
   if shot and label!="entry":
    p.evaluate("()=>{if(window.qaMobile)qaMobile.redraw=true}")
    wait("()=>window.qaMobile&&!qaMobile.redraw")
