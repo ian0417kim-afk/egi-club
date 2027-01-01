@@ -1,0 +1,726 @@
+{
+  "steps": [
+    {
+      "label": "entry",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            185,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "브로",
+          "bounds": [
+            12,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "고 할아버지",
+          "bounds": [
+            183,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "문 사장",
+          "bounds": [
+            183,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "제이",
+          "bounds": [
+            12,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "처음이라면 · 브로와 첫 낚시",
+          "bounds": [
+            12,
+            453,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "항구 들어가기\n→",
+          "bounds": [
+            12,
+            510,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "label": "walk",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#mUse",
+          "text": "캐스팅",
+          "bounds": [
+            264,
+            541,
+            86,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mUse",
+          "scroll": [
+            86,
+            86
+          ]
+        },
+        {
+          "s": "#mBag",
+          "text": "가방",
+          "bounds": [
+            46,
+            593,
+            41,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "[object SVGAnimatedString]",
+          "scroll": [
+            41,
+            41
+          ]
+        },
+        {
+          "s": "#mMenuToggle",
+          "text": "메뉴",
+          "bounds": [
+            273,
+            593,
+            41,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "[object SVGAnimatedString]",
+          "scroll": [
+            41,
+            41
+          ]
+        },
+        {
+          "s": "#mWave",
+          "text": "인사",
+          "bounds": [
+            218,
+            549,
+            42,
+            40
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mWave",
+          "scroll": [
+            40,
+            40
+          ]
+        },
+        {
+          "s": "#goal329",
+          "text": "첫 무늬오징어 0 / 1\n1. 바다를 보고 캐스팅",
+          "bounds": [
+            23,
+            133,
+            116,
+            35
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            116,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "label": "rotated",
+      "size": [
+        640,
+        360
+      ],
+      "doc": [
+        640,
+        360
+      ],
+      "visual": [
+        640,
+        360
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:idle:640x360",
+        "calls": 421,
+        "triangles": 422737,
+        "canvas": [
+          512,
+          288
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#mUse",
+          "text": "캐스팅",
+          "bounds": [
+            544,
+            230,
+            86,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mUse",
+          "scroll": [
+            86,
+            86
+          ]
+        },
+        {
+          "s": "#mMenuToggle",
+          "text": "메뉴",
+          "bounds": [
+            595,
+            308,
+            45,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "[object SVGAnimatedString]",
+          "scroll": [
+            45,
+            45
+          ]
+        },
+        {
+          "s": "#goal329",
+          "text": "첫 무늬오징어 0 / 1\n1. 바다를 보고 캐스팅",
+          "bounds": [
+            23,
+            88,
+            107,
+            34
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            107,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "label": "sink",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "sink",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:sink:360x640",
+        "calls": 182,
+        "triangles": 402453,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "sink"
+      },
+      "buttons": [
+        {
+          "s": "#mJerk",
+          "text": "중 샤크리",
+          "bounds": [
+            10,
+            536,
+            109,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mJerk",
+          "scroll": [
+            107,
+            107
+          ]
+        },
+        {
+          "s": "#depthInset329",
+          "text": "에기 수심\n0.0 m\n0m\n4m\n폴링",
+          "bounds": [
+            226,
+            130,
+            126,
+            157
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            124,
+            124
+          ]
+        },
+        {
+          "s": "#mRecover",
+          "text": "회수",
+          "bounds": [
+            125,
+            536,
+            109,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mRecover",
+          "scroll": [
+            107,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "label": "bite",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "bite",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:bite:360x640",
+        "calls": 184,
+        "triangles": 402957,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "bite"
+      },
+      "buttons": [
+        {
+          "s": "#mHook",
+          "text": "챔질",
+          "bounds": [
+            10,
+            536,
+            109,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mHook",
+          "scroll": [
+            107,
+            107
+          ]
+        },
+        {
+          "s": "#depthInset329",
+          "text": "에기 수심\n2.9 m\n0m\n4m\n입질",
+          "bounds": [
+            226,
+            130,
+            126,
+            157
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            124,
+            124
+          ]
+        }
+      ]
+    },
+    {
+      "label": "fight",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "fight",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:fight:360x640",
+        "calls": 182,
+        "triangles": 402885,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "fight"
+      },
+      "buttons": [
+        {
+          "s": "#mReel",
+          "text": "릴링",
+          "bounds": [
+            10,
+            536,
+            109,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mReel",
+          "scroll": [
+            107,
+            107
+          ]
+        },
+        {
+          "s": "#depthInset329",
+          "text": "에기 수심\n2.9 m\n0m\n4m\n파이팅",
+          "bounds": [
+            226,
+            130,
+            126,
+            157
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            124,
+            124
+          ]
+        }
+      ]
+    },
+    {
+      "label": "landing",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "landing",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:landing:360x640",
+        "calls": 169,
+        "triangles": 411505,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "landing"
+      },
+      "buttons": [
+        {
+          "s": "#lift",
+          "text": "갸프 없이 랜딩",
+          "bounds": [
+            184,
+            569,
+            145,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "lift",
+          "scroll": [
+            143,
+            143
+          ]
+        }
+      ]
+    },
+    {
+      "label": "landed",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "landed",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:landed:360x640",
+        "calls": 148,
+        "triangles": 408203,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "landed"
+      },
+      "buttons": [
+        {
+          "s": "#shime",
+          "text": "당수 시메 (맨손)",
+          "bounds": [
+            25,
+            594,
+            152,
+            44
+          ],
+          "disabled": false,
+          "hit": false,
+          "top": "modal",
+          "scroll": [
+            152,
+            152
+          ]
+        },
+        {
+          "s": "#keep",
+          "text": "쿨러에 담기",
+          "bounds": [
+            25,
+            645,
+            310,
+            44
+          ],
+          "disabled": true,
+          "hit": false,
+          "top": null,
+          "scroll": [
+            308,
+            308
+          ]
+        },
+        {
+          "s": "#release",
+          "text": "방생하기",
+          "bounds": [
+            184,
+            594,
+            152,
+            44
+          ],
+          "disabled": false,
+          "hit": false,
+          "top": "modal",
+          "scroll": [
+            150,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "label": "failure",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "landed",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:landed:360x640",
+        "calls": 148,
+        "triangles": 408203,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.5,
+        "phase": "landed"
+      },
+      "buttons": []
+    }
+  ],
+  "errors": [],
+  "shaders": []
+}
