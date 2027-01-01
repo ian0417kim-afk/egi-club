@@ -1,0 +1,402 @@
+{
+  "steps": [
+    {
+      "label": "entry",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            184,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "",
+          "bounds": [
+            12,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "",
+          "bounds": [
+            183,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "",
+          "bounds": [
+            183,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "",
+          "bounds": [
+            12,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "はじめてなら・ブロと初エギング",
+          "bounds": [
+            12,
+            464,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "→",
+          "bounds": [
+            12,
+            521,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "label": "walk",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": true,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#mUse",
+          "text": "キャスト",
+          "bounds": [
+            264,
+            530,
+            86,
+            48
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mUse",
+          "scroll": [
+            86,
+            86
+          ]
+        },
+        {
+          "s": "#mBag",
+          "text": "",
+          "bounds": [
+            46,
+            582,
+            41,
+            55
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "[object SVGAnimatedString]",
+          "scroll": [
+            41,
+            41
+          ]
+        },
+        {
+          "s": "#mMenuToggle",
+          "text": "",
+          "bounds": [
+            273,
+            582,
+            41,
+            55
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            41,
+            41
+          ]
+        },
+        {
+          "s": "#mWave",
+          "text": "",
+          "bounds": [
+            218,
+            538,
+            42,
+            40
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "mWave",
+          "scroll": [
+            40,
+            40
+          ]
+        },
+        {
+          "s": "#goal329",
+          "text": "初アオリイカ 0 / 1\n1. 海を向いてキャスト",
+          "bounds": [
+            23,
+            133,
+            117,
+            35
+          ],
+          "disabled": null,
+          "hit": false,
+          "top": "world3d",
+          "scroll": [
+            117,
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "label": "sell",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": "market",
+      "guide": false,
+      "qa": {
+        "key": "room:0:market:20819:idle:360x640",
+        "calls": 141,
+        "triangles": 186955,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 8.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#sell",
+          "text": "",
+          "bounds": [
+            39,
+            434,
+            282,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "sell",
+          "scroll": [
+            282,
+            282
+          ]
+        },
+        {
+          "s": "#marketClose311",
+          "text": "",
+          "bounds": [
+            272,
+            -136,
+            64,
+            44
+          ],
+          "disabled": false,
+          "hit": false,
+          "top": null,
+          "scroll": [
+            62,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "label": "market-exit",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 380,
+        "triangles": 420802,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#mMenuToggle",
+          "text": "",
+          "bounds": [
+            273,
+            582,
+            41,
+            55
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            41,
+            41
+          ]
+        },
+        {
+          "s": "#mBag",
+          "text": "",
+          "bounds": [
+            46,
+            582,
+            41,
+            55
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "[object SVGAnimatedString]",
+          "scroll": [
+            41,
+            41
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "shaders": []
+}
