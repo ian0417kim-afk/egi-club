@@ -1,0 +1,13 @@
+{
+  "avatars": {
+    "BRO": 30,
+    "GO": 30,
+    "MOON": 30,
+    "JAY": 30
+  },
+  "checks": 120,
+  "legacyVisible": 0,
+  "allShadersRunnable": true,
+  "pageErrors": [],
+  "cashPreserved": true
+}

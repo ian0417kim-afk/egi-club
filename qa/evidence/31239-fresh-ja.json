@@ -1,0 +1,237 @@
+{
+  "steps": [
+    {
+      "step": "fresh",
+      "phase": "idle",
+      "room": null,
+      "at": {
+        "x": 320,
+        "y": 414
+      },
+      "walk": 1,
+      "cash": 0,
+      "loan": true,
+      "qty": 0,
+      "guide": true,
+      "learned": false,
+      "stock": 0,
+      "diary": 0,
+      "progress": 0,
+      "t": 0.9665999999999989,
+      "modal": false,
+      "status": "목적지로 이동 중."
+    },
+    {
+      "step": "bite",
+      "phase": "bite",
+      "room": null,
+      "at": {
+        "x": 363.22220105920627,
+        "y": 402.474079717545
+      },
+      "walk": 0,
+      "cash": 0,
+      "loan": true,
+      "qty": 0,
+      "guide": true,
+      "learned": false,
+      "stock": 0,
+      "diary": 0,
+      "progress": 0,
+      "t": 9.249800000000002,
+      "modal": false,
+      "status": "툭! 줄이 움직였어요."
+    },
+    {
+      "step": "landed",
+      "phase": "landed",
+      "room": null,
+      "at": {
+        "x": 363.22220105920627,
+        "y": 402.474079717545
+      },
+      "walk": 0,
+      "cash": 350,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 1,
+      "t": 12.083200000000028,
+      "modal": true,
+      "status": "무늬오징어를 만났어요."
+    },
+    {
+      "step": "kept",
+      "phase": "idle",
+      "room": null,
+      "at": {
+        "x": 363.22220105920627,
+        "y": 402.474079717545
+      },
+      "walk": 0,
+      "cash": 350,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 1,
+      "diary": 1,
+      "progress": 0,
+      "t": 14.016400000000035,
+      "modal": false,
+      "status": "시메 후 쿨러에 담았어요."
+    },
+    {
+      "step": "market entered",
+      "phase": "idle",
+      "room": "market",
+      "at": {
+        "x": 480,
+        "y": 500
+      },
+      "walk": 0,
+      "cash": 350,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 1,
+      "diary": 1,
+      "progress": 0,
+      "t": 18.93280000000007,
+      "modal": false,
+      "status": "수산시장에 들어왔어요."
+    },
+    {
+      "step": "sold",
+      "phase": "idle",
+      "room": "market",
+      "at": {
+        "x": 480,
+        "y": 262.34099999999916
+      },
+      "walk": 0,
+      "cash": 16626,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 24.48260000000013,
+      "modal": true,
+      "status": "1마리 · 0.52 kg 판매 완료 · +16,276 SEA"
+    },
+    {
+      "step": "market exited",
+      "phase": "idle",
+      "room": null,
+      "at": {
+        "x": 443,
+        "y": 405
+      },
+      "walk": 0,
+      "cash": 16626,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 25.532600000000144,
+      "modal": false,
+      "status": "다시 바다로 나왔어요."
+    },
+    {
+      "step": "shop entered",
+      "phase": "idle",
+      "room": "shop",
+      "at": {
+        "x": 480,
+        "y": 500
+      },
+      "walk": 0,
+      "cash": 16626,
+      "loan": true,
+      "qty": 0,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 38.949299999999866,
+      "modal": false,
+      "status": "히트피싱클럽에 들어왔어요."
+    },
+    {
+      "step": "bought",
+      "phase": "idle",
+      "room": "shop",
+      "at": {
+        "x": 739.0038175025986,
+        "y": 250.91198330112215
+      },
+      "walk": 0,
+      "cash": 12126,
+      "loan": false,
+      "qty": 1,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 47.46569999999951,
+      "modal": true,
+      "status": "에기 1개 구입 완료 · 잔액 12,126 SEA"
+    },
+    {
+      "step": "plot selected purchase locked",
+      "phase": "idle",
+      "room": null,
+      "at": {
+        "x": 160,
+        "y": 405
+      },
+      "walk": 0,
+      "cash": 12126,
+      "loan": false,
+      "qty": 1,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 48.31569999999948,
+      "modal": true,
+      "status": "다시 바다로 나왔어요."
+    },
+    {
+      "step": "reload preserved",
+      "phase": "idle",
+      "room": null,
+      "at": {
+        "x": 160,
+        "y": 405
+      },
+      "walk": 0,
+      "cash": 12126,
+      "loan": false,
+      "qty": 1,
+      "guide": false,
+      "learned": true,
+      "stock": 0,
+      "diary": 1,
+      "progress": 0,
+      "t": 0.9167000000000007,
+      "modal": false,
+      "status": "도두항 · 마지막 위치"
+    }
+  ],
+  "errors": [],
+  "shaders": []
+}
