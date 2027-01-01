@@ -9,3 +9,10 @@ export function getDatabase(app){const db=d.getDatabase(app);if(!connectedD.has(
 const cred=()=>a.GoogleAuthProvider.credential(JSON.stringify({sub:'egi-identity-qa',email:'synthetic@example.invalid',email_verified:true}));
 export async function linkWithPopup(user){if(globalThis.__qaCancelGoogle){globalThis.__qaCancelGoogle=false;throw Object.assign(Error('cancel'),{code:'auth/popup-closed-by-user'})}return a.linkWithCredential(user,cred())}
 export async function signInWithPopup(auth){if(globalThis.__qaCancelGoogle){globalThis.__qaCancelGoogle=false;throw Object.assign(Error('cancel'),{code:'auth/popup-closed-by-user'})}return a.signInWithCredential(auth,cred())}
+// Synthetic failure injection for browser handoff regression only.
+export async function updateCurrentUser(auth,user){
+ const fault=globalThis.__qaIdentityFault;globalThis.__qaIdentityFault=null;
+ if(fault==='before')throw Error('QA interrupted before auth switch');
+ await a.updateCurrentUser(auth,user);
+ if(fault==='after')throw Error('QA interrupted after auth switch');
+}

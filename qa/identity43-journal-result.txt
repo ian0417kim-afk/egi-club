@@ -15,4 +15,13 @@ PASS cross-tab stale profile cannot start new transition
 PASS corrupt journal remains blocked rather than discarded
 PASS binding with third identity refuses
 PASS after partial target write, authenticated source rollback restores original
-RESULT 17 cases passed
+PASS logout needs confirmed active bound identity
+PASS cancel before signout retains record
+PASS logout removes private records only after signout
+PASS interrupted logout resumes egi-life-v4
+PASS interrupted logout resumes egi-v3-diary
+PASS interrupted logout resumes egi-location-16
+PASS interrupted logout resumes egi-before33
+PASS interrupted logout resumes egi-cloud-account38
+PASS interrupted logout resumes egi-identity-transition43
+RESULT 26 cases passed
