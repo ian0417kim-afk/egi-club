@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
 import json,os,sys,base64
-root=Path(__file__).resolve().parents[1];device=sys.argv[1] if len(sys.argv)>1 else 'pc';mobile=device=='mobile';style=sys.argv[2] if len(sys.argv)>2 else 'modern'
+root=Path(__file__).resolve().parents[1];device=sys.argv[1] if len(sys.argv)>1 else 'pc';mobile=device in ('mobile','portrait');portrait=device=='portrait';style=sys.argv[2] if len(sys.argv)>2 else 'modern'
 out=Path(os.environ.get('EGI_QA_OUTPUT','/tmp/egi-home'))/('home-'+device+'-'+style);out.mkdir(parents=True,exist_ok=True)
 src=(root/'index.html').read_text()
 main='R.render(S,C);Cove.capture(R.domElement);';road='R.render(S,C);return projectLabel(anchor);';tea='const drink316=HomeTea316.sample();'
@@ -14,7 +14,7 @@ src=src.replace(tea,"""const drink316=HomeTea316.sample();window.qaTeaActive=!!d
 profile={'nickname':'HomeQA','cash':190000,'region':2,'regionId':'aewol','avatarC3':'BRO','avatar43':'male','rigReady':True,'cove':{'quality36':'low','sound':False},'owned':['rod0','r0','bike','boot1'],'eq':{'rod':'rod0','reel':'r0','boot':'boot1'},'egiStock':{'egi1':3},'village39':{'version':1,'regions':{'aewol':{'seconds':3600,'greets':8}},'home':{'region':'aewol','stage':'built','step':6,'plot':2,'style':style,'plan311':style,'roof':{'basalt':'teal','white':'red','modern':'sand'}[style],'lock311':True,'code311':'4321'}}}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['EGI_QA_CHROME'],args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--in-process-gpu'])
- p=b.new_page(viewport={'width':844 if mobile else 900,'height':390 if mobile else 560},locale='ja-JP' if mobile else 'ko-KR',is_mobile=mobile,has_touch=mobile)
+ p=b.new_page(viewport={'width':390 if portrait else 844 if mobile else 900,'height':844 if portrait else 390 if mobile else 560},locale='ja-JP' if mobile else 'ko-KR',is_mobile=mobile,has_touch=mobile)
  errors=[];shader=[];steps=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:shader.append(m.text[:600]) if m.type=='error' and ('Shader' in m.text or 'WebGL' in m.text) else None)
  def route(r):
@@ -51,6 +51,17 @@ with sync_playwright() as pw:
  def view(label):
   v=p.evaluate('()=>qaHomeShot()');(out/(label+'.jpg')).write_bytes(base64.b64decode(v.pop('image')));print('VIEW',label,json.dumps(v),flush=True);return v
  views={'entry':view('interior')}
+ if portrait:
+  assert views['entry']['fov']==76,views['entry']
+  initial=views['entry']['zoom']
+  click('#indoorZoomOut56');wait(f"()=>World3D.zoom>{initial}");views['zoomOut']=view('zoom-out')
+  click('#indoorZoomIn56');wait(f"()=>Math.abs(World3D.zoom-{initial})<.01")
+  # Dispatch touch pointer events through the actual canvas controller.
+  p.locator('#world3d').evaluate("""el=>{const r=el.getBoundingClientRect(),x=r.left+r.width*.5,y=r.top+r.height*.45;for(const [type,dx] of [['pointerdown',0],['pointermove',90],['pointerup',90]])el.dispatchEvent(new PointerEvent(type,{pointerId:77,pointerType:'touch',clientX:x+dx,clientY:y,bubbles:true,cancelable:true,button:0,isPrimary:true}));}""")
+  p.wait_for_timeout(500);views['orbit']=view('orbit');assert abs(views['orbit']['orbit']-views['entry']['orbit'])>.15
+  click('#indoorReset56');p.wait_for_timeout(500);views['reset']=view('reset')
+  assert abs(views['reset']['zoom']-initial)<.01
+  for k,v in views.items(): assert .10<v['hero'][0]<.90 and .12<v['hero'][1]<.90,(k,v)
  costs=p.evaluate("()=>Object.fromEntries(['basalt','white','modern'].map(k=>[k,House45.costFor({plan311:k})]))")
  assert costs=={'basalt':80000,'white':100000,'modern':140000},costs
  print('PLAN COSTS',costs,flush=True)

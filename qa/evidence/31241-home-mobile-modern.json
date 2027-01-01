@@ -1,0 +1,420 @@
+{
+  "steps": [
+    {
+      "label": "owned plot",
+      "room": null,
+      "foot": true,
+      "p": {
+        "x": 480,
+        "y": 877.2051575648823
+      },
+      "loc": {
+        "s": 195.18181818181796,
+        "x": 37.32119623521682,
+        "d": 73.00000000000003
+      },
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "boot1",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "entered correct PIN",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "boot1",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "stored equipped boots",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [
+        "boot1"
+      ],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "retrieved boots",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "stored egi",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 2,
+      "homeEgi": 1,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "retrieved egi",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "tea action ended after movement",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 538.2259427216009,
+        "y": 286.89454239574366
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "returned to owned plot",
+      "room": null,
+      "foot": true,
+      "p": {
+        "x": 480,
+        "y": 877.2051575648823
+      },
+      "loc": {
+        "s": 195.18181818181796,
+        "x": 37.32119623521682,
+        "d": 73.00000000000003
+      },
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "views": {
+    "entry": {
+      "camera": [
+        -6.336872547637125e-16,
+        5.665915380425991,
+        7.404649116307741
+      ],
+      "look": [
+        3.91886975727153e-17,
+        1.3,
+        1.9102000000000003
+      ],
+      "fov": 60,
+      "zoom": 6.55,
+      "orbit": 3.141592653589793,
+      "tilt": 0.66,
+      "floor": [
+        [
+          0.38411544676790177,
+          0.36942578874421195
+        ],
+        [
+          0.6158845532320982,
+          0.36942578874421195
+        ],
+        [
+          0.2302118692591193,
+          1.1099264274075777
+        ],
+        [
+          0.7697881307408808,
+          1.1099264274075775
+        ]
+      ],
+      "hero": [
+        0.5,
+        0.7559224354387126
+      ],
+      "calls": 95
+    },
+    "kitchen": {
+      "camera": [
+        0.4483397589563259,
+        5.665915380425991,
+        6.279637203990858
+      ],
+      "look": [
+        0.44833975895632655,
+        1.3,
+        0.785188087683117
+      ],
+      "fov": 60,
+      "zoom": 6.55,
+      "orbit": 3.141592653589793,
+      "tilt": 0.66,
+      "floor": [
+        [
+          0.3569436311610884,
+          0.41683256789365164
+        ],
+        [
+          0.6084185218699474,
+          0.4168325678936516
+        ],
+        [
+          0.12456004865577441,
+          1.3995747554949358
+        ],
+        [
+          0.784535703695243,
+          1.3995747554949354
+        ]
+      ],
+      "hero": [
+        0.5766688891645306,
+        0.4005850833603227
+      ],
+      "calls": 86
+    }
+  },
+  "teaFrames": [
+    {
+      "q": 0.020099999999860303,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.108,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.1440999999998603,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.17189999999990688,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.21219999999995343,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.24369999999995343,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.29439999999990685,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.3413999999999069,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.433,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.463,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.5922999999998138,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.6893999999999069,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.7515999999998603,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.828,
+      "peak": 0.002843478737997239,
+      "visible": true
+    },
+    {
+      "q": 0.8746999999999534,
+      "peak": 0.019523425999976328,
+      "visible": true
+    },
+    {
+      "q": 0.9520999999998603,
+      "peak": 0.07602938199986914,
+      "visible": true
+    },
+    {
+      "q": 1.0015999999998604,
+      "peak": 0.12804915199983816,
+      "visible": true
+    },
+    {
+      "q": 1.0531999999999535,
+      "peak": 0.19291114192586323,
+      "visible": true
+    },
+    {
+      "q": 1.1280999999998602,
+      "peak": 0.3018028435087004,
+      "visible": true
+    },
+    {
+      "q": 1.146,
+      "peak": 0.3297527133058983,
+      "visible": true
+    },
+    {
+      "q": 1.183,
+      "peak": 0.38915847187928676,
+      "visible": true
+    },
+    {
+      "q": 1.2425,
+      "peak": 0.48750115740740724,
+      "visible": true
+    },
+    {
+      "q": 1.383,
+      "peak": 0.7152122441700959,
+      "visible": true
+    },
+    {
+      "q": 1.586899999999907,
+      "peak": 0.9565927505925244,
+      "visible": true
+    },
+    {
+      "q": 1.668,
+      "peak": 0.996297305898491,
+      "visible": true
+    },
+    {
+      "q": 1.7456999999999534,
+      "peak": 1,
+      "visible": true
+    }
+  ]
+}
