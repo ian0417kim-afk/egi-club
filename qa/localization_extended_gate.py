@@ -49,6 +49,29 @@ with sync_playwright() as pw:
  p.evaluate("()=>profile()");snapshot('profile');p.evaluate('close()')
  p.evaluate("()=>inventory(true,'전체')");snapshot('catalog');p.evaluate('close()')
  p.evaluate("()=>Coast13.show()");snapshot('travel');p.evaluate('close()')
+ # Native confirm() cannot be translated by DOM mutation. Exercise exactly
+ # the wrapper used by the game, dismiss every dialog, and preserve Korean.
+ confirmCases=[
+ '닉네임, 장비, 잔액, 조행일지를 모두 삭제할까요? 되돌릴 수 없습니다.',
+ '중도 귀항할까요? 출항비는 반환되지 않고 기존 조과는 유지됩니다.',
+ '차단한 모든 사람의 새 편지를 다시 받을까요?',
+ '선택한 파일을 현재 기록으로 갱신할까요?',
+ '터파기 단계에 8,000 SEA를 사용할까요?',
+ '조행 2건 · 885000 SEA 기록으로 교체할까요? 현재 기록은 이 기기에 한 번 보관해요.',
+ '2027. 1. 1. 오전 11:00:00 (한국 시간) 저장본을 이 기기 기록으로 교체할까요? 이전 기록이 필요하면 취소 후 먼저 불러오세요.'
+ ]
+ observed=[]
+ def dismiss(d):observed.append(d.message);d.dismiss()
+ p.on('dialog',dismiss)
+ for msg in confirmCases:assert p.evaluate('msg=>confirmLocale342(msg)',msg)==False
+ assert len(observed)==len(confirmCases)
+ if lang=='ja':assert all(not any('가'<=c<='힣' for c in v) and '？' in v for v in observed),observed
+ else:assert observed==confirmCases
+ print('confirmed native dialog language',json.dumps(observed,ensure_ascii=False),flush=True)
+ results.append({'step':'native-confirm','messages':observed})
+ if lang=='ja':
+  leaks=[{'step':x['step'],**n} for x in results if 'hangul' in x for n in x['hangul'] if not (n['k']=='option' and n['v']=='한국어' and n['id'].startswith('locale'))]
+  assert not leaks,leaks
  greetings=[]
  result={'device':device,'lang':lang,'greetingOptions':len(greetings),'steps':results,'errors':errors,'shader':shader,'blockedHosts':sorted(blocked)}
  (out/(lang+'-'+device+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2))

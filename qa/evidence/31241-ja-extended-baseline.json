@@ -1,0 +1,299 @@
+{
+  "device": "mobile",
+  "lang": "ja",
+  "greetingOptions": 0,
+  "steps": [
+    {
+      "step": "entry",
+      "hangul": [
+        {
+          "v": "한국어",
+          "id": "localePicker54Select",
+          "cls": "",
+          "k": "option"
+        }
+      ]
+    },
+    {
+      "step": "village-home",
+      "hangul": [
+        {
+          "v": "“바다와 길은 모두의 것. 이웃들과 친해진 뒤 집을 지어 보게.”",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "활동 60분 · 인사 8회",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "안전 감점 0점 · 운전 0점",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "충돌 감점 0점 · 차도 방해 0점",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "납부 0 / 80,000 SEA · 잔액 190,000 SEA",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "1. 터파기",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "2. 기초 공사",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "3. 골조·벽체",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "4. 지붕 공사",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "5. 창호 공사",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "6. 마감 공사",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "건축 양식",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "터파기 시작 · 8,000 SEA",
+          "id": "v39Build",
+          "cls": "primary",
+          "k": "text"
+        },
+        {
+          "v": "マイホーム · 0 / 6단계 완료",
+          "id": "",
+          "cls": "localeText54",
+          "k": "pseudo"
+        },
+        {
+          "v": "다음 공사 · 掘削",
+          "id": "",
+          "cls": "localeText54",
+          "k": "pseudo"
+        }
+      ]
+    },
+    {
+      "step": "elder-guide-0",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-1",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-2",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-3",
+      "hangul": []
+    },
+    {
+      "step": "contest",
+      "hangul": [
+        {
+          "v": "EGI CLUB / 지역 대회",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "운영 예정 · 1월 2일 (토) 12:00 ~ (토) 13:00 (한국 시간)",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "涯月港 · 한담 해안 낚시대회",
+          "id": "",
+          "cls": "localeText54",
+          "k": "pseudo"
+        }
+      ]
+    },
+    {
+      "step": "profile",
+      "hangul": [
+        {
+          "v": "한국어",
+          "id": "localeProfile54Select",
+          "cls": "",
+          "k": "option"
+        }
+      ]
+    },
+    {
+      "step": "catalog",
+      "hangul": [
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        },
+        {
+          "v": "스타일",
+          "id": "",
+          "cls": "catalog-kicker61",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "travel",
+      "hangul": [
+        {
+          "v": "350,000 SEA · 무료 대여",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "대여",
+          "id": "",
+          "cls": "primary",
+          "k": "text"
+        },
+        {
+          "v": "4,500,000 SEA · 12,000 SEA/회 대여",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "대여",
+          "id": "",
+          "cls": "primary",
+          "k": "text"
+        },
+        {
+          "v": "6,200,000 SEA · 16,000 SEA/회 대여",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "대여",
+          "id": "",
+          "cls": "primary",
+          "k": "text"
+        },
+        {
+          "v": "8,500,000 SEA · 20,000 SEA/회 대여",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "대여",
+          "id": "",
+          "cls": "primary",
+          "k": "text"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "blockedHosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com"
+  ]
+}
