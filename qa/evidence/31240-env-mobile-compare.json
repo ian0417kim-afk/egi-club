@@ -1,0 +1,74 @@
+{
+  "harbor-default": {
+    "callsBefore": 458,
+    "callsAfter": 458,
+    "trianglesBefore": 426895,
+    "trianglesAfter": 426895,
+    "texturesBefore": 128,
+    "texturesAfter": 128,
+    "labels": []
+  },
+  "shop-exterior": {
+    "callsBefore": 475,
+    "callsAfter": 475,
+    "trianglesBefore": 451007,
+    "trianglesAfter": 451007,
+    "texturesBefore": 143,
+    "texturesAfter": 143,
+    "labels": []
+  },
+  "shop-interior": {
+    "callsBefore": 379,
+    "callsAfter": 311,
+    "trianglesBefore": 277347,
+    "trianglesAfter": 277447,
+    "texturesBefore": 87,
+    "texturesAfter": 88,
+    "labels": [
+      "ロッド・リール",
+      "エギ・用品"
+    ]
+  },
+  "market-exterior": {
+    "callsBefore": 569,
+    "callsAfter": 569,
+    "trianglesBefore": 458953,
+    "trianglesAfter": 458953,
+    "texturesBefore": 167,
+    "texturesAfter": 167,
+    "labels": []
+  },
+  "market-interior": {
+    "callsBefore": 274,
+    "callsAfter": 206,
+    "trianglesBefore": 172492,
+    "trianglesAfter": 172592,
+    "texturesBefore": 102,
+    "texturesAfter": 99,
+    "labels": [
+      "鮮魚・冷蔵",
+      "計量・買取"
+    ]
+  },
+  "cafe-exterior": {
+    "callsBefore": 459,
+    "callsAfter": 459,
+    "trianglesBefore": 448485,
+    "trianglesAfter": 448485,
+    "texturesBefore": 163,
+    "texturesAfter": 163,
+    "labels": []
+  },
+  "cafe-interior": {
+    "callsBefore": 306,
+    "callsAfter": 238,
+    "trianglesBefore": 172319,
+    "trianglesAfter": 172419,
+    "texturesBefore": 123,
+    "texturesAfter": 124,
+    "labels": [
+      "済州みかん",
+      "コーヒー・休憩"
+    ]
+  }
+}
