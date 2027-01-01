@@ -1,0 +1,1 @@
+{"rules":{"beta5":{"saves":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid",".validate":"newData.hasChildren(['body','ts','rev']) && newData.child('body').isString() && newData.child('ts').isNumber() && newData.child('rev').isNumber()"}}}}}
