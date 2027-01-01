@@ -3352,7 +3352,13 @@ const World3D=(()=>{
     look.x=px+(look.x-px)*Math.min(1,exteriorBoom328*length/2);look.z=pz+(look.z-pz)*Math.min(1,exteriorBoom328*length/2);
   }
  }
- function occlusion(cam,look){for(const b of blockers){if(!b.wall){b.obj.visible=true;continue}let hit=false;for(let j=1;j<=24;j++){const f=j/24,x=look.x+(cam.x-look.x)*f,z=look.z+(cam.z-look.z)*f,y=look.y+(cam.y-look.y)*f;if(Math.abs(x-b.x)<b.w/2+.22&&Math.abs(z-b.z)<b.d/2+.22&&y<b.h+.3){hit=true;break}}b.obj.visible=!hit}}
+ function occlusion(cam,look){for(const b of blockers){if(!b.wall){b.obj.visible=true;continue}
+ // A roofless home is a cutaway: walls on the camera's outside-facing
+ // sides must not mask the avatar near the doorway or furniture. Stores
+ // keep their normal ray-based occlusion.
+ if(room==='home'){const [hx,hy,hw,hh]=HOME_RECT311,cx=X(hx+hw/2),cz=Z(hy+hh/2),facing=b.w>b.d?(b.z-cz)*(cam.z-b.z)>0:(b.x-cx)*(cam.x-b.x)>0;
+ if(facing){b.obj.visible=false;continue;}}
+ let hit=false;for(let j=1;j<=24;j++){const f=j/24,x=look.x+(cam.x-look.x)*f,z=look.z+(cam.z-look.z)*f,y=look.y+(cam.y-look.y)*f;if(Math.abs(x-b.x)<b.w/2+.22&&Math.abs(z-b.z)<b.d/2+.22&&y<b.h+.3){hit=true;break}}b.obj.visible=!hit}}
  // Foreground occlusion 329. The small, per-lamp mesh list deliberately excludes
  // buildings and static merged port/terrain meshes. Each registered material is
  // private to that lamp, so a single obstruction cannot fade the entire scene.
