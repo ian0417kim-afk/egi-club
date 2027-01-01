@@ -1,0 +1,46 @@
+{
+  "steps": [
+    {
+      "name": "market-interior",
+      "calls": 198,
+      "triangles": 172496,
+      "textures": 48,
+      "geometries": 248,
+      "camera": [
+        -9.627601615374606e-16,
+        4.609103559510755,
+        14.511533318894653
+      ],
+      "key": "room:2:market:20819",
+      "labels": [
+        "선어 · 냉장",
+        "계량 · 매입"
+      ],
+      "batched": 13,
+      "room": "market",
+      "cash": 190000
+    },
+    {
+      "name": "cafe-interior",
+      "calls": 230,
+      "triangles": 172323,
+      "textures": 66,
+      "geometries": 284,
+      "camera": [
+        -9.627601615374606e-16,
+        4.609103559510755,
+        14.511533318894653
+      ],
+      "key": "room:2:cafe",
+      "labels": [
+        "제주 감귤",
+        "커피 · 휴식"
+      ],
+      "batched": 13,
+      "room": "cafe",
+      "cash": 190000
+    }
+  ],
+  "errors": [],
+  "shader": []
+}

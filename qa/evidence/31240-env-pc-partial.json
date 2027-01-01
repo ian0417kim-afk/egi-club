@@ -1,0 +1,77 @@
+{
+  "steps": [
+    {
+      "name": "harbor-default",
+      "calls": 457,
+      "triangles": 426725,
+      "textures": 128,
+      "geometries": 641,
+      "camera": [
+        -26.099064485747178,
+        12.063312147149583,
+        11.538635413191503
+      ],
+      "key": "2",
+      "labels": [],
+      "batched": 0,
+      "room": null,
+      "cash": 190000
+    },
+    {
+      "name": "shop-exterior",
+      "calls": 408,
+      "triangles": 423323,
+      "textures": 143,
+      "geometries": 692,
+      "camera": [
+        -24.000000000000004,
+        12.063312147149583,
+        29.58632970030593
+      ],
+      "key": "2",
+      "labels": [],
+      "batched": 0,
+      "room": null,
+      "cash": 190000
+    },
+    {
+      "name": "shop-interior",
+      "calls": 303,
+      "triangles": 277351,
+      "textures": 88,
+      "geometries": 337,
+      "camera": [
+        -9.627601615374606e-16,
+        4.609103559510755,
+        14.511533318894653
+      ],
+      "key": "room:2:shop",
+      "labels": [
+        "로드 · 릴",
+        "에기 · 장비"
+      ],
+      "batched": 13,
+      "room": "shop",
+      "cash": 190000
+    },
+    {
+      "name": "market-exterior",
+      "calls": 505,
+      "triangles": 457114,
+      "textures": 159,
+      "geometries": 517,
+      "camera": [
+        -2.7750000000000017,
+        12.063312147149583,
+        29.58632970030593
+      ],
+      "key": "2",
+      "labels": [],
+      "batched": 0,
+      "room": null,
+      "cash": 190000
+    }
+  ],
+  "errors": [],
+  "shader": []
+}
