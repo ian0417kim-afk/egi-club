@@ -9,6 +9,7 @@ assert.deepEqual(p.guarded,[{path:'beta5/names/first',expected:uid},{path:'beta5
 assert.deepEqual(p.deferred,[{until:now+6000,count:1}]);
 assert.deepEqual(p.ranking,{r0:fixture.beta62.top.r0,r1:fixture.beta62.top.r2});
 assert(p.authDeleteLast&&p.requestDeleteLast);
+const legacy=structuredClone(fixture);legacy.beta55.boats.aewol={old:{waiting:{target:{},other:{}},launch:{end:now-1,w2:uid,w3:other}}};const l=planDeletion(legacy,uid,now);assert(l.paths.includes('beta55/boats/aewol/old/waiting/target'));assert(l.guarded.some(x=>x.path==='beta55/boats/aewol/old/launch/w2'));
 assert.throws(()=>planDeletion(fixture,other,now));
 assert.throws(()=>planDeletion(fixture,'bad/uid',now));
 assert.throws(()=>planDeletion({...fixture,beta62:{top:{r2:{uid}}}},user,now));

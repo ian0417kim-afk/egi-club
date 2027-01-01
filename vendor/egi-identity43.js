@@ -56,7 +56,7 @@
   function finishLogout(uid){
    const j=marker();if(!j||j.v!==2||j.phase!=='signedOut'||uid!==null)throw Error('not signed out');
    const o=owner();if(o!==j.from&&o!=='')throw Error('owner changed');
-   const keys=[LIFE,DIARY,LOCATION,BACKUP,'egi-catches-v2','harbor-mail36','egi-onboarding-ui-v1','egi-usage-optin-67','egi-usage-optin-68'];
+   const keys=[LIFE,DIARY,LOCATION,BACKUP,'egi-catches-v2','harbor-mail36','egi-onboarding-ui-v1','egi-usage-optin-67','egi-usage-optin-68','egi-deletion-pending43'];
    for(let i=0;i<storage.length;i++){const k=storage.key(i);if(k?.startsWith('egi-recovery50-'))keys.push(k)}
    // Verified, idempotent removal of only account-specific keys. Photos are cleared by caller first.
    for(const k of keys)set(k,null);

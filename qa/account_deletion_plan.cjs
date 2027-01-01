@@ -20,11 +20,11 @@ function planDeletion(root,uid,now){
   if(!/^\d{8}$/.test(day))throw Error('unexpected analytics day key');
   direct('beta67/'+collection+'/'+day+'/'+uid,users?.[uid]);
  }
- for(const [window,boat] of entries(r.beta55?.boats?.global)){
-  direct('beta55/boats/global/'+window+'/waiting/'+uid,boat?.waiting?.[uid]);
+ for(const [region,windows] of entries(r.beta55?.boats))for(const [window,boat] of entries(windows)){
+  direct('beta55/boats/'+region+'/'+window+'/waiting/'+uid,boat?.waiting?.[uid]);
   const launch=boat?.launch;
   if(launch){const fields=['w0','w1','w2','w3','w4'].filter(k=>launch[k]===uid);
-   if(fields.length){if(!Number.isFinite(launch.end))throw Error('invalid boat window');if(launch.end>now)deferred.push({until:launch.end,count:fields.length});else for(const k of fields)guarded.push({path:'beta55/boats/global/'+window+'/launch/'+k,expected:uid})}
+   if(fields.length){if(!Number.isFinite(launch.end))throw Error('invalid boat window');if(launch.end>now)deferred.push({until:launch.end,count:fields.length});else for(const k of fields)guarded.push({path:'beta55/boats/'+region+'/'+window+'/launch/'+k,expected:uid})}
   }
  }
  const top=object(r.beta62?.top);const keys=Object.keys(top).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)));

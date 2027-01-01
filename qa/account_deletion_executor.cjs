@@ -25,7 +25,9 @@ async function executeRequestedDeletion(admin,uid,{now=Date.now(),execute=false}
  if(verify.paths.length||verify.guarded.length||verify.ranking!==null||verify.deferred.length)throw Error('cleanup incomplete; request remains locked for retry');
  await admin.deleteAuthIdempotent(uid);
  if(await admin.authExists(uid))throw Error('authentication deletion not verified');
- await admin.deleteRequest(uid); // keep retryable request until authentication AND data verified absent
+ const tombstone=await admin.finalizeLock(uid);
+ if(tombstone?.owner!==uid||tombstone?.retained!==true)throw Error('stale-token lock not verified');
+ await admin.deleteRequest(uid); // keep retryable request until authentication AND data verified absent; tombstone remains until token lifetime passes
  if(await admin.requestExists(uid))throw Error('request cleanup not verified');
  return {status:'complete',...summary(plan)};
 }

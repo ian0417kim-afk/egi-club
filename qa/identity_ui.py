@@ -162,5 +162,19 @@ with sync_playwright() as pw:
  row=p1.evaluate(readReq);assert row['status']=='requested' and row['v']==1 and isinstance(row['requestedAt'],int)
  assert p1.evaluate(read)==last
  print('PASS in-game fresh reauthentication accepts own minimal deletion request; actual cloud intact pending admin',flush=True)
+ assert p2.evaluate('Multiplayer.transport()') is None and p2.evaluate('Multiplayer.deletionPending43()') is True
+ assert p2.locator('#up35').is_disabled() and p2.locator('#down35').is_disabled()
+ assert p2.locator('#clearPendingDelete43').is_visible()
+ p2.evaluate("()=>{let u=new URL(location.href);u.searchParams.set('graphics','2d');history.replaceState(null,'',u.href)}")
+ p2.reload(wait_until='domcontentloaded');p2.wait_for_function("()=>typeof Multiplayer!=='undefined'&&Multiplayer.deletionPending43()",timeout=60000)
+ enter(p2);p2.evaluate('()=>Cove.cloud()');p2.wait_for_selector('#clearPendingDelete43',timeout=30000)
+ assert p2.evaluate('life.cash')==190000 and p2.evaluate('Multiplayer.transport()') is None
+ allow_dialog[0]=False;p2.locator('#clearPendingDelete43').click();p2.wait_for_timeout(250)
+ assert p2.evaluate('life.cash')==190000 and p1.evaluate(readReq)==row
+ allow_dialog[0]=True;p2.locator('#clearPendingDelete43').click()
+ p2.wait_for_function("()=>typeof Cove!=='undefined'&&Cove.intro&&life.cash===0",timeout=60000)
+ assert p2.evaluate("localStorage.getItem('egi-deletion-pending43')") is None and p2.evaluate("localStorage.getItem('egi-cloud-account38')") is None
+ assert p1.evaluate(readReq)==row and p1.evaluate(read)==last
+ print('PASS pending deletion stops cloud/public transport across reload, explicit local cleanup logs out without writing or removing pending cloud record',flush=True)
  assert not e1 and not e2,(e1,e2)
  c1.close();c2.close();b.close()

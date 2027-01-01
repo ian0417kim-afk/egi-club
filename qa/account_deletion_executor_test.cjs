@@ -14,6 +14,7 @@ class Fake{
  async removeRankingUid(id){this.check();const rows=Object.values(this.root.beta62.top).filter(r=>r.uid!==id);this.root.beta62.top=Object.fromEntries(rows.map((v,i)=>['r'+i,v]))}
  async deleteAuthIdempotent(){this.check();if(this.fail==='auth')throw Error('auth failure');this.auth=false;this.actions.push('auth')}
  async authExists(){return this.auth}
+ async finalizeLock(id){assert(!this.auth);return {owner:id,retained:true}}
  async deleteRequest(id){if(this.fail==='request')throw Error('request failure');assert(!this.auth);this.drop('accountDeletion43/'+id);this.actions.push('request')}
  async requestExists(id){return !!this.root.accountDeletion43[id]}
 }

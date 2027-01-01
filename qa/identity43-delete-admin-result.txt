@@ -1,0 +1,9 @@
+PASS two actual synthetic Google identities created (IDs withheld)
+PASS representative owner writes before deletion request valid
+PASS request lock immediately blocks old owner token on all modeled writable paths and other-user reinsertion of locked UID
+PASS real admin disables/revokes Auth and defers active shared boat without premature deletion
+PASS partial server cleanup failure retains request and disabled Auth for retry
+PASS real emulator data and Auth deletion, verified no target remnants, preserves unrelated records and ranking
+PASS post-deletion stale token and other-user reinsertion blocked by private retained lock; unrelated writes still permitted
+PASS same Google provider sign-in after deletion has new UID and no old save
+RESULT real local-emulator admin test PASS
