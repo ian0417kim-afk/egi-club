@@ -1,0 +1,5 @@
+PASS standalone Japanese popup cancellation no deletion request
+PASS Japanese explicit confirmation cancel preserves request state
+PASS Japanese verified Google request accepted, not falsely marked deleted
+PASS Korean repeat request shows existing pending request without duplicate write
+PASS deletion rules ['anonymous', 'cross UID', 'extra field', 'forged status', 'forged timestamp', 'stale auth', 'verified fresh Google', 'cross read', 'duplicate', 'client delete', 'other target']

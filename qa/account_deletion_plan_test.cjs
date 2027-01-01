@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {planDeletion}=require('./account_deletion_plan.cjs');
+const now=2000000000000;
+const user='target',other='other',uid=user;
+const fixture={accountDeletion43:{target:{v:1,status:'requested',requestedAt:now-1000}},beta5:{saves:{target:{body:'t'},other:{body:'o'}},bottles:{target:{text:'t'},other:{text:'o'}},names:{first:uid,second:other},rooms:{harbor:{target:{x:1},other:{x:2}},road:{other:{x:3}}}},beta55:{boats:{global:{old:{waiting:{target:{},other:{}},launch:{end:now-1,w0:uid,w1:other}},active:{launch:{end:now+6000,w2:uid,w3:other}}}}},beta58:{records:{target:{},other:{}}},beta62:{top:{r0:{uid:other,grams:3100},r1:{uid,grams:2000},r2:{uid:other,grams:1000}}},beta67:{daily:{20270101:{target:{sid:{}},other:{sid:{}}},20261231:{other:{sid:{}}}},qa:{20270101:{target:{sid:{}}}}}};
+const p=planDeletion(fixture,user,now);
+assert.deepEqual(p.paths.sort(),['beta5/saves/target','beta5/bottles/target','beta5/rooms/harbor/target','beta55/boats/global/old/waiting/target','beta58/records/target','beta67/daily/20270101/target','beta67/qa/20270101/target'].sort());
+assert.deepEqual(p.guarded,[{path:'beta5/names/first',expected:uid},{path:'beta55/boats/global/old/launch/w0',expected:uid}]);
+assert.deepEqual(p.deferred,[{until:now+6000,count:1}]);
+assert.deepEqual(p.ranking,{r0:fixture.beta62.top.r0,r1:fixture.beta62.top.r2});
+assert(p.authDeleteLast&&p.requestDeleteLast);
+assert.throws(()=>planDeletion(fixture,other,now));
+assert.throws(()=>planDeletion(fixture,'bad/uid',now));
+assert.throws(()=>planDeletion({...fixture,beta62:{top:{r2:{uid}}}},user,now));
+assert.throws(()=>planDeletion({...fixture,accountDeletion43:{target:{v:1,status:'done',requestedAt:now}}},user,now));
+assert.throws(()=>planDeletion({...fixture,accountDeletion43:{target:{v:1,status:'requested',requestedAt:now+1}}},user,now));
+assert.throws(()=>planDeletion({...fixture,beta67:{daily:{BAD:{target:{}}}}},user,now));
+console.log('PASS synthetic deletion plan includes all known owned paths, defers active shared launch, compacts ranking, rejects unauthorized or malformed requests; no other player deletions');

@@ -1,0 +1,8 @@
+PASS dry-run never modifies records or auth
+PASS missing request or lock stops all deletion
+PASS active shared boat defers cleanup, request locked
+PASS verified deletion removes only target records, compacts ranking, auth then request
+PASS failure beta5/bottles/target retries idempotently
+PASS failure auth retries idempotently
+PASS failure request retries idempotently
+RESULT 7 cases passed; synthetic adapter only

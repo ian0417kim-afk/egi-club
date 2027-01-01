@@ -16,6 +16,8 @@ source=source.replace("https://www.gstatic.com/firebasejs/13.4.0/","http://127.0
 for name in ('firebase-app.js','firebase-auth.js','firebase-database.js'):
  source=source.replace("sdk+'"+name+"'","sdk+'bundle.js'")
 assert 'egi-club-default-rtdb' not in source
+# Keep deterministic 2D test view through a two-reload recovery; not a game-code change.
+source=source.replace("u.searchParams.delete('recover');u.searchParams.delete('graphics');history.replaceState","u.searchParams.delete('recover');u.searchParams.set('graphics','2d');history.replaceState")
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root),**kwargs)
  def log_message(self,*args):pass
@@ -146,5 +148,19 @@ with sync_playwright() as pw:
  assert p2.evaluate("life.village39.home.stage")=='built' and p2.evaluate("localStorage.getItem('egi-cloud-account38')")==uid
  assert p1.evaluate(read)==last
  print('PASS interrupted after Auth switch fails closed, reload restores correct cloud record without writing either account',flush=True)
+ # App deletion request: evidence of request, not an actual account deletion.
+ enter(p2);p2.wait_for_function('()=>!!Multiplayer.transport()',timeout=90000)
+ p2.evaluate('()=>Cove.cloud()');p2.wait_for_selector('#deleteAccount43',timeout=30000)
+ readReq="async()=>{const m=Multiplayer.account38();return (await m.api.get(m.api.ref(m.db,'accountDeletion43/'+m.uid))).val()}"
+ allow_dialog[0]=False;p2.locator('#deleteAccount43').click();p2.wait_for_timeout(200);assert p1.evaluate(readReq)==None
+ allow_dialog[0]=True;p2.evaluate('window.__qaCancelGoogle=true');p2.locator('#deleteAccount43').click()
+ p2.wait_for_function("()=>document.getElementById('accountStatus38').textContent.includes('完了できませんでした')",timeout=30000)
+ assert p1.evaluate(readReq)==None
+ print('PASS in-game delete confirmation/reauth cancellation creates no request',flush=True)
+ p2.locator('#deleteAccount43').click()
+ p2.wait_for_function("()=>document.getElementById('accountStatus38').textContent.includes('削除申請を受け付けました')",timeout=30000)
+ row=p1.evaluate(readReq);assert row['status']=='requested' and row['v']==1 and isinstance(row['requestedAt'],int)
+ assert p1.evaluate(read)==last
+ print('PASS in-game fresh reauthentication accepts own minimal deletion request; actual cloud intact pending admin',flush=True)
  assert not e1 and not e2,(e1,e2)
  c1.close();c2.close();b.close()

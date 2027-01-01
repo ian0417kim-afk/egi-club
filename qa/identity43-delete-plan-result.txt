@@ -1,0 +1,1 @@
+PASS synthetic deletion plan includes all known owned paths, defers active shared launch, compacts ranking, rejects unauthorized or malformed requests; no other player deletions

@@ -6383,29 +6383,29 @@ const Cove=(()=>{
   const button=(id,label,fn,off=false)=>{const e=document.createElement('button');e.id=id;e.textContent=label;e.disabled=off||accountPending38;e.onclick=fn;root.append(e)};
   if(!bound&&!linked)button('linkGoogle38',L38('현재 기록과 Google 연결','現在の記録をGoogleと連携'),linkGoogle38,!m||!m.auth.currentUser.isAnonymous);
   if(!linked&&!matched)button('recoverGoogle38',L38('Google 로그인 · 저장 기록 복원','Googleでログイン・セーブ復元'),recoverGoogle38,!account35);
-  if(matched)button('disconnectGoogle38',L38('클라우드 저장 후 로그아웃','クラウド保存してログアウト'),disconnectGoogle38);
+  if(matched){button('disconnectGoogle38',L38('클라우드 저장 후 로그아웃','クラウド保存してログアウト'),disconnectGoogle38);button('deleteAccount43',L38('계정 및 데이터 삭제 요청','アカウント・データ削除申請'),requestDeletion43)}const link=document.createElement('a');link.href='./account-delete.html?lang='+lang;link.target='_blank';link.rel='noopener';link.textContent=L38('계정 삭제 안내 · 웹 신청','アカウント削除の案内・ウェブ申請');root.append(document.createElement('br'),link);
   const status=document.createElement('p');status.id='accountStatus38';status.setAttribute('role','status');status.textContent=L38(...accountMessage38);root.append(status);
   if((matched||linked)&&$('who35'))$('who35').textContent=L38('Google 계정으로 개인 저장 기록에 접근합니다. 다른 기기에서는 저장 기록 복원을 선택하세요.','Googleアカウントで個人セーブにアクセスします。別の端末ではセーブの復元を選んでください。');
  }
  async function linkGoogle38(){
-  const m=Multiplayer.account38(),user=m?.auth.currentUser;if(!m||!user?.isAnonymous||working35||accountPending38||life.trip||phase!=='idle'||paired||bound38())return;
+  const m=Multiplayer.account38(),user=m?.auth.currentUser;if(!m||!user?.isAnonymous||working35||accountPending38||life.trip||TipRun.waiting()||phase!=='idle'||paired||bound38())return;
   const uid=user.uid;working35=true;accountPending38=true;writer35=null;paintAccount38(true);
-  try{parseSnapshot35(snapshot());const provider=new m.authApi.GoogleAuthProvider();
+  try{await exclusive43(async()=>{parseSnapshot35(snapshot());const provider=new m.authApi.GoogleAuthProvider();
    const result=await m.authApi.linkWithPopup(user,provider);
    if(result.user.uid!==uid||m.auth.currentUser?.uid!==uid)throw Error('changed');journal43().bindLinked(uid);globalThis.egiTabOwner43=uid;
-   setAccount38('기존 닉네임과 SEA 기록을 유지한 채 Google과 연결했어요. 저장은 지금 저장 버튼으로 선택하세요.','現在のニックネームとSEAを維持したままGoogleと連携しました。保存するには「今すぐ保存」を選んでください。');
+   setAccount38('기존 닉네임과 SEA 기록을 유지한 채 Google과 연결했어요. 저장은 지금 저장 버튼으로 선택하세요.','現在のニックネームとSEAを維持したままGoogleと連携しました。保存するには「今すぐ保存」を選んでください。');});
   }catch(e){const code=String(e.code||'');if(code.includes('credential-already-in-use')||code.includes('account-exists-with-different-credential'))setAccount38('이미 다른 게임 계정에 연결된 Google 계정이에요. 두 기록을 그대로 유지했어요.','このGoogleアカウントは別のゲームアカウントと連携済みです。両方の記録を保持しました。');
   else setAccount38('연결되지 않았어요. 기존 기록은 변경하지 않았어요.','連携できませんでした。元の記録は変更していません。')}
   finally{working35=false;accountPending38=false;report35(latest35);paintAccount38(true)}
  }
  async function recoverGoogle38(){
-  const a=account35,m=Multiplayer.account38();if(!a||!m||!m.auth.currentUser?.isAnonymous||working35||accountPending38||life.trip||phase!=='idle'||paired||bound38())return;
+  const a=account35,m=Multiplayer.account38();if(!a||!m||!m.auth.currentUser?.isAnonymous||working35||accountPending38||life.trip||TipRun.waiting()||phase!=='idle'||paired||bound38())return;
   working35=true;accountPending38=true;writer35=null;paintAccount38(true);
   let committed=false;
   try{
    await exclusive43(async()=>{
     const from=m.uid,provider=new a.authApi.GoogleAuthProvider(),res=await a.authApi.signInWithPopup(a.auth,provider),to=res.user.uid;
-    const valid=()=>m.auth.currentUser?.uid===from&&a.auth.currentUser?.uid===to&&globalThis.egiLocalAllowed43()&&!life.trip&&phase==='idle'&&!paired;
+    const valid=()=>m.auth.currentUser?.uid===from&&a.auth.currentUser?.uid===to&&globalThis.egiLocalAllowed43()&&!life.trip&&!TipRun.waiting()&&phase==='idle'&&!paired;
     if(!valid()||from===to)throw Error('changed');
     const old=(await a.api.get(a.api.ref(a.db,'beta5/saves/'+to))).val();
     if(!valid()||!old||!validCloud35(old))throw Error('missing');
@@ -6431,8 +6431,25 @@ const Cove=(()=>{
    else setAccount38(e.message==='missing'?'이 Google 계정에는 복원할 저장 기록이 없어요. 기존 기록은 유지합니다.':'Google 기록을 확인하지 못했어요. 기존 기록은 유지합니다.',e.message==='missing'?'このGoogleアカウントには復元できるセーブがありません。元の記録を保持します。':'Googleの記録を確認できませんでした。元の記録を保持します。');
   }finally{if(a.auth.currentUser)try{await a.authApi.signOut(a.auth)}catch{}working35=false;accountPending38=false;report35(latest35);paintAccount38(true)}
  }
+ async function requestDeletion43(){
+  const m=Multiplayer.account38(),uid=bound38();if(!m||m.uid!==uid||m.auth.currentUser?.isAnonymous||!uid||working35||accountPending38||life.trip||TipRun.waiting()||phase!=='idle'||paired)return;
+  if(!confirm(L38('이 게임의 계정과 서버 기록을 영구 삭제하도록 요청할까요? 운영자 처리 후에는 복원할 수 없어요. 다른 Google 서비스의 계정은 삭제되지 않습니다.','このゲームのアカウントとサーバー記録の完全削除を申請しますか？ 運営者による処理後は復元できません。他のGoogleサービスのアカウントは削除されません。')))return;
+  accountPending38=true;working35=true;writer35=null;paintAccount38(true);
+  try{
+   await exclusive43(async()=>{
+    const user=m.auth.currentUser,provider=new m.authApi.GoogleAuthProvider(),result=await m.authApi.reauthenticateWithPopup(user,provider);
+    if(result.user.uid!==uid||m.auth.currentUser?.uid!==uid||!globalThis.egiLocalAllowed43())throw Error('changed');
+    const ref=m.api.ref(m.db,'accountDeletion43/'+uid),old=(await m.api.get(ref)).val();
+    if(m.auth.currentUser?.uid!==uid||!globalThis.egiLocalAllowed43())throw Error('changed');
+    if(!old)await m.api.set(ref,{v:1,status:'requested',requestedAt:m.api.serverTimestamp()});
+    if(m.auth.currentUser?.uid!==uid||!(await m.api.get(ref)).exists())throw Error('changed');
+    setAccount38('삭제 요청이 접수되었어요. 아직 삭제가 완료되지 않았습니다. 처리 중에는 이 계정을 이용하지 마세요.','削除申請を受け付けました。まだ削除は完了していません。処理中はこのアカウントの利用をお控えください。');
+   });
+  }catch(e){setAccount38('삭제 요청을 완료하지 못했어요. 로그인과 연결 상태를 확인해 주세요.','削除申請を完了できませんでした。ログインと接続を確認してください。')}
+  finally{accountPending38=false;working35=false;report35(latest35);paintAccount38(true)}
+ }
  async function disconnectGoogle38(){
-  const m=Multiplayer.account38(),uid=bound38();if(!m||m.uid!==uid||m.auth.currentUser?.isAnonymous||!uid||working35||accountPending38||life.trip||phase!=='idle'||paired)return;
+  const m=Multiplayer.account38(),uid=bound38();if(!m||m.uid!==uid||m.auth.currentUser?.isAnonymous||!uid||working35||accountPending38||life.trip||TipRun.waiting()||phase!=='idle'||paired)return;
   if(!confirm(L38('현재 기록을 클라우드에 저장한 뒤 로그아웃할까요? 이 기기의 계정 기록·백업·기념사진을 삭제합니다. 기념사진은 클라우드에 저장되지 않으니 필요하면 먼저 내려받으세요. Google 계정과 서버 기록은 삭제하지 않습니다.','現在の記録をクラウドに保存してログアウトしますか？ この端末のアカウント記録・バックアップ・記念写真を消去します。写真はクラウドに保存されないので、必要なら先にダウンロードしてください。Googleアカウントとサーバー記録は削除しません。')))return;
   accountPending38=true;writer35=null;paintAccount38(true);
   try{
