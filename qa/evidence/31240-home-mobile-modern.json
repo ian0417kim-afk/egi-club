@@ -1,0 +1,375 @@
+{
+  "steps": [
+    {
+      "label": "owned plot",
+      "room": null,
+      "foot": true,
+      "p": {
+        "x": 480,
+        "y": 877.2051575648823
+      },
+      "loc": {
+        "s": 195.18181818181796,
+        "x": 37.32119623521682,
+        "d": 73.00000000000003
+      },
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "boot1",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "entered correct PIN",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "boot1",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "stored equipped boots",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [
+        "boot1"
+      ],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "retrieved boots",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "stored egi",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 2,
+      "homeEgi": 1,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "retrieved egi",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 480,
+        "y": 433
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "tea action ended after movement",
+      "room": "home",
+      "foot": false,
+      "p": {
+        "x": 538.2255747383932,
+        "y": 285.3629790838267
+      },
+      "loc": null,
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    },
+    {
+      "label": "returned to owned plot",
+      "room": null,
+      "foot": true,
+      "p": {
+        "x": 480,
+        "y": 877.2051575648823
+      },
+      "loc": {
+        "s": 195.18181818181796,
+        "x": 37.32119623521682,
+        "d": 73.00000000000003
+      },
+      "cash": 190000,
+      "owned": [
+        "rod0",
+        "r0",
+        "bike",
+        "boot1"
+      ],
+      "gear": [],
+      "boot": "",
+      "egi": 3,
+      "homeEgi": 0,
+      "phase": "idle",
+      "home": "built",
+      "swap": null
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "teaFrames": [
+    {
+      "q": 0.0074000000001396985,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.0395,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.0849000000001397,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.11619999999995344,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.17610000000009313,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.2025,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.2499000000001397,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.2849000000001397,
+      "peak": 0,
+      "visible": false
+    },
+    {
+      "q": 0.33260000000009315,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.37210000000009313,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.4185,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.4676000000000931,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.5563000000000465,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.5976000000000932,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.6354000000001397,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.6871000000000931,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.7211000000000931,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.7751999999999535,
+      "peak": 0,
+      "visible": true
+    },
+    {
+      "q": 0.8148000000000466,
+      "peak": 0.000802365454051659,
+      "visible": true
+    },
+    {
+      "q": 0.8536000000000932,
+      "peak": 0.010218121657099245,
+      "visible": true
+    },
+    {
+      "q": 0.8959000000001397,
+      "peak": 0.031642577286782735,
+      "visible": true
+    },
+    {
+      "q": 0.9428000000000466,
+      "peak": 0.06753643140744883,
+      "visible": true
+    },
+    {
+      "q": 0.9758000000000465,
+      "peak": 0.09955940325930794,
+      "visible": true
+    },
+    {
+      "q": 1.0434000000001398,
+      "peak": 0.17985987241719342,
+      "visible": true
+    },
+    {
+      "q": 1.135100000000093,
+      "peak": 0.31266162125940417,
+      "visible": true
+    },
+    {
+      "q": 1.225,
+      "peak": 0.4583762002743485,
+      "visible": true
+    },
+    {
+      "q": 1.2595,
+      "peak": 0.515830981138546,
+      "visible": true
+    },
+    {
+      "q": 1.3024000000001397,
+      "peak": 0.5869386067930965,
+      "visible": true
+    },
+    {
+      "q": 1.3335,
+      "peak": 0.6375694571330588,
+      "visible": true
+    },
+    {
+      "q": 1.371100000000093,
+      "peak": 0.6969610235090601,
+      "visible": true
+    },
+    {
+      "q": 1.4551999999999534,
+      "peak": 0.8182952959999384,
+      "visible": true
+    },
+    {
+      "q": 1.4949000000001398,
+      "peak": 0.8678700278492724,
+      "visible": true
+    },
+    {
+      "q": 1.524,
+      "peak": 0.9002309355281207,
+      "visible": true
+    }
+  ]
+}
