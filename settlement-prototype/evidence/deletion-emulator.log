@@ -1,0 +1,5 @@
+PASS exact full-rule normal owner save/name/presence/bottle/analytics/wait/rank and other-user legacy migration/group launch
+PASS actual full-rule request denies old token on every writable path and new cross-user locked references, unrelated user still works
+PASS actual deletion executor integration: settlement cleanup interruption retained request and Auth; retry removed only target shared ownership before Auth delete, stale token denied
+PASS actual full-rule admin deferral, failure retry, complete target-only Auth/data deletion, other records retained and stale resurrection denied
+RESULT actual console-derived rules local emulator PASS

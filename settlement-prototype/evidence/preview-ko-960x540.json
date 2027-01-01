@@ -1,0 +1,401 @@
+{
+  "steps": [
+    {
+      "label": "empty",
+      "qa": {
+        "frame": 2,
+        "region": "dodu",
+        "lots": 64,
+        "selected": "district-v1-dodu-00-00",
+        "exampleHouseholds": 0,
+        "facility": false,
+        "drawCalls": 95,
+        "triangles": 16000,
+        "az": -0.22,
+        "magnify": 1,
+        "canvas": [
+          960,
+          333
+        ]
+      },
+      "size": [
+        960,
+        540
+      ],
+      "document": [
+        960,
+        540
+      ],
+      "controls": [
+        {
+          "id": "region",
+          "bounds": [
+            652,
+            24.03125,
+            103,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "scenario",
+          "bounds": [
+            763,
+            24.03125,
+            111,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lang",
+          "bounds": [
+            882,
+            24.03125,
+            60,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "zoomIn",
+          "bounds": [
+            907,
+            202.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "reset",
+          "bounds": [
+            907,
+            302.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lotPick",
+          "bounds": [
+            16,
+            486,
+            422.765625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "detail",
+          "bounds": [
+            450.765625,
+            436.96875,
+            493.234375,
+            93.03125
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "label": "49",
+      "qa": {
+        "frame": 4,
+        "region": "aewol",
+        "lots": 64,
+        "selected": "district-v1-aewol-00-00",
+        "exampleHouseholds": 49,
+        "facility": false,
+        "drawCalls": 104,
+        "triangles": 18808,
+        "az": -0.22,
+        "magnify": 1,
+        "canvas": [
+          960,
+          333
+        ]
+      },
+      "size": [
+        960,
+        540
+      ],
+      "document": [
+        960,
+        540
+      ],
+      "controls": [
+        {
+          "id": "region",
+          "bounds": [
+            652,
+            24.03125,
+            103,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "scenario",
+          "bounds": [
+            763,
+            24.03125,
+            111,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lang",
+          "bounds": [
+            882,
+            24.03125,
+            60,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "zoomIn",
+          "bounds": [
+            907,
+            202.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "reset",
+          "bounds": [
+            907,
+            302.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lotPick",
+          "bounds": [
+            16,
+            486,
+            422.765625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "detail",
+          "bounds": [
+            450.765625,
+            436.96875,
+            493.234375,
+            93.03125
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "label": "50",
+      "qa": {
+        "frame": 5,
+        "region": "aewol",
+        "lots": 64,
+        "selected": "district-v1-aewol-00-00",
+        "exampleHouseholds": 50,
+        "facility": true,
+        "drawCalls": 108,
+        "triangles": 18912,
+        "az": -0.22,
+        "magnify": 1,
+        "canvas": [
+          960,
+          333
+        ]
+      },
+      "size": [
+        960,
+        540
+      ],
+      "document": [
+        960,
+        540
+      ],
+      "controls": [
+        {
+          "id": "region",
+          "bounds": [
+            652,
+            24.03125,
+            103,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "scenario",
+          "bounds": [
+            763,
+            24.03125,
+            111,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lang",
+          "bounds": [
+            882,
+            24.03125,
+            60,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "zoomIn",
+          "bounds": [
+            907,
+            202.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "reset",
+          "bounds": [
+            907,
+            302.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lotPick",
+          "bounds": [
+            16,
+            486,
+            422.765625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "detail",
+          "bounds": [
+            450.765625,
+            436.96875,
+            493.234375,
+            93.03125
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "label": "final",
+      "qa": {
+        "frame": 13,
+        "region": "aewol",
+        "lots": 64,
+        "selected": "district-v1-aewol-00-00",
+        "exampleHouseholds": 50,
+        "facility": true,
+        "drawCalls": 108,
+        "triangles": 18912,
+        "az": -0.22,
+        "magnify": 1,
+        "canvas": [
+          960,
+          333
+        ]
+      },
+      "size": [
+        960,
+        540
+      ],
+      "document": [
+        960,
+        540
+      ],
+      "controls": [
+        {
+          "id": "region",
+          "bounds": [
+            611,
+            24.03125,
+            136,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "scenario",
+          "bounds": [
+            755,
+            24.03125,
+            122,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lang",
+          "bounds": [
+            885,
+            24.03125,
+            57,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "zoomIn",
+          "bounds": [
+            907,
+            202.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "reset",
+          "bounds": [
+            907,
+            302.078125,
+            44,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "lotPick",
+          "bounds": [
+            16,
+            486,
+            422.765625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "id": "detail",
+          "bounds": [
+            450.765625,
+            436.96875,
+            493.234375,
+            93.03125
+          ],
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

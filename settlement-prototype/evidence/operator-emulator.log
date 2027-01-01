@@ -1,0 +1,2 @@
+PASS actual 50 Google identities, real atomic reservations, CAS concurrent trusted build verification, 49 blocked, 50 operator activation, no client spoof
+PASS actual locked owner cleanup idempotent, one verified home removed, unrelated owner preserved, 49 count, already-open facility retained, stale resurrection blocked, new owner may reserve

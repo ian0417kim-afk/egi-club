@@ -1,0 +1,1 @@
+PASS client real server ACK/reconcile, same-plot contention, immutable ownership, lost ACK recovery, uncertain offline only same-plot retry, production hard-disabled, guest rejected

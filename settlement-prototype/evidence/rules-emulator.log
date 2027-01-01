@@ -1,0 +1,2 @@
+Auth emulator produced Google and anonymous JWTs
+PASS actual local Firebase Rules: atomic same-plot and same-UID races, invalid/partial/forged rollback, private reads, cross-region claim, admin-only projection/count, stale/pending deletion, combined request denied
