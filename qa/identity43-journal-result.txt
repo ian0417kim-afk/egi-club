@@ -1,0 +1,18 @@
+PASS legacy guest allowed without account binding
+PASS same UID link requires no data replacement
+PASS invalid snapshot rejected before mutation
+PASS quota creating journal never changes local data
+PASS cancel keeps original profile and guest identity
+PASS no silent overwrite by wrong UID
+PASS confirmed restore keeps original backup and binds canonical owner
+PASS interrupted write egi-before33 freezes and resumes idempotently
+PASS interrupted write egi-life-v4 freezes and resumes idempotently
+PASS interrupted write egi-v3-diary freezes and resumes idempotently
+PASS interrupted write egi-location-16 freezes and resumes idempotently
+PASS interrupted write egi-cloud-account38 freezes and resumes idempotently
+PASS interrupted write egi-identity-transition43 freezes and resumes idempotently
+PASS cross-tab stale profile cannot start new transition
+PASS corrupt journal remains blocked rather than discarded
+PASS binding with third identity refuses
+PASS after partial target write, authenticated source rollback restores original
+RESULT 17 cases passed

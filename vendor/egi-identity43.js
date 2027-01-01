@@ -9,19 +9,19 @@
   const get=k=>storage.getItem(k);
   const set=(k,v)=>{v===null?storage.removeItem(k):storage.setItem(k,v);if(get(k)!==v)throw Error('storage verification')};
   const owner=()=>get(OWNER)||'';
-  const marker=()=>{const raw=get(PENDING);if(raw===null)return null;const j=JSON.parse(raw);if(!j||j.v!==1||!validUID(j.from)||!validUID(j.to)||j.from===j.to||typeof j.sourceOwner!=='string'||(j.sourceOwner&&j.sourceOwner!==j.from)||typeof j.targetBody!=='string'||typeof j.sourceBody!=='string')throw Error('bad transition');parse(j.targetBody);parse(j.sourceBody);return j};
+  const marker=()=>{const raw=get(PENDING);if(raw===null)return null;const j=JSON.parse(raw);if(!j||j.v!==1||!validUID(j.from)||!validUID(j.to)||j.from===j.to||typeof j.sourceOwner!=='string'||(j.sourceOwner&&j.sourceOwner!==j.from)||typeof j.targetBody!=='string'||typeof j.sourceBody!=='string'||!(j.sourceLocation===null||typeof j.sourceLocation==='string'))throw Error('bad transition');parse(j.targetBody);parse(j.sourceBody);return j};
   // Browser tabs must supply the owner that was present when their local profile was loaded.
   const allowed=(tabOwner,identityUID)=>{try{return get(PENDING)===null&&owner()===tabOwner&&(!tabOwner||tabOwner===identityUID)}catch{return false}};
   function begin({from,to,sourceBody,targetBody}){
    if(!validUID(from)||!validUID(to)||from===to||!allowed(owner(),from))throw Error('unsafe start');
    parse(sourceBody);parse(targetBody);
-   const j={v:1,from,to,sourceOwner:owner(),sourceBody,targetBody};
+   const j={v:1,from,to,sourceOwner:owner(),sourceBody,targetBody,sourceLocation:get(LOCATION)};
    // Only this write precedes the auth switch. The guest profile is unchanged on failure.
    set(PENDING,JSON.stringify(j));return j;
   }
   function cancel(uid){
-   const j=marker();if(!j||uid!==j.from||owner()!==j.sourceOwner)throw Error('wrong source');
-   set(PENDING,null);return true;
+   const j=marker();if(!j||uid!==j.from||(owner()!==j.sourceOwner&&owner()!==j.to))throw Error('wrong source');
+   const data=parse(j.sourceBody);set(LIFE,JSON.stringify(data.life));set(DIARY,JSON.stringify(data.diary));set(LOCATION,j.sourceLocation);set(OWNER,j.sourceOwner||null);set(PENDING,null);return true;
   }
   function commit(uid){
    const j=marker();if(!j||uid!==j.to)throw Error('wrong target');

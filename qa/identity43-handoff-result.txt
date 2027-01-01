@@ -1,0 +1,7 @@
+PASS Korean guest initial state, 190000 SEA
+PASS Korean OAuth cancellation leaves UID and SEA intact
+PASS emulated Google link retains anonymous UID and exact cloud save
+PASS Japanese existing Google credential collision preserves both users
+PASS Japanese restore cancellation keeps guest 7000 SEA and remote 190000 SEA
+PASS Japanese restore actual game progress/home, prior local backup intact, cloud unchanged
+PASS restored second device uses canonical Google UID and old guest presence removed

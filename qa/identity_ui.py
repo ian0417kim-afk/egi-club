@@ -89,13 +89,15 @@ with sync_playwright() as pw:
  assert p2.evaluate("life.village39.home.stage")=='built'
  assert p1.evaluate(read)==old
  print('PASS Japanese restore actual game progress/home, prior local backup intact, cloud unchanged',flush=True)
- # Enter after reload; source still linked primary, restored device uses secondary only for private cloud.
+ # Enter after reload; both save and presence use the canonical primary UID.
  enter(p2);p2.wait_for_function('()=>!!Multiplayer.transport()',timeout=90000);p2.evaluate('()=>Cove.cloud()')
- p2.wait_for_function("()=>!!document.getElementById('disconnectGoogle38')",timeout=30000)
+ p2.wait_for_function("()=>Multiplayer.account38()?.uid===localStorage.getItem('egi-cloud-account38')",timeout=30000)
  p2.locator('#up35').evaluate('(e)=>e.click()')
  p2.wait_for_function("()=>document.getElementById('status35').textContent.includes('保存完了')||document.getElementById('status35').textContent.includes('클라우드 저장 완료')",timeout=30000)
  new=p1.evaluate(read);assert new['rev']==2 and json.loads(new['body'])['life']['cash']==190000
- assert p2.evaluate('()=>Multiplayer.account38().uid')==uid2
- print('PASS second-device Google cloud save uses original private UID; shared-world UID untouched',flush=True)
+ assert p2.evaluate('()=>Multiplayer.account38().uid')==uid
+ assert p2.evaluate("localStorage.getItem('egi-identity-transition43')")==None
+ assert p2.evaluate("async oldUid=>{const m=Multiplayer.account38();return (await m.api.get(m.api.ref(m.db,'beta5/rooms/aewol_outside/'+oldUid))).val()}",uid2)==None
+ print('PASS restored second device uses canonical Google UID and old guest presence removed',flush=True)
  assert not e1 and not e2,(e1,e2)
  c1.close();c2.close();b.close()

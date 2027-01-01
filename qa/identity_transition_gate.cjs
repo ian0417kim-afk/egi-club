@@ -24,4 +24,5 @@ for(const key of [BACKUP,LIFE,DIARY,LOCATION,OWNER,PENDING])test('interrupted wr
 test('cross-tab stale profile cannot start new transition',()=>{let {a,s,start}=setup();start();assert.throws(start);a.commit('google');assert(!a.allowed('','guest'));assert.throws(()=>a.begin({from:'guest',to:'other',sourceBody:source,targetBody:target}))});
 test('corrupt journal remains blocked rather than discarded',()=>{let {a,s}=setup();s.setItem(PENDING,'bad');assert(!a.allowed('','guest'));assert.throws(()=>a.marker());assert.throws(()=>a.commit('google'));assert.equal(s.getItem(PENDING),'bad')});
 test('binding with third identity refuses',()=>{let {a}=setup();a.bindLinked('guest');assert.throws(()=>a.bindLinked('google'))});
+test('after partial target write, authenticated source rollback restores original',()=>{let {a,s,start}=setup();start();s.fail=DIARY;assert.throws(()=>a.commit('google'));assert.equal(JSON.parse(s.getItem(LIFE)).cash,190000);s.fail=null;a.cancel('guest');assert.equal(JSON.parse(s.getItem(LIFE)).cash,7000);assert.equal(s.getItem(LOCATION),'guest');assert(a.allowed('','guest'))});
 console.log('RESULT',n,'cases passed');
