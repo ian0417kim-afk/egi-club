@@ -1,0 +1,374 @@
+{
+  "steps": [
+    {
+      "label": "entry",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            184,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "",
+          "bounds": [
+            12,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "",
+          "bounds": [
+            183,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "",
+          "bounds": [
+            183,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "",
+          "bounds": [
+            12,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "はじめてなら・ブロと初エギング",
+          "bounds": [
+            12,
+            464,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "→",
+          "bounds": [
+            12,
+            521,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "label": "entry-controls",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#localePicker54 select",
+          "text": "한국어\n日本語",
+          "bounds": [
+            57,
+            8,
+            74,
+            29
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "localePicker54Select",
+          "scroll": [
+            72,
+            72
+          ]
+        },
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            184,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "",
+          "bounds": [
+            12,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "",
+          "bounds": [
+            183,
+            282,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "",
+          "bounds": [
+            183,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "",
+          "bounds": [
+            12,
+            368,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "はじめてなら・ブロと初エギング",
+          "bounds": [
+            12,
+            464,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "→",
+          "bounds": [
+            12,
+            521,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#still36",
+          "text": "",
+          "bounds": [
+            12,
+            570,
+            194,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "still36",
+          "scroll": [
+            192,
+            192
+          ]
+        },
+        {
+          "s": "#lifeGuideEntry317",
+          "text": "",
+          "bounds": [
+            213,
+            570,
+            135,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "lifeGuideEntry317",
+          "scroll": [
+            133,
+            133
+          ]
+        },
+        {
+          "s": "#enable33",
+          "text": "on",
+          "bounds": [
+            12,
+            622,
+            17,
+            17
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enable33",
+          "scroll": [
+            17,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "shaders": []
+}

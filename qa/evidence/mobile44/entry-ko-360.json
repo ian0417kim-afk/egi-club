@@ -1,0 +1,374 @@
+{
+  "steps": [
+    {
+      "label": "entry",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            185,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "브로",
+          "bounds": [
+            12,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "고 할아버지",
+          "bounds": [
+            183,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "문 사장",
+          "bounds": [
+            183,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "제이",
+          "bounds": [
+            12,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "처음이라면 · 브로와 첫 낚시",
+          "bounds": [
+            12,
+            453,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "항구 들어가기\n→",
+          "bounds": [
+            12,
+            510,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "label": "entry-controls",
+      "size": [
+        360,
+        640
+      ],
+      "doc": [
+        360,
+        640
+      ],
+      "visual": [
+        360,
+        640
+      ],
+      "phase": "idle",
+      "room": null,
+      "guide": false,
+      "qa": {
+        "key": "0:idle:360x640",
+        "calls": 138,
+        "triangles": 350221,
+        "canvas": [
+          288,
+          512
+        ],
+        "zoom": 17.4,
+        "phase": "idle"
+      },
+      "buttons": [
+        {
+          "s": "#localePicker54 select",
+          "text": "한국어\n日本語",
+          "bounds": [
+            55,
+            8,
+            74,
+            29
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "localePicker54Select",
+          "scroll": [
+            72,
+            72
+          ]
+        },
+        {
+          "s": "#entryNickInput69",
+          "text": "",
+          "bounds": [
+            12,
+            185,
+            336,
+            43
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "entryNickInput69",
+          "scroll": [
+            310,
+            310
+          ]
+        },
+        {
+          "s": "[data-avatar43=BRO]",
+          "text": "브로",
+          "bounds": [
+            12,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=GO]",
+          "text": "고 할아버지",
+          "bounds": [
+            183,
+            271,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=MOON]",
+          "text": "문 사장",
+          "bounds": [
+            183,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "[data-avatar43=JAY]",
+          "text": "제이",
+          "bounds": [
+            12,
+            357,
+            165,
+            80
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "",
+          "scroll": [
+            163,
+            163
+          ]
+        },
+        {
+          "s": "#learnStart33",
+          "text": "처음이라면 · 브로와 첫 낚시",
+          "bounds": [
+            12,
+            453,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "learnStart33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#enter33",
+          "text": "항구 들어가기\n→",
+          "bounds": [
+            12,
+            510,
+            336,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enter33",
+          "scroll": [
+            334,
+            334
+          ]
+        },
+        {
+          "s": "#still36",
+          "text": "바다만 바라보기",
+          "bounds": [
+            12,
+            559,
+            194,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "still36",
+          "scroll": [
+            192,
+            192
+          ]
+        },
+        {
+          "s": "#lifeGuideEntry317",
+          "text": "게임 안내",
+          "bounds": [
+            213,
+            559,
+            135,
+            44
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "lifeGuideEntry317",
+          "scroll": [
+            133,
+            133
+          ]
+        },
+        {
+          "s": "#enable33",
+          "text": "on",
+          "bounds": [
+            12,
+            611,
+            17,
+            17
+          ],
+          "disabled": false,
+          "hit": true,
+          "top": "enable33",
+          "scroll": [
+            17,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "shaders": []
+}
