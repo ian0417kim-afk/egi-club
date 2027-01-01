@@ -40,11 +40,15 @@ with sync_playwright() as pw:
  p.locator('[data-avatar43=BRO]').evaluate('(e)=>e.click()');click('enter33')
  wait("()=>World3D.active&&!Cove.intro")
  p.evaluate("()=>Village39.show('home','aewol')");snapshot('village-home')
+ assert p.locator('[data-house45=style]').count()==1
  if p.locator('[data-house45=style]').count():
   for style,total in [('basalt','80,000'),('white','100,000'),('modern','140,000')]:
    p.locator('[data-house45=style]').select_option(style)
    p.wait_for_timeout(300)
    assert total in p.locator('#houseProgress45 h3+p').text_content()
+   costs=p.evaluate("()=>Array.from(document.querySelectorAll('.house45steps>div>span')).map(e=>e.dataset.egiText||e.innerText||e.textContent)")
+   assert len(costs)==6 and sum(int(''.join(filter(str.isdigit,c))) for c in costs)==int(total.replace(',','')),costs
+   assert not errors,errors
    snapshot('house-plan-'+style)
  if p.locator('#v46Guide').count():
   click('v46Guide')
@@ -81,6 +85,6 @@ with sync_playwright() as pw:
  greetings=[]
  result={'device':device,'lang':lang,'greetingOptions':len(greetings),'steps':results,'errors':errors,'shader':shader,'blockedHosts':sorted(blocked)}
  (out/(lang+'-'+device+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2))
- print('PASS',lang,device,'greetings',len(greetings),'errors',errors,'shader',shader,flush=True)
  assert not errors and not shader,(errors,shader)
+ print('PASS',lang,device,'greetings',len(greetings),'errors',errors,'shader',shader,flush=True)
  b.close()

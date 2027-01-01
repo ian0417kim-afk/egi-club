@@ -1,0 +1,91 @@
+{
+  "device": "mobile",
+  "lang": "ja",
+  "greetingOptions": 0,
+  "steps": [
+    {
+      "step": "entry",
+      "hangul": [
+        {
+          "v": "한국어",
+          "id": "localePicker54Select",
+          "cls": "",
+          "k": "option"
+        }
+      ]
+    },
+    {
+      "step": "village-home",
+      "hangul": []
+    },
+    {
+      "step": "house-plan-basalt",
+      "hangul": []
+    },
+    {
+      "step": "house-plan-white",
+      "hangul": []
+    },
+    {
+      "step": "house-plan-modern",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-0",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-1",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-2",
+      "hangul": []
+    },
+    {
+      "step": "elder-guide-3",
+      "hangul": []
+    },
+    {
+      "step": "contest",
+      "hangul": []
+    },
+    {
+      "step": "profile",
+      "hangul": [
+        {
+          "v": "한국어",
+          "id": "localeProfile54Select",
+          "cls": "",
+          "k": "option"
+        }
+      ]
+    },
+    {
+      "step": "catalog",
+      "hangul": []
+    },
+    {
+      "step": "travel",
+      "hangul": []
+    },
+    {
+      "step": "native-confirm",
+      "messages": [
+        "ニックネーム、装備、所持金、釣行記録をすべて削除しますか？ 元に戻すことはできません。",
+        "途中で帰港しますか？ 出港費は返金されませんが、これまでの釣果は残ります。",
+        "ブロックしたすべての人から、新しい手紙を再び受け取りますか？",
+        "選択したファイルを現在の記録で更新しますか？",
+        "掘削に8,000 SEAを使いますか？",
+        "釣行記録2件・885000 SEAのデータに置き換えますか？ 現在の記録はこの端末にバックアップします。",
+        "2027. 1. 1. 午前 11:00:00 (韓国時間)の保存データをこの端末の記録で上書きしますか？ 以前の記録が必要な場合はキャンセルして先に読み込んでください。"
+      ]
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "blockedHosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com"
+  ]
+}

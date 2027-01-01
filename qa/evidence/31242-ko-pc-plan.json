@@ -1,0 +1,77 @@
+{
+  "device": "pc",
+  "lang": "ko",
+  "greetingOptions": 0,
+  "steps": [
+    {
+      "step": "entry",
+      "koreanTextCount": 24
+    },
+    {
+      "step": "village-home",
+      "koreanTextCount": 65
+    },
+    {
+      "step": "house-plan-basalt",
+      "koreanTextCount": 65
+    },
+    {
+      "step": "house-plan-white",
+      "koreanTextCount": 65
+    },
+    {
+      "step": "house-plan-modern",
+      "koreanTextCount": 65
+    },
+    {
+      "step": "elder-guide-0",
+      "koreanTextCount": 37
+    },
+    {
+      "step": "elder-guide-1",
+      "koreanTextCount": 31
+    },
+    {
+      "step": "elder-guide-2",
+      "koreanTextCount": 32
+    },
+    {
+      "step": "elder-guide-3",
+      "koreanTextCount": 34
+    },
+    {
+      "step": "contest",
+      "koreanTextCount": 22
+    },
+    {
+      "step": "profile",
+      "koreanTextCount": 12
+    },
+    {
+      "step": "catalog",
+      "koreanTextCount": 824
+    },
+    {
+      "step": "travel",
+      "koreanTextCount": 56
+    },
+    {
+      "step": "native-confirm",
+      "messages": [
+        "닉네임, 장비, 잔액, 조행일지를 모두 삭제할까요? 되돌릴 수 없습니다.",
+        "중도 귀항할까요? 출항비는 반환되지 않고 기존 조과는 유지됩니다.",
+        "차단한 모든 사람의 새 편지를 다시 받을까요?",
+        "선택한 파일을 현재 기록으로 갱신할까요?",
+        "터파기 단계에 8,000 SEA를 사용할까요?",
+        "조행 2건 · 885000 SEA 기록으로 교체할까요? 현재 기록은 이 기기에 한 번 보관해요.",
+        "2027. 1. 1. 오전 11:00:00 (한국 시간) 저장본을 이 기기 기록으로 교체할까요? 이전 기록이 필요하면 취소 후 먼저 불러오세요."
+      ]
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "blockedHosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com"
+  ]
+}

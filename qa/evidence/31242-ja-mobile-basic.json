@@ -1,0 +1,49 @@
+{
+  "device": "mobile",
+  "lang": "ja",
+  "greetingOptions": 9,
+  "steps": [
+    {
+      "step": "entry",
+      "hangul": []
+    },
+    {
+      "step": "harbor",
+      "hangul": []
+    },
+    {
+      "step": "hello",
+      "hangul": []
+    },
+    {
+      "step": "greeting",
+      "hangul": []
+    },
+    {
+      "step": "npc",
+      "hangul": []
+    },
+    {
+      "step": "shop",
+      "hangul": []
+    },
+    {
+      "step": "market",
+      "hangul": []
+    },
+    {
+      "step": "travel",
+      "hangul": []
+    },
+    {
+      "step": "road",
+      "hangul": []
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "blockedHosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com"
+  ]
+}
