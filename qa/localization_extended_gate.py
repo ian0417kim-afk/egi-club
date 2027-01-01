@@ -40,6 +40,12 @@ with sync_playwright() as pw:
  p.locator('[data-avatar43=BRO]').evaluate('(e)=>e.click()');click('enter33')
  wait("()=>World3D.active&&!Cove.intro")
  p.evaluate("()=>Village39.show('home','aewol')");snapshot('village-home')
+ if p.locator('[data-house45=style]').count():
+  for style,total in [('basalt','80,000'),('white','100,000'),('modern','140,000')]:
+   p.locator('[data-house45=style]').select_option(style)
+   p.wait_for_timeout(300)
+   assert total in p.locator('#houseProgress45 h3+p').text_content()
+   snapshot('house-plan-'+style)
  if p.locator('#v46Guide').count():
   click('v46Guide')
   for i in range(4):

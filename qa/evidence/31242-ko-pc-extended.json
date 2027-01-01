@@ -1,0 +1,205 @@
+{
+  "device": "pc",
+  "lang": "ko",
+  "greetingOptions": 0,
+  "steps": [
+    {
+      "step": "entry",
+      "hangul_count": 24,
+      "sample": [
+        {
+          "v": "🌐 언어",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "오늘도 바다",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "village-home",
+      "hangul_count": 65,
+      "sample": [
+        {
+          "v": "어촌 생활",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "마을 선택",
+          "id": "",
+          "cls": "v39-region",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "elder-guide-0",
+      "hangul_count": 37,
+      "sample": [
+        {
+          "v": "정착 안내 · 애월항 · 한담",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "마을과 친해지기",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "elder-guide-1",
+      "hangul_count": 31,
+      "sample": [
+        {
+          "v": "정착 안내 · 애월항 · 한담",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "낚시로 SEA 마련 · 허가",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "elder-guide-2",
+      "hangul_count": 32,
+      "sample": [
+        {
+          "v": "정착 안내 · 애월항 · 한담",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "내 집터 찾아가기",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "elder-guide-3",
+      "hangul_count": 34,
+      "sample": [
+        {
+          "v": "정착 안내 · 애월항 · 한담",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "6단계로 집 완성하기",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "contest",
+      "hangul_count": 22,
+      "sample": [
+        {
+          "v": "어촌 생활",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "마을 선택",
+          "id": "",
+          "cls": "v39-region",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "profile",
+      "hangul_count": 12,
+      "sample": [
+        {
+          "v": "나의 닉네임 (선택)",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "닉네임 없이도 바로 낚시하고 다른 이용자와 만날 수 있어요. 이름을 정하지 않으면 온라인 연결 시 임시 낚시인 이름이 부여돼요.",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "catalog",
+      "hangul_count": 824,
+      "sample": [
+        {
+          "v": "히트피싱클럽 · 장비 스토어",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "기본 원줄·리더·스냅 및 에기는 대여용이며 소유 장비가 아니에요. 무늬를 판매해 내 장비를 구입하세요.",
+          "id": "",
+          "cls": "loan-note",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "travel",
+      "hangul_count": 56,
+      "sample": [
+        {
+          "v": "제주 해안도로 드라이브",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        },
+        {
+          "v": "내 보유 SEA",
+          "id": "",
+          "cls": "",
+          "k": "text"
+        }
+      ]
+    },
+    {
+      "step": "native-confirm",
+      "messages": [
+        "닉네임, 장비, 잔액, 조행일지를 모두 삭제할까요? 되돌릴 수 없습니다.",
+        "중도 귀항할까요? 출항비는 반환되지 않고 기존 조과는 유지됩니다.",
+        "차단한 모든 사람의 새 편지를 다시 받을까요?",
+        "선택한 파일을 현재 기록으로 갱신할까요?",
+        "터파기 단계에 8,000 SEA를 사용할까요?",
+        "조행 2건 · 885000 SEA 기록으로 교체할까요? 현재 기록은 이 기기에 한 번 보관해요.",
+        "2027. 1. 1. 오전 11:00:00 (한국 시간) 저장본을 이 기기 기록으로 교체할까요? 이전 기록이 필요하면 취소 후 먼저 불러오세요."
+      ]
+    }
+  ],
+  "errors": [],
+  "shader": [],
+  "blockedHosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com"
+  ]
+}
