@@ -350,6 +350,12 @@ function apply(T,a,model,opts,targets,elbows){
   rotateRoot('head',rv(1,0,0),-g.lean*.78-posture*.65);
   rotateRoot('head',rv(0,1,0),-sway*(.027+.010*g.run)*g.blend);
  }
+ // Handling: lower the actual skinned pelvis, lean the torso toward the catch,
+ // then solve the planted ankles against the original floor. No floating feet.
+ if(shime){const q=Math.max(0,Math.min(1,shime));st.root.position.y=st.baseY-.48*q;st.root.position.z=st.baseZ+.075*q;st.root.updateMatrixWorld(true);
+  const tilt=(name,angle)=>{const bone=b[name];if(!bone)return;const quat=bone.getWorldQuaternion(new T.Quaternion()),delta=new T.Quaternion().setFromAxisAngle(rv(1,0,0).applyQuaternion(rootQ),angle*q);bone.quaternion.copy(bone.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(delta.multiply(quat)));bone.updateMatrixWorld(true);};
+  tilt('pelvis',.12);tilt('spine',.29);tilt('chest',.29);tilt('head',.20);
+ }
  // Root-local inverse kinematics use true mesh skeleton lengths, not old
  // procedural lengths. This keeps wrist attached to the existing rod and reel.
  for(const [i,side] of ['R','L'].entries()){
@@ -435,7 +441,13 @@ function apply(T,a,model,opts,targets,elbows){
     }
    }else g.soleLocks[side]=null;
    st.metrics['foot'+side]={phase:+ph.toFixed(3),stance,target:target.toArray(),actual:pos(ankle).toArray(),error:pos(ankle).distanceTo(target),pitch,support,soleGapBefore331,soleLocked331};
-  }else if(seated||mode==='bike'||shime){
+  }else if(shime){
+   const upper='thigh.'+side,lower='shin.'+side,ankle='foot.'+side,q=Math.max(0,Math.min(1,shime));
+   const S=pos(upper),K=pos(lower),F=pos(ankle),L1=S.distanceTo(K),L2=K.distanceTo(F),target=restAnkles[side].clone();target.x+=(side==='R'?-1:1)*.025*q;target.z+=.03*q;
+   const axis=target.clone().sub(S),d=T.MathUtils.clamp(axis.length(),Math.abs(L1-L2)+.005,L1+L2-.005);axis.normalize();
+   const pole=rv(0,0,1);pole.addScaledVector(axis,-pole.dot(axis)).normalize();const along=(L1*L1-L2*L2+d*d)/(2*d),bend=Math.sqrt(Math.max(0,L1*L1-along*along)),knee=S.clone().addScaledVector(axis,along).addScaledVector(pole,bend),end=S.clone().addScaledVector(axis,d);
+   aim(upper,knee.clone().sub(S));aim(lower,end.clone().sub(knee));footPose(side,0);st.metrics['careFoot'+side]={target:target.toArray(),actual:pos(ankle).toArray(),error:pos(ankle).distanceTo(target)};
+  }else if(seated||mode==='bike'){
    let thigh=rv(sign*.07,-1,-sign*w*.9),shin=rv(sign*.03,-1,-Math.max(0,-sign*w)*.7);
    if(seated){thigh=rv(sign*.08,-.10,1);shin=rv(sign*.03,-1,-.14)}
    if(mode==='bike'){thigh=rv(sign*.1,-.70,.55+sign*w*.28);shin=rv(sign*.03,-1,-.35)}
