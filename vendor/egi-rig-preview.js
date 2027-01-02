@@ -439,7 +439,7 @@ function apply(T,a,model,opts,targets,elbows){
    let thigh=rv(sign*.07,-1,-sign*w*.9),shin=rv(sign*.03,-1,-Math.max(0,-sign*w)*.7);
    if(seated){thigh=rv(sign*.08,-.10,1);shin=rv(sign*.03,-1,-.14)}
    if(mode==='bike'){thigh=rv(sign*.1,-.70,.55+sign*w*.28);shin=rv(sign*.03,-1,-.35)}
-   if(shime){thigh.y=-.8;thigh.z=.4;shin.z=-.5}
+   if(shime){const k=Math.max(0,Math.min(1,shime));thigh.y=-1+.20*k;thigh.z=.40*k;shin.z=-.50*k}
    aim('thigh.'+side,thigh);aim('shin.'+side,shin);aim('foot.'+side,restFeet[side]);
   }else{delete st.metrics['foot'+side];}
  }
